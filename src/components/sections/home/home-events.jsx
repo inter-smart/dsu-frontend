@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "@/components/ui/safe-image";
 import { safeHref } from "@/lib/utils";
-import React, { useCallback } from "react";
+import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
@@ -16,7 +16,7 @@ const UPCOMING_EVENTS = [
     day: "30",
     monthYear: "Nov 2026",
     category: "Seminar / Expert Talk",
-    image: "/images/events/upcoming-1.png",
+    image: "/images/events/upcoming-1.jpg",
     link: "/news-events",
   },
   {
@@ -25,7 +25,7 @@ const UPCOMING_EVENTS = [
     day: "10",
     monthYear: "Dec 2026",
     category: "Competition",
-    image: "/images/events/upcoming-2.png",
+    image: "/images/events/upcoming-2.jpg",
     link: "/news-events",
   },
   {
@@ -34,7 +34,7 @@ const UPCOMING_EVENTS = [
     day: "18-19",
     monthYear: "Dec 2026",
     category: "Conference / Symposium",
-    image: "/images/events/upcoming-3.png",
+    image: "/images/events/upcoming-3.jpg",
     link: "/news-events",
   },
 ];
@@ -59,20 +59,6 @@ export default function Events({ data }) {
     loop: false,
   });
 
-  const [selectedIndex, setSelectedIndex] = React.useState(0);
-
-  const onSelect = useCallback((api) => {
-    if (!api) return;
-    setSelectedIndex(api.selectedScrollSnap());
-  }, []);
-
-  React.useEffect(() => {
-    if (!announcementsEmblaApi) return;
-    onSelect(announcementsEmblaApi);
-    announcementsEmblaApi.on("select", () => onSelect(announcementsEmblaApi));
-    announcementsEmblaApi.on("reInit", () => onSelect(announcementsEmblaApi));
-  }, [announcementsEmblaApi, onSelect]);
-
   const scrollAnnouncementsPrev = useCallback(() => {
     if (announcementsEmblaApi) announcementsEmblaApi.scrollPrev();
   }, [announcementsEmblaApi]);
@@ -80,10 +66,6 @@ export default function Events({ data }) {
   const scrollAnnouncementsNext = useCallback(() => {
     if (announcementsEmblaApi) announcementsEmblaApi.scrollNext();
   }, [announcementsEmblaApi]);
-
-  const lastVisibleIndex = data?.announcements_list
-    ? Math.min(selectedIndex + 2, data.announcements_list.length - 1)
-    : 2;
 
   // each column is hidden when it has nothing to show, and the whole section when both are empty
   const hasLatest = data?.latest_list?.length > 0;
@@ -224,7 +206,7 @@ export default function Events({ data }) {
                         width={15}
                         height={15}
                         alt="Previous"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-contain rotate-90"
                       />
                     </button>
                     <button
@@ -238,14 +220,9 @@ export default function Events({ data }) {
                         width={15}
                         height={15}
                         alt="Next"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-contain rotate-90"
                       />
                     </button>
-                    <span className="ml-1.5 text-xs 3xl:text-sm font-semibold tabular-nums text-[#4A5565] dark:text-gray-300">
-                      {String(selectedIndex + 1).padStart(2, "0")}
-                      <span className="mx-0.5 opacity-50">/</span>
-                      {String(UPCOMING_EVENTS.length).padStart(2, "0")}
-                    </span>
                   </div>
                 </div>
                 <div>
@@ -272,18 +249,20 @@ export default function Events({ data }) {
                     >
                       <Link
                         href={safeHref(event.link, "/news-events")}
-                        className="group relative w-full h-full flex items-stretch transition-transform duration-500 hover:-translate-y-0.5"
+                        className="group relative w-full h-full flex items-stretch gap-[7px] transition-transform duration-500 hover:-translate-y-0.5"
                       >
                         <div className="relative z-10 w-[72px] sm:w-[105px] lg:w-[90px] xl:w-[105px] shrink-0 rounded-[5px] overflow-hidden">
                           <Image
                             src={event.image}
-                            width={105}
-                            height={131}
+                            width={320}
+                            height={400}
+                            quality={90}
+                            sizes="105px"
                             alt={event.title}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                           />
                         </div>
-                        <div className="min-w-0 -ml-[5px] pl-[13px] sm:pl-[23px] pr-2.5 sm:pr-[15px] flex-1 flex items-center gap-2.5 sm:gap-4 rounded-[5px] bg-linear-to-b from-[#FFF8EE] to-[#FFF3E0] dark:from-white/5 dark:to-white/5 transition-shadow duration-500 group-hover:shadow-[0_12px_28px_rgba(220,38,38,0.18)]">
+                        <div className="min-w-0 pl-3 sm:pl-4 pr-2.5 sm:pr-4 flex-1 flex items-center gap-2.5 sm:gap-4 rounded-[5px] bg-linear-to-b from-[#FFF8EE] to-[#FFF3E0] dark:from-white/5 dark:to-white/5 transition-shadow duration-500 group-hover:shadow-[0_12px_28px_rgba(220,38,38,0.18)]">
                           <div className="min-w-0 flex-1">
                             <div className="text-xs sm:text-sm 3xl:text-base leading-normal font-normal uppercase text-[#565656] dark:text-white/70 mb-1 line-clamp-1">
                               {event.category}
