@@ -1,6 +1,7 @@
 "use client";
 import { BlocksRenderer } from "@/components/ui/blocks-renderer";
 import DOMPurify from "isomorphic-dompurify";
+import { normalizeHeadings } from "@/lib/normalize-headings";
 import {
   Accordion,
   AccordionContent,
@@ -94,7 +95,7 @@ export default function KeyFocus({ data }) {
                           <div
                             className="ck-content blocks-html w-full overflow-x-auto"
                             dangerouslySetInnerHTML={{
-                              __html: sanitizeHtml(item.answer),
+                              __html: normalizeHeadings(sanitizeHtml(item.answer), data?.heading ? 4 : 3),
                             }}
                           />
                         ) : (

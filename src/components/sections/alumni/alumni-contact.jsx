@@ -19,7 +19,7 @@ export default function AlumniContact({ data }) {
           <div className="w-full lg:w-[calc(100%-var(--width))] lg:pl-3.75 2xl:pl-5 3xl:pl-7.5">
             <div className="w-full h-auto p-[20px_00px_30px_20px] sm:p-[30px_0px_40px_30px] md:p-[30px_30px_70px_30px] lg:p-[30px_80px_40px_30px] 2xl:p-[40px_100px_50px_40px] 3xl:p-[50px_120px_50px_50px] border border-black/10 rounded-[10px] sm:rounded-[13px] 2xl:rounded-[20px] overflow-hidden">
               <div className="w-full h-auto mb-6.25 lg:mb-6.25 2xl:mb-7.5 3xl:mb-10">
-                <Heading className={"mb-3.75 2xl:mb-6.25"}>
+                <Heading as="h2" className={"mb-3.75 2xl:mb-6.25"}>
                   {withLineBreaks(data?.title)}
                 </Heading>
                 <Text className={"text-[#4A5565]"}>{data?.description}</Text>

@@ -27,7 +27,7 @@ export default function AdmissionScholarship({ data }) {
     <section className="w-full h-auto py-10 sm:py-12.5 lg:py-[70px_60px] 2xl:py-[80px_70px] 3xl:py-[110px_90px] block">
       <div className="container">
         <div className="w-full h -auto block mb-5 sm:mb-6.25 2xl:mb-7.5 3xl:mb-10">
-          <Heading className="mb-2.5 2xl:mb-3.75 3xl:mb-5 cmn_Title">
+          <Heading as="h2" className="mb-2.5 2xl:mb-3.75 3xl:mb-5 cmn_Title">
             {withLineBreaks(data?.title)}
           </Heading>
           <Text className="text_1">{data?.description}</Text>
@@ -111,7 +111,7 @@ export default function AdmissionScholarship({ data }) {
         </div>
         <div className="w-full h-auto block">
           <div className="w-full h-auto block mb-5 sm:mb-7.5 2xl:mb-10 3xl:mb-12.5">
-            <Heading className="mb-2.5 2xl:mb-3.75 3xl:mb-5">
+            <Heading as="h3" className="mb-2.5 2xl:mb-3.75 3xl:mb-5">
               {withLineBreaks(data?.education?.title)}
             </Heading>
             <Text>{data?.education?.description}</Text>

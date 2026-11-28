@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import DOMPurify from "isomorphic-dompurify";
+import { normalizeHeadings } from "@/lib/normalize-headings";
 import { BlocksRenderer } from "@/components/ui/blocks-renderer";
 import {
     Accordion,
@@ -210,7 +211,7 @@ export default function AccordionTable({ data }) {
                                         {item.answer && (
                                             <div
                                                 className="ck-content blocks-html w-full overflow-x-auto"
-                                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.answer) }}
+                                                dangerouslySetInnerHTML={{ __html: normalizeHeadings(sanitizeHtml(item.answer), data?.heading ? 4 : 3) }}
                                             />
                                         )}
                                         {hasTable && <ItemTable headers={item.headers} rows={item.rows} />}

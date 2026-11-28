@@ -54,9 +54,9 @@ export default function SDGInitativeDetails({ data, menu }) {
                         <div className="w-full lg:h-full rounded-[10px] border border-black/10 p-[15px] md:p-[20px] lg:p-[20px] xl:p-[35px_30px] 2xl:p-[40px_35px] 3xl:p-[50px_45px]">
                             {/* Heading */}
                             {data?.heading && (
-                                <h1 className="cmn_Title leading-tight mb-2">
+                                <h2 className="cmn_Title leading-tight mb-2">
                                     {withLineBreaks(data.heading)}
-                                </h1>
+                                </h2>
                             )}
 
                             {/* Description */}

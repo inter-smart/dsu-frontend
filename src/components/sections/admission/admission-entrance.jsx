@@ -10,7 +10,7 @@ export default function AdmissionEntrance({ data }) {
           <div className="text-sm 2xl:text-base 3xl:text-xl leading-[1.1] font-normal bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit mb-2.5 2xl:mb-3.75 3xl:mb-5 relative z-0 [--size:15px] 2xl:[--size:20px] 3xl:[--size:25px] before:content-[''] before:w-(--size) before:h-0.5 2xl:before:h-0.75 pl-[calc(var(--size)+8px)] before:my-auto before:bg-linear-to-r before:from-(--basecolor) before:to-(--basecolor2) before:inline-block before:absolute before:z-1 before:inset-[0_auto_0_0]">
             {withLineBreaks(data?.subTitle)}
           </div>
-          <Heading className="mb-2.5 2xl:mb-3.75 3xl:mb-5 cmn_Title">
+          <Heading as="h2" className="mb-2.5 2xl:mb-3.75 3xl:mb-5 cmn_Title">
             {withLineBreaks(data?.title)}
           </Heading>
           <Text className="text_1">{data?.description}</Text>
@@ -58,7 +58,7 @@ export default function AdmissionEntrance({ data }) {
               <div className="text-sm 2xl:text-base 3xl:text-xl leading-[1.1] font-normal bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit mb-2.5 2xl:mb-3.75 3xl:mb-5 relative z-0 [--size:15px] 2xl:[--size:20px] 3xl:[--size:25px] before:content-[''] before:w-(--size) before:h-0.5 2xl:before:h-0.75 pl-[calc(var(--size)+8px)] before:my-auto before:bg-linear-to-r before:from-(--basecolor) before:to-(--basecolor2) before:inline-block before:absolute before:z-1 before:inset-[0_auto_0_0]">
                 {withLineBreaks(data?.reservation?.subTitle)}
               </div>
-              <Heading className="mb-3.75 3xl:mb-5">
+              <Heading as="h3" className="mb-3.75 3xl:mb-5">
                 {withLineBreaks(data?.reservation?.title)}
               </Heading>
               <div className="w-full h-auto p-3.75 sm:p-5 2xl:p-6.25 3xl:p-8.75 rounded-md 2xl:rounded-[10px] bg-linear-to-r from-[#FFF8EE] to-[#FFF3E0]">
