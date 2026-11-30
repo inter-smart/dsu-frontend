@@ -46,6 +46,29 @@ export default async function RootLayout({ children }) {
             __html: `(function(){try{var t=localStorage.getItem("theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}})()`,
           }}
         />
+
+        {/* Google Analytics (Universal Analytics) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-62364370-1', 'auto');
+  ga('send', 'pageview');`,
+          }}
+        />
+
+        {/* Google Analytics 4 */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-SRLEQFR0SN" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SRLEQFR0SN');`,
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider defaultTheme="light">
@@ -60,6 +83,19 @@ export default async function RootLayout({ children }) {
           </SmoothScrollProvider>
           <PageLoader />
         </ThemeProvider>
+
+        {/* Plumb5 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+  var p5 = document.createElement('script');
+  p5.type = 'text/javascript';
+  p5.src = 'https://src.plumb5.com/dsu_edu_in.js';
+  var p5s = document.getElementsByTagName('script')[0];
+  p5s.parentNode.insertBefore(p5, p5s);
+})();`,
+          }}
+        />
       </body>
     </html>
   );
