@@ -68,5 +68,8 @@ export function getStrapiMedia(media) {
   if (!media) return null;
   const url = typeof media === "string" ? media : media?.url;
   if (!url || typeof url !== "string") return null;
+  // Files from before S3 (/uploads/<file>) are served from NEXT_PUBLIC_MEDIA_URL when it is set
+  const mediaUrl = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\/+$/, "");
+  if (mediaUrl && url.startsWith("/uploads/")) return `${mediaUrl}${url}`;
   return url.startsWith("/") ? `${STRAPI_URL}${url}` : url;
 }

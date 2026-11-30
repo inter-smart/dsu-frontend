@@ -28,10 +28,13 @@ const nextConfig: NextConfig = {
         ? defaultStrapiUrl
         : configuredStrapiUrl || defaultStrapiUrl;
 
+    // Files from before S3 are served from NEXT_PUBLIC_MEDIA_URL (the bucket) when it is set
+    const mediaUrl = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\/+$/, "");
+
     return [
       {
         source: "/uploads/:path*",
-        destination: `${strapiUrl}/uploads/:path*`,
+        destination: `${mediaUrl || strapiUrl}/uploads/:path*`,
       },
     ];
   },
