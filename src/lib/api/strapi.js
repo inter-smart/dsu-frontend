@@ -38,7 +38,10 @@ export async function fetchAPI(path, params = {}, options = NO_STORE) {
       ([, value]) => value !== undefined && value !== null && value !== "",
     );
     const queryString = new URLSearchParams(query).toString();
-    const url = `${STRAPI_URL}${path}${queryString ? `?${queryString}` : ""}`;
+    // Server-side fetches can use a private address (e.g. http://127.0.0.1:1337) set in STRAPI_INTERNAL_URL;
+    // the public NEXT_PUBLIC_STRAPI_URL is still used for media links the browser loads.
+    const apiBase = (typeof window === "undefined" && process.env.STRAPI_INTERNAL_URL) || STRAPI_URL;
+    const url = `${apiBase}${path}${queryString ? `?${queryString}` : ""}`;
 
     const response = await fetch(url, mergedOptions);
 
