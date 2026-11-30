@@ -8,7 +8,6 @@ import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { withLineBreaks } from "@/lib/line-breaks";
 
-// Static upcoming events. Edit the values here.
 // Maps an announcement from the API to the upcoming-event tile shape.
 const toTile = (item) => ({
   id: item?.id,
