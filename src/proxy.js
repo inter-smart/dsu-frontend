@@ -52,6 +52,53 @@ async function getPaths(preview) {
   return cache.paths;
 }
 
+// Redirects managed in the CMS ("Redirect" collection): old URL -> new URL. Same stale-while-revalidate
+// caching as above, so a slow CMS never delays a page.
+let rulesCache = { at: 0, rules: [], loaded: false };
+let rulesInFlight = null;
+
+function refreshRules() {
+  if (!rulesInFlight) {
+    rulesInFlight = fetch(`${STRAPI_URL}/api/redirect-rules`, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT) })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`redirect-rules ${res.status}`))))
+      .then((rules) => {
+        rulesCache = { at: Date.now(), rules, loaded: true };
+        return rules;
+      })
+      .catch(() => rulesCache.rules)
+      .finally(() => {
+        rulesInFlight = null;
+      });
+  }
+  return rulesInFlight;
+}
+
+async function getRules() {
+  if (!rulesCache.loaded) return refreshRules();
+  if (Date.now() - rulesCache.at >= TTL) refreshRules();
+  return rulesCache.rules;
+}
+
+// Finds the CMS redirect for this request. "/old/*" matches everything below /old, and "*" in the
+// new URL is replaced by the matched rest. A rule with "?x=1" only matches that query string.
+function matchRule(rules, pathname, search) {
+  const path = (decodeURIComponent(pathname).replace(/\/+$/, "") || "/").toLowerCase();
+  const withQuery = search ? `${path}${search.toLowerCase()}` : path;
+  for (const rule of rules) {
+    const from = String(rule.from || "").toLowerCase();
+    if (from.endsWith("/*")) {
+      const base = from.slice(0, -2);
+      if (path === base || path.startsWith(`${base}/`)) {
+        const rest = decodeURIComponent(pathname).slice(base.length).replace(/^\/+/, "");
+        return { to: rule.to.replace("*", rest), status: rule.status };
+      }
+    } else if (from === withQuery || from === path) {
+      return { to: rule.to, status: rule.status };
+    }
+  }
+  return null;
+}
+
 export async function proxy(request) {
   // /national-Ranking/... was the old URL; send it (and bookmarks / links) to /national-ranking/...
   // Checked here, not in next.config redirects, because those match case-insensitively and would loop.
@@ -69,6 +116,15 @@ export async function proxy(request) {
     const url = request.nextUrl.clone();
     url.pathname = rawPath.replace(/^\/ai-enabled\//, "/schools/");
     return NextResponse.redirect(url, 308);
+  }
+
+  const hit = matchRule(await getRules(), rawPath, request.nextUrl.search);
+  if (hit) {
+    const target = /^https?:\/\//i.test(hit.to) ? new URL(hit.to) : new URL(hit.to, request.url);
+    const response = NextResponse.redirect(target, hit.status === 307 ? 307 : 308);
+    // Without this a browser keeps a permanent redirect forever, even after the rule is deleted in the CMS.
+    response.headers.set("Cache-Control", "public, max-age=300");
+    return response;
   }
 
   const path = decodeURIComponent(request.nextUrl.pathname).replace(/\/+$/, "") || "/";

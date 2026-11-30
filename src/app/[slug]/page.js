@@ -2,7 +2,8 @@ import { notFound, redirect } from "next/navigation";
 import CmsPageView from "@/components/flexible/CmsPageView";
 import { getFlexiblePageBySlug } from "@/lib/api/flexible-page";
 import { getPdfReportPageBySlug } from "@/lib/api/pdf-report-page";
-import { getAboutPage, getAccreditationBySlug } from "@/lib/api";
+import { getAboutPage, getAccreditationBySlug, getFacultyBySlug } from "@/lib/api";
+import FacultyPage, { generateMetadata as facultyMetadata } from "@/components/sections/faculty/faculty-detail-page";
 import AccreditationPage, { generateMetadata as accreditationMetadata } from "../accreditions/[slug]/page";
 import AboutPageView from "@/components/sections/about/about-page-view";
 import { getPageModuleBySlug } from "@/lib/page-routes";
@@ -22,6 +23,9 @@ export async function generateMetadata({ params }) {
             const pageModule = await getPageModuleBySlug(slug);
             if (!pageModule && (await getAccreditationBySlug(slug))) {
                 return accreditationMetadata({ params: Promise.resolve({ slug }) });
+            }
+            if (!pageModule && (await getFacultyBySlug(slug))) {
+                return facultyMetadata({ params: Promise.resolve({ slug }) });
             }
             return pageModule?.generateMetadata ? pageModule.generateMetadata() : {};
         }
@@ -49,6 +53,10 @@ export default async function page({ params }) {
                 // an Accredition entry (NAAC, NBA ...) whose slug was set in the CMS
                 if (await getAccreditationBySlug(slug)) {
                     return <AccreditationPage params={Promise.resolve({ slug })} />;
+                }
+                // a faculty member, shown at /<slug>
+                if (await getFacultyBySlug(slug)) {
+                    return <FacultyPage params={Promise.resolve({ slug })} />;
                 }
                 notFound();
             }

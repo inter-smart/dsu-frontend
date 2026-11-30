@@ -105,7 +105,7 @@ export default async function sitemap() {
   addAll("/media-coverage", media);
   addAll("/alumni", alumnis);
   addAll("/leadership", leadership);
-  addAll("/faculty-directory", faculty, 0.4);
+  addAll("", faculty, 0.4);
   addAll("/accreditions", accreditation?.accreditationsData?.cards);
   slugs(international).forEach((i) =>
     add(i.template === "international-admission" ? "/international" : `/international/${i.slug}`, i.updatedAt)
