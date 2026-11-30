@@ -1,6 +1,7 @@
-import ProgramPage, { programMetadata } from "@/components/sections/academics/program-page";
+import { redirect } from "next/navigation";
+import { programMetadata } from "@/components/sections/academics/program-page";
 
-// Canonical programme URL: /schools/[school]/programs/[programme] (serves the Overview tab)
+// Bare programme URL redirects to the canonical Overview tab: /schools/[school]/programs/[programme]/overview
 export async function generateMetadata({ params }) {
     const { slug, programSlug } = await params;
     return programMetadata(slug, programSlug);
@@ -8,5 +9,5 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
     const { slug, programSlug } = await params;
-    return <ProgramPage schoolSlug={slug} programmeSlug={programSlug} />;
+    redirect(`/schools/${slug}/programs/${programSlug}/overview`);
 }

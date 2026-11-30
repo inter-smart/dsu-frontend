@@ -1,6 +1,6 @@
 import { FALLBACK_HERO_MEDIA } from "@/lib/schools/entity";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import DepartmentPage, { departmentMetadata } from "@/components/sections/academics/department-page";
+import { departmentMetadata } from "@/components/sections/academics/department-page";
 import { resolveSchoolChild } from "@/lib/schools/route";
 import SchoolTabShell from "@/components/sections/academics/school-tab-shell";
 import FlexibleSections from "@/components/flexible/FlexibleSections";
@@ -33,7 +33,8 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
     const { slug, pageSlug } = await params;
     const target = await resolveSchoolChild(slug, pageSlug);
-    if (target.kind === "department") return <DepartmentPage schoolSlug={slug} departmentSlug={pageSlug} />;
+    // bare department URL -> canonical /overview URL
+    if (target.kind === "department") redirect(`/schools/${slug}/${pageSlug}/overview`);
     if (target.kind === "other-school") permanentRedirect(`/schools/${target.schoolSlug}/${pageSlug}`);
     const { page, school } = await load(slug, pageSlug);
 
