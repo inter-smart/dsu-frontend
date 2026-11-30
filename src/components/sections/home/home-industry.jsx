@@ -14,17 +14,15 @@ import { withLineBreaks } from "@/lib/line-breaks";
 
 export default function HomeIndustry({ data }) {
   const sectionJarallaxRef = useRef(null);
+  const backgroundUrl = data?.sectionBackgroundImage?.url;
+  // jarallax gets the image as `imgSrc` and builds its own <img>: a React-rendered .jarallax-img would be moved
+  // into jarallax's container, and React then crashes ("removeChild ... not a child") when it re-renders it.
   useEffect(() => {
     const el = sectionJarallaxRef.current;
-    if (el) {
-      jarallax(el, { speed: 0.5 });
-    }
-    return () => {
-      if (el) {
-        jarallax(el, "destroy");
-      }
-    };
-  }, []);
+    if (!el || !backgroundUrl) return;
+    jarallax(el, { speed: 0.5, imgSrc: backgroundUrl });
+    return () => jarallax(el, "destroy");
+  }, [backgroundUrl]);
 
   const [collaborationEmblaRef] = useEmblaCarousel(
     {
@@ -61,15 +59,6 @@ export default function HomeIndustry({ data }) {
       ref={sectionJarallaxRef}
       className="jarallax w-full h-auto py-[40px_80px] sm:py-[40px_80px] lg:py-[50px_100px] 2xl:py-[60px_120px] 3xl:py-[70px_150px] overflow-x-clip block relative z-0 before:content-[''] before:w-full before:h-full before:bg-linear-to-r before:from-(--basecolor)/90 before:to-(--basecolor2)/90 before:absolute before:-z-1 before:inset-0"
     >
-      <Image
-        src={data?.sectionBackgroundImage?.url}
-        alt={
-          data?.sectionBackgroundImage?.alternativeTxt || "Industry Background"
-        }
-        width={1920}
-        height={870}
-        className="jarallax-img w-full h-full object-cover"
-      />
       <div className="container">
         <div data-reveal className="w-full h-auto mb-7.5 3xl:mb-8.75 text-center">
           <Heading as="h2" align="center" className="mb-1.25 3xl:mb-2.5 text-white">
