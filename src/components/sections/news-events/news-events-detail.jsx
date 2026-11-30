@@ -395,7 +395,7 @@ export default function NewsEventsDetail({
                 </h2>
 
                 {/* ADDED: Swiper replaces the grid container */}
-                <div className="w-full h-auto min-w-0">
+                <div className="w-full h-auto min-w-0 relative">
                   <Swiper
                     modules={[Navigation, Pagination, A11y]}
                     slidesPerView={1}
@@ -438,7 +438,7 @@ export default function NewsEventsDetail({
                     </button>
 
                     {/* CHANGED: gradient active pill, size-2.5 dots, hover state */}
-                    <div className="related-news-pagination flex flex-1 items-center justify-center gap-2 [--swiper-pagination-color:#F97316] [--swiper-pagination-bullet-inactive-color:#000] [--swiper-pagination-bullet-inactive-opacity:0.2] [&_.swiper-pagination-bullet]:m-0 [&_.swiper-pagination-bullet]:size-2.5 [&_.swiper-pagination-bullet]:cursor-pointer [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet]:duration-300 [&_.swiper-pagination-bullet-active]:!bg-[#F97316] [&_.swiper-pagination-bullet-active]:!opacity-100" />
+                  <div className="related-news-pagination min-w-0 overflow-hidden !w-auto flex flex-1 items-center justify-center gap-2 ...rest unchanged..." />
                     <button
                       type="button"
                       aria-label="Next news"
