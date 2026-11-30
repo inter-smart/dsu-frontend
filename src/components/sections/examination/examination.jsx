@@ -16,7 +16,7 @@ export default function Examination({ data, sidebar }) {
           <div className="w-full lg:w-[calc(100%-var(--width))] lg:pl-3.75 2xl:pl-5 3xl:pl-7.5">
             <div className="w-full h-auto p-[20px_10px_30px_20px] sm:p-[30px_20px_50px_30px] 2xl:p-[40px_20px_70px_40px] 3xl:p-[50px_20px_90px_50px] border border-black/10 rounded-[10px] sm:rounded-[13px] 2xl:rounded-[20px] overflow-hidden">
               <div className="w-full h-auto mb-6.25 lg:mb-7.5 2xl:mb-10 3xl:mb-12.5 space-y-3.75 lg:space-y-5 3xl:space-y-7.5">
-                <Heading>{data?.title}</Heading>
+                <Heading as="h2">{data?.title}</Heading>
                 {data?.description && (
                 <Text>{renderHTML(data?.description)}</Text>
                 )}

@@ -16,7 +16,7 @@ export default function AdmissionProgramme({ data }) {
     <section className="block h-auto w-full py-[10px_40px] sm:py-[10px_50px] lg:py-[40px_60px] 2xl:py-[40px_80px] 3xl:py-[40px_100px]">
       <div className="container">
         <div className="w-full h-auto block mb-5 sm:mb-7.5 lg:mb-10 2xl:mb-12.5 3xl:mb-15">
-          <Heading className="mb-2.5 lg:mb-3.75 2xl:mb-5 3xl:mb-6.25 cmn_Title">
+          <Heading as="h2" className="mb-2.5 lg:mb-3.75 2xl:mb-5 3xl:mb-6.25 cmn_Title">
             {withLineBreaks(data?.title)}
           </Heading>
           <Text className="text_1">{data?.description}</Text>

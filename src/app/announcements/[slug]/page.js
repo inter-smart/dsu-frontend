@@ -5,6 +5,13 @@ import { getAnnouncementBySlug, getAnnouncements } from "@/lib/api";
 
 
 
+// Shared inner-page hero, used when Strapi has no banner for the entry
+const DEFAULT_HERO_MEDIA = {
+  url: "/images/media-coverage-hero-644103.png",
+  alternativeText: "DSU campus",
+  mime: "image/png",
+};
+
 export async function generateStaticParams() {
   const items = (await getAnnouncements()) || [];
   return items
@@ -40,9 +47,16 @@ export default async function Page({ params }) {
         : `/news-events/${encodeURIComponent(slug)}`);
   }
 
+  const hero = pageData.hero && {
+    ...pageData.hero,
+    heroMedia: pageData.hero.heroMedia?.url
+      ? pageData.hero.heroMedia
+      : DEFAULT_HERO_MEDIA,
+  };
+
   return (
     <>
-      {pageData.hero && <InnerHero data={pageData.hero} />}
+      {hero && <InnerHero data={hero} />}
       {pageData.newsEventsDetail && (
         <NewsEventsDetail
           data={pageData.newsEventsDetail}

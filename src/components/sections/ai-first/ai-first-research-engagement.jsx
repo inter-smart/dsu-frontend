@@ -20,7 +20,7 @@ export default function ResearchEngagement({ data }) {
       <div className="container">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-[15px_10px] 2xl:gap-[20px_10px] 3xl:gap-[25px_15px]">
           <div className="lg:max-w-105 2xl:max-w-130 3xl:max-w-170 pb-5 2xl:pb-10 3xl:pb-15 sm:col-span-2 lg:col-span-6 lg:self-center">
-            <Heading className="text-white mb-3.75 lg:mb-6.25 2xl:mb-7.5 3xl:mb-10">
+            <Heading as="h2" className="text-white mb-3.75 lg:mb-6.25 2xl:mb-7.5 3xl:mb-10">
               {withLineBreaks(data?.title)}
             </Heading>
             <Text className="text-white">{data?.description}</Text>

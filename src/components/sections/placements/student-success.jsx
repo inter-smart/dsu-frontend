@@ -166,7 +166,7 @@ export default function StudentSuccess({ data }) {
                 <div className="[--before-size:20px] 2xl:[--before-size:25px] text-sm 2xl:text-base 3xl:text-xl leading-[1.1] font-normal bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit h-auto pl-[calc(var(--before-size)+5px)] 2xl:pl-[calc(var(--before-size)+10px)] mb-2.5 relative z-0 before:content-[''] before:w-(--before-size) before:h-0.5 2xl:before:h-0.75 before:my-auto before:bg-linear-to-r before:from-(--basecolor) before:to-(--basecolor2) before:absolute before:z-1 before:inset-[0_auto_0_0]">
                   {withLineBreaks(item?.label)}
                 </div>
-                <Heading className="mb-2.5 lg:mb-3.75 2xl:mb-5 3xl:mb-6.25 dark:text-white">
+                <Heading as="h3" className="mb-2.5 lg:mb-3.75 2xl:mb-5 3xl:mb-6.25 dark:text-white">
                   {withLineBreaks(item?.title)}
                 </Heading>
                 <Text className="dark:text-[#9CA3AF]">{item?.description}</Text>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Heading } from "@/components/ui/heading";
+import { normalizeHeadings } from "@/lib/normalize-headings";
 import NewsCard from "@/components/layout/common/news-card";
 import { getOrdinal } from "@/lib/utils";
 // ADDED
@@ -23,7 +24,8 @@ export default function NewsEventsDetail({
   return (
     <section className="w-full h-auto py-10 sm:py-[70px_80px] lg:py-[90px_110px] 2xl:py-[110px_130px] 3xl:py-[100px] block">
       <div className="container">
-        <div className={`${hasRelated ? "[--width:100%] lg:[--width:285px] xl:[--width:330px] 2xl:[--width:390px] 3xl:[--width:500px]" : "[--width:0px]"} w-full h-auto flex flex-wrap`}>
+        {/* ScrollReveal tags this block (data-reveal / is-revealed) before hydration finishes */}
+        <div suppressHydrationWarning className={`${hasRelated ? "[--width:100%] lg:[--width:285px] xl:[--width:330px] 2xl:[--width:390px] 3xl:[--width:500px]" : "[--width:0px]"} w-full h-auto flex flex-wrap`}>
           <div className={hasRelated ? "w-(--width) lg:w-[calc(100%-var(--width))] h-auto lg:pr-3.75 2xl:pr-5 3xl:pr-7.5 max-lg:mb-5" : "w-full h-auto"}>
             {/* <div className="group w-full h-auto aspect-1210/665 mb-5 sm:mb-7.5 2xl:mb-10 3xl:mb-12.5 rounded-[5px] sm:rounded-[7px] 2xl:rounded-[10px] overflow-hidden block relative z-0 bg-gray-200 dark:bg-white/10"> */}
             {/* {data?.newsEventsDetailImage?.url && (
@@ -57,8 +59,10 @@ export default function NewsEventsDetail({
             <div className="w-full h-auto block">
               <div className="w-full h-auto mb-5 sm:mb-6.25 lg:mb-7.5 2xl:mb-10 3xl:mb-12.5">
                 {/* Date & time */}
-                {(data?.organized?.date || data?.organized?.time) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-2.5 sm:mb-3 lg:mb-4">
+                {(data?.organized?.date || data?.organized?.time || data?.venue || data?.categories?.length > 0) && (
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-2.5 sm:mb-3 lg:mb-4">
+                    {(data?.organized?.date || data?.organized?.time) && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     {data?.organized?.date && (
                       <div className="flex items-center gap-2">
                         <svg
@@ -118,13 +122,35 @@ export default function NewsEventsDetail({
                         </span>
                       </div>
                     )}
+                    </div>
+                    )}
+
+                    {/* Venue + categories: one line, right end of the date row */}
+                    {(data?.venue || data?.categories?.length > 0) && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:ml-auto">
+                        {data?.venue && (
+                          <div className="text_1 text-[#212121] dark:text-white lg:whitespace-nowrap">
+                            <span className="font-bold pr-1.25">Venue:</span>
+                            {withLineBreaks(data.venue)}
+                          </div>
+                        )}
+                        {data?.categories?.map((category) => (
+                          <span
+                            key={category?.id || category?.name}
+                            className="px-3 py-1 rounded-full border border-(--basecolor2)/40 text-xs 2xl:text-sm font-medium text-(--basecolor2) whitespace-nowrap"
+                          >
+                            {category?.name}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
 
                 {/* Title */}
-                <h1 className="mb-3.75 sm:mb-5 lg:mb-6.25 2xl:mb-8.75 cmn_Title">
+                <h2 className="mb-3.75 sm:mb-5 lg:mb-6.25 2xl:mb-8.75 cmn_Title">
                   {withLineBreaks(data?.title)}
-                </h1>
+                </h2>
 
                 {/* Organiser */}
                 {data?.organized?.name && (
@@ -133,33 +159,11 @@ export default function NewsEventsDetail({
                     {withLineBreaks(data.organized.name)}
                   </div>
                 )}
-
-                {/* Venue */}
-                {data?.venue && (
-                  <div className="text_1 text-[#212121] dark:text-white mt-1.5">
-                    <span className="font-bold pr-1.25">Venue:</span>
-                    {withLineBreaks(data.venue)}
-                  </div>
-                )}
-
-                {/* Categories */}
-                {data?.categories?.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3.75">
-                    {data.categories.map((category) => (
-                      <span
-                        key={category?.id || category?.name}
-                        className="px-3 py-1 rounded-full border border-(--basecolor2)/40 text-xs 2xl:text-sm font-medium text-(--basecolor2)"
-                      >
-                        {category?.name}
-                      </span>
-                    ))}
-                  </div>
-                )}
               </div>
               <div
                 className="typography [&_p]:text-[#4A5565] [&_p]:mb-2.5 sm:[&_p]:mb-3.75 lg:[&_p]:mb-5 2xl:[&_p]:mb-7.5 3xl:[&_p]:mb-10 [&_h2]:mb-5 sm:[&_h2]:mb-6.25 2xl:[&_h2]:mb-8.75 [&_h3]:mb-3.75 2xl:[&_h3]:mb-5"
                 dangerouslySetInnerHTML={{
-                  __html: data?.description1 || "",
+                  __html: normalizeHeadings(data?.description1) || "",
                 }}
               />
               <div className="w-full h-auto block">
@@ -229,7 +233,7 @@ export default function NewsEventsDetail({
                       <div
                         className="typography w-full h-auto mb-4 text-sm text-[#4A5565] [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-sm 2xl:[&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-[15px] 3xl:[&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-lg [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:leading-[1.1] [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:font-medium [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:text-black [&_h1,&_h2,&_h3,&_h4,&_h5,&_h6]:mb-3.75 [&_ul]:list-disc [&_ul]:list-inside [&_ul]:pl-0 [&_ol]:list-decimal [&_ol]:list-inside [&_ol]:pl-0 [&_li]:leading-relaxed 2xl:[&_ul]:space-y-1.25 3xl:[&_ul]:space-y-2.5 [&_p]:mb-2.5"
                         dangerouslySetInnerHTML={{
-                          __html: group?.otherMembers,
+                          __html: normalizeHeadings(group?.otherMembers),
                         }}
                       />
                     )}
@@ -239,7 +243,7 @@ export default function NewsEventsDetail({
               <div
                 className="typography [&_p]:leading-[1.8] [&_p]:text-[#4A5565] [&_p]:mb-2.5 sm:[&_p]:mb-3.75 2xl:[&_p]:mb-5 3xl:[&_p]:mb-7.5 [&_h2]:mb-3.75 sm:[&_h2]:mb-6.25 2xl:[&_h2]:mb-8.75"
                 dangerouslySetInnerHTML={{
-                  __html: data?.description2 || "",
+                  __html: normalizeHeadings(data?.description2) || "",
                 }}
               />
 
@@ -390,9 +394,9 @@ export default function NewsEventsDetail({
             )} */}
             {(
               <div className="w-full h-auto p-[10px_0_10px_10px] sm:p-[15px_0_15px_15px] 3xl:p-[20px_0_20px_20px] border-l border-black/20 block">
-                <div className="text-xl sm:text-2xl lg:text-[26px] 2xl:text-[32px] 3xl:text-[40px] leading-[1.1] font-bold text-[#212121] mb-5 sm:mb-7.5 3xl:mb-11.25">
+                <h2 className="text-xl sm:text-2xl lg:text-[26px] 2xl:text-[32px] 3xl:text-[40px] leading-[1.1] font-bold text-[#212121] mb-5 sm:mb-7.5 3xl:mb-11.25">
                   {data?.relatedNewsTitle || "Related News"}
-                </div>
+                </h2>
 
                 {/* ADDED: Swiper replaces the grid container */}
                 <div className="w-full h-auto min-w-0">
@@ -411,6 +415,8 @@ export default function NewsEventsDetail({
                     pagination={{
                       el: ".related-news-pagination",
                       clickable: true,
+                      // one dot per item overflows the column with long lists: show "3 / 100" instead
+                      type: data.relatedNews.length > 7 ? "fraction" : "bullets",
                     }}
                     watchOverflow
                     grabCursor
@@ -438,7 +444,7 @@ export default function NewsEventsDetail({
                     </button>
 
                     {/* CHANGED: gradient active pill, size-2.5 dots, hover state */}
-                    <div className="related-news-pagination flex flex-1 items-center justify-center gap-2 [--swiper-pagination-color:#F97316] [--swiper-pagination-bullet-inactive-color:#000] [--swiper-pagination-bullet-inactive-opacity:0.2] [&_.swiper-pagination-bullet]:m-0 [&_.swiper-pagination-bullet]:size-2.5 [&_.swiper-pagination-bullet]:cursor-pointer [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet]:duration-300 [&_.swiper-pagination-bullet-active]:!bg-[#F97316] [&_.swiper-pagination-bullet-active]:!opacity-100" />
+                    <div className="related-news-pagination flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-semibold tabular-nums text-[#4A5565] [--swiper-pagination-color:#F97316] [--swiper-pagination-bullet-inactive-color:#000] [--swiper-pagination-bullet-inactive-opacity:0.2] [&_.swiper-pagination-bullet]:m-0 [&_.swiper-pagination-bullet]:size-2.5 [&_.swiper-pagination-bullet]:cursor-pointer [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet]:duration-300 [&_.swiper-pagination-bullet-active]:!bg-[#F97316] [&_.swiper-pagination-bullet-active]:!opacity-100" />
                     <button
                       type="button"
                       aria-label="Next news"

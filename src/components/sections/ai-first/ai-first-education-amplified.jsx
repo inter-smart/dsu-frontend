@@ -90,7 +90,7 @@ export default function EducationAmplified({ data }) {
         <div className="container flex">
           <div className="w-full h-auto mt-auto relative z-2 flex items-end flex-wrap">
             <div className="w-full lg:w-[35%] lg:pr-12.5 mb-7.5 lg:mb-0">
-              <Heading className="text-white mb-2.5 sm:mb-3.75 2xl:mb-6.25 3xl:mb-8.75">
+              <Heading as="h2" className="text-white mb-2.5 sm:mb-3.75 2xl:mb-6.25 3xl:mb-8.75">
                 {withLineBreaks(data?.banner?.title)}
               </Heading>
               <Text className="text-white">{data?.banner?.description}</Text>

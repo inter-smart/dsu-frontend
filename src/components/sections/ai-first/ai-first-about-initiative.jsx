@@ -11,7 +11,7 @@ export default function AboutInitiative({ data }) {
         <div className="[--gap:20px] sm:[--gap:30px] w-full h-auto flex items-center flex-wrap">
           <div className="w-full lg:w-[25%] max-lg:mb-(--gap)">
             <div className="w-full h-auto lg:pr-5">
-              <Heading className="mb-3.75 sm:mb-5 lg:mb-7.5 2xl:mb-10 3xl:mb-12.5">
+              <Heading as="h2" className="mb-3.75 sm:mb-5 lg:mb-7.5 2xl:mb-10 3xl:mb-12.5">
                 {withLineBreaks(data?.title)}
               </Heading>
               <Text>{data?.description}</Text>

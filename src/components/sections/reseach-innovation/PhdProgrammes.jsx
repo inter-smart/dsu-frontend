@@ -33,9 +33,9 @@ export default function PhdProgrammes({ data }) {
                     <div className="w-full md:w-1/2 flex items-center flex-1">
                         <div className="w-full">
                             {data?.heading && (
-                                <h1 className="text-[25px] xl:text-[36px] 2xl:text-[44px] 3xl:text-[55px] font-bold leading-[30px] mb-[10px] xl:leading-[40px] 2xl:leading-[50px] 3xl:leading-[60px] text-black dark:text-white">
+                                <h2 className="text-[25px] xl:text-[36px] 2xl:text-[44px] 3xl:text-[55px] font-bold leading-[30px] mb-[10px] xl:leading-[40px] 2xl:leading-[50px] 3xl:leading-[60px] text-black dark:text-white">
                                     {withLineBreaks(data.heading)}
-                                </h1>
+                                </h2>
                             )}
                             {Array.isArray(data?.description) && hasContent(data.description) && (
                                 <div className="text_1 leading-[1.2] text-[#4A5565] dark:text-[#9CA3AF] [&_p]:text-[#4A5565] dark:[&_p]:text-[#9CA3AF] [&_p]:mb-[16px] typography">

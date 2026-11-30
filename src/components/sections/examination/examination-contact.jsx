@@ -15,7 +15,7 @@ export default function ExaminationContact({ data, sidebar }) {
           <div className="w-full lg:w-[calc(100%-var(--width))] lg:pl-3.75 2xl:pl-5 3xl:pl-7.5">
             <div className="w-full h-auto p-[20px_20px_30px_20px] sm:p-[30px_30px_40px_30px] 2xl:p-[40px_40px_50px_40px] 3xl:p-[50px_20px_60px_50px] border border-black/10 rounded-[10px] sm:rounded-[13px] 2xl:rounded-[20px] overflow-hidden">
               <div className="w-full h-auto mb-5 sm:mb-6.25 md:mb-2.5">
-                <Heading>{data?.title}</Heading>
+                <Heading as="h2">{data?.title}</Heading>
               </div>
               <div className="[--gap:20px] sm:[--gap:30px] md:[--gap:20px] xl:[--gap:30px] 2xl:[--gap:40px] 3xl:[--gap:70px] w-full h-auto md:mx-[calc(var(--gap)*-1)_-10px] 2xl:mx-[calc(var(--gap)*-1)_-20px] flex flex-wrap">
                 {data?.contacts?.map((item) => (
