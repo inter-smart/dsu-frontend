@@ -24,7 +24,7 @@ export default function AlumniNewsletter({ data }) {
             <div className="w-full h-auto p-[20px_20px_30px_20px] sm:p-[30px_30px_70px_30px] 2xl:p-[40px_40px_90px_40px] 3xl:p-[50px_50px_110px_50px] border border-black/10 rounded-[10px] sm:rounded-[13px] 2xl:rounded-[20px] overflow-hidden">
               <div className="w-full h-auto mb-5 sm:mb-6.25 lg:mb-5 2xl:mb-7.5">
                 <div className="w-full h-auto mb-2.5 sm:mb-3.75 lg:mb-3.75 2xl:mb-6.25 max-sm:gap-2.5 flex items-center flex-wrap justify-between">
-                  <Heading>{data?.title}</Heading>
+                  <Heading as="h2">{data?.title}</Heading>
                   {data?.button && (
                     <Link
                       href={data.button.link || "#"}

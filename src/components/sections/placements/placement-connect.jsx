@@ -18,9 +18,9 @@ export default function PlacementConnect({ data }) {
                 {/* Header: Title and Subtitle */}
                 <div className="mb-[30px] sm:mb-[36px] xl:mb-[44px]">
                     {heading && (
-                        <h1 className="cmn_Title tracking-tight">
+                        <h2 className="cmn_Title tracking-tight">
                             {heading}
-                        </h1>
+                        </h2>
                     )}
                     {Array.isArray(description) && description.length > 0 ? (
                         <div className="text_1 dark:text-[#9CA3AF] [&_p]:dark:text-[#9CA3AF] mt-2 leading-relaxed lg:text-[14px] xl:text-[14px] 2xl:text-[14.4px] typography">

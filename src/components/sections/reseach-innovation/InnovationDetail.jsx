@@ -38,9 +38,9 @@ export default function InnovationDetail({ data }) {
           )}
           <div className="w-full max-lg:order-1">
             {data?.heading && (
-              <h1 className="cmn_Title font-bold leading-[1.15] mb-[15px] xl:mb-[20px] 3xl:mb-[28px] text-[#212121] dark:text-white">
+              <h2 className="cmn_Title font-bold leading-[1.15] mb-[15px] xl:mb-[20px] 3xl:mb-[28px] text-[#212121] dark:text-white">
                 {withLineBreaks(data.heading)}
-              </h1>
+              </h2>
             )}
             {hasDescription && (
               <div className="text_1 leading-[1.65] text-[#4A5565] dark:text-[#9CA3AF] [&_p]:text-[#4A5565] dark:[&_p]:text-[#9CA3AF] mb-[25px] xl:mb-[30px] 3xl:mb-[40px] flex flex-col gap-2.5 lg:gap-5 typography">
