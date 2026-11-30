@@ -23,7 +23,7 @@ export default function Alumni({ data }) {
             <div className="w-full h-auto p-[20px_20px_30px_20px] sm:p-[30px_30px_60px_30px] 2xl:p-[40px_40px_70px_40px] 3xl:p-[50px_50px_80px_50px] border border-black/10 rounded-[10px] sm:rounded-[13px] 2xl:rounded-[20px] overflow-hidden">
               <div className="[--image-size:180px] sm:[--image-size:220px] lg:[--image-size:280px] xl:[--image-size:330px] 2xl:[--image-size:390px] 3xl:[--image-size:500px] w-full h-auto mb-3.75 sm:mb-5 lg:mb-7.5 2xl:mb-10 3xl:mb-12.5 flex sm:items-center flex-col sm:flex-row">
                 <div className="w-full sm:w-[calc(100%-var(--image-size))] sm:pr-5 lg:pr-15 2xl:pr-17.5 3xl:pr-22.5 max-sm:mb-3.75">
-                  <Heading>{data?.title}</Heading>
+                  <Heading as="h2">{data?.title}</Heading>
                 </div>
                 {data?.logo?.url && (
                   <div className="w-(--image-size) h-auto aspect-500/160 overflow-hidden block">

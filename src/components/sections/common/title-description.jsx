@@ -1,4 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
+import { normalizeHeadings } from "@/lib/normalize-headings";
 
 // CKEditor HTML from the CMS: tables, images, links and embedded videos are kept, scripts and forms are not.
 const sanitizeHtml = (html) =>
@@ -19,7 +20,7 @@ export default function TitleDescription({ data }) {
                 {data.description && (
                     <div
                         className="text_1 typography ck-content w-full overflow-x-auto lg:text-[14px] 2xl:text-[14.4px] [&_p:empty]:hidden [&_p]:mb-[8px] [&_p:last-child]:mb-0"
-                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.description) }}
+                        dangerouslySetInnerHTML={{ __html: normalizeHeadings(sanitizeHtml(data.description), data.title ? 3 : 2) }}
                     />
                 )}
             </div>

@@ -24,7 +24,7 @@ export default function BePartOfFuture({ data }) {
         {(data?.title || data?.description || data?.ctas?.length > 0) && (
           <div className="mb-10 flex 3xl:items-center max-lg:flex-wrap justify-between gap-6 2xl:mb-12.5 3xl:mb-20">
             <div className="sm:w-[65%] [&>*]:text-white flex flex-col xl:flex-row xl:items-center gap-4.5">
-              <Heading>{data.title}</Heading>
+              <Heading as="h2">{data.title}</Heading>
               <Text className="max-w-[60%]">{data.description}</Text>
             </div>
             {data?.ctas?.length > 0 && (

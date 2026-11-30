@@ -44,6 +44,7 @@ export default async function Page({ params, viaSlug } = {}) {
     <>
       {hasContent(d.heroSlider?.slides) && <HomeHeroSlider
           data={d.heroSlider}
+          pageHero
           breadcrumb={[
             { label: "Home", href: "/" },
             { label: "Centres of Excellence", href: `/${base || "centres-of-excellence"}` },

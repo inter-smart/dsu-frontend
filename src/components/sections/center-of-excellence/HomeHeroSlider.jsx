@@ -143,7 +143,10 @@ function SlideYouTube({ id, title }) {
     );
 }
 
-export default function HomeHeroSlider({ data, breadcrumb, variant }) {
+const SlideTitle = ({ as: Tag = "h2", ...props }) => <Tag {...props} />;
+
+// pageHero: this slider is the page banner, so its first slide title is the page h1 (later slides use p).
+export default function HomeHeroSlider({ data, breadcrumb, variant, pageHero = false }) {
     const pathname = usePathname();
     const crumbs = breadcrumb?.length
         ? breadcrumb
@@ -304,14 +307,14 @@ export default function HomeHeroSlider({ data, breadcrumb, variant }) {
                                             {/* END ADDED */}
                                             <div className=" max-w-[350px] xl:max-w-[650px] 2xl:max-w-[750px] 3xl:max-w-[850px]">
                                                 {slide?.title && (
-                                                    <h2
+                                                    <SlideTitle as={pageHero ? (index === 0 ? "h1" : "p") : "h2"}
                                                         className={cn(
                                                             reveal,
                                                             "delay-200 text-[28px] sm:text-[35px] xl:text-[45px] 2xl:text-[50px] 3xl:text-[60px] leading-[1.1] font-bold text-white",
                                                         )}
                                                     >
                                                         {withLineBreaks(slide.title)}
-                                                    </h2>
+                                                    </SlideTitle>
                                                 )}
                                                 {slide?.description && (
                                                     <p
