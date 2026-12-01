@@ -45,11 +45,12 @@ const shareIcons = {
   ),
 };
 
+// a button whose value is empty in the CMS is not shown
 export default function SidebarWidget({
-  applyLink = "/admission",
-  whatsappNumber = "+917760964277",
-  phoneNumber = "08049092800",
-  virtualTourLink = "#!",
+  applyLink,
+  whatsappNumber,
+  phoneNumber,
+  virtualTourLink,
   className = "",
 }) {
   const [copied, setCopied] = useState(false);
@@ -158,11 +159,13 @@ export default function SidebarWidget({
     { id: "email", label: "Share by email", href: `mailto:?subject=${shareTitle}&body=${encodedUrl}`, internal: true },
   ];
 
+  const whatsappDigits = whatsappNumber?.replace(/[^0-9]/g, "");
+
   const navItems = [
     {
       id: "whatsapp",
       label: "Chat on WhatsApp",
-      href: `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`,
+      href: whatsappDigits && `https://wa.me/${whatsappDigits}`,
       icon: "/images/icon-float-whatsapp.svg",
       bgColor: "bg-[#25D366]",
       isExternal: true,
@@ -170,7 +173,7 @@ export default function SidebarWidget({
     {
       id: "phone",
       label: "Call Us",
-      href: `tel:${phoneNumber}`,
+      href: phoneNumber && `tel:${phoneNumber}`,
       icon: "/images/icon-float-phone.svg",
       bgColor: "bg-[#DA3A3C]",
       isExternal: false,
@@ -192,7 +195,12 @@ export default function SidebarWidget({
       bgColor: "bg-[#007DC5]",
       isExternal: true,
     },
-  ];
+  ].filter((item) => item.href);
+
+  // a full URL from the CMS (e.g. the admissions portal) opens in a new tab
+  const applyLinkProps = /^https?:\/\//i.test(applyLink)
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
   // ADDED: shared style for the round icon buttons inside the pill
   const pillBtn =
@@ -216,29 +224,33 @@ export default function SidebarWidget({
         }
       >
         {/* 1. Apply Now + Brochure / Application Document */}
-        <div className="relative flex items-center group">
-          {/* Label on hover */}
-          <Link
-            href={applyLink}
-            aria-label="Apply Now"
-            className="pointer-events-none group-hover:pointer-events-auto absolute right-full mr-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 bg-[#FFCC00] hover:bg-[#F5B800] text-black font-bold text-[11px] sm:text-xs 2xl:text-sm 3xl:text-base leading-none px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] shadow-[0px_4px_10px_rgba(0,0,0,0.18)] select-none whitespace-nowrap"
-          >
-            Apply Now
-          </Link>
-          <Link
-            href={applyLink}
-            aria-label="Apply Now"
-            className="size-9 xl:size-10 3xl:size-12 rounded-full flex items-center justify-center bg-gradient-to-r from-[#DC2626] to-[#F97316] shadow-[0px_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 hover:scale-110 active:scale-95 shrink-0"
-          >
-            <Image
-              src="/images/icon-float-brochure.svg"
-              alt=""
-              width={20}
-              height={20}
-              className="size-4 xl:size-4.5 3xl:size-5"
-            />
-          </Link>
-        </div>
+        {applyLink && (
+          <div className="relative flex items-center group">
+            {/* Label on hover */}
+            <Link
+              href={applyLink}
+              {...applyLinkProps}
+              aria-label="Apply Now"
+              className="pointer-events-none group-hover:pointer-events-auto absolute right-full mr-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 bg-[#FFCC00] hover:bg-[#F5B800] text-black font-bold text-[11px] sm:text-xs 2xl:text-sm 3xl:text-base leading-none px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[4px] shadow-[0px_4px_10px_rgba(0,0,0,0.18)] select-none whitespace-nowrap"
+            >
+              Apply Now
+            </Link>
+            <Link
+              href={applyLink}
+              {...applyLinkProps}
+              aria-label="Apply Now"
+              className="size-9 xl:size-10 3xl:size-12 rounded-full flex items-center justify-center bg-gradient-to-r from-[#DC2626] to-[#F97316] shadow-[0px_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 hover:scale-110 active:scale-95 shrink-0"
+            >
+              <Image
+                src="/images/icon-float-brochure.svg"
+                alt=""
+                width={20}
+                height={20}
+                className="size-4 xl:size-4.5 3xl:size-5"
+              />
+            </Link>
+          </div>
+        )}
 
         {/* 2 - 5. Secondary Quick Action Circles */}
         {navItems.map((item) => {

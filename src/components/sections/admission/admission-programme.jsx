@@ -11,7 +11,15 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { withLineBreaks } from "@/lib/line-breaks";
 
+// used while the Apply button fields are empty in the CMS
+const DEFAULT_APPLY_LABEL = "Apply now";
+const DEFAULT_APPLY_LINK =
+  "https://admissions.dsu.edu.in/?utm_source=DSUHPB&utm_medium=CTA&utm_campaign=NEW%20WS";
+
 export default function AdmissionProgramme({ data }) {
+  const applyLabel = data?.applyLabel || DEFAULT_APPLY_LABEL;
+  const applyLink = data?.applyLink || DEFAULT_APPLY_LINK;
+
   return (
     <section className="block h-auto w-full py-[10px_40px] sm:py-[10px_50px] lg:py-[40px_60px] 2xl:py-[40px_80px] 3xl:py-[40px_100px]">
       <div className="container">
@@ -52,27 +60,31 @@ export default function AdmissionProgramme({ data }) {
                       <div className="w-full h-auto p-(--gap) pt-0 gap-1.25 flex flex-col">
                         {item?.items?.map((item, index) => {
                           const rowClassName =
-                            "text-sm 2xl:text-base 3xl:text-xl leading-[1.4] font-medium text-[#212121] w-full h-auto p-[10px_15px] 2xl:p-[15px_20px] 3xl:p-[15px_30px] bg-white rounded-[10px] 2xl:rounded-[15px] border border-[#E3E9EF] overflow-hidden !no-underline flex items-center justify-between transition-colors duration-300";
-                          const row = (
-                            <>
-                              <span>{item?.title}</span>
-                              <span className="text-xs 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-normal text-[#4A5565] shrink-0">
-                                {withLineBreaks(items?.label)}
-                              </span>
-                            </>
-                          );
-                          const key = `${item?.title}-${index}`;
-                          return item?.link ? (
-                            <Link
-                              key={key}
-                              href={item.link}
-                              className={`${rowClassName} hover:bg-(--basecolor2)/10 hover:border-(--basecolor)`}
+                            "relative text-sm 2xl:text-base 3xl:text-xl leading-[1.4] font-medium text-[#212121] w-full h-auto p-[10px_15px] 2xl:p-[15px_20px] 3xl:p-[15px_30px] bg-white rounded-[10px] 2xl:rounded-[15px] border border-[#E3E9EF] overflow-hidden !no-underline flex items-center justify-between transition-colors duration-300";
+                          return (
+                            <div
+                              key={`${item?.title}-${index}`}
+                              className={`${rowClassName} ${item?.link ? "hover:bg-(--basecolor2)/10 hover:border-(--basecolor)" : ""}`}
                             >
-                              {row}
-                            </Link>
-                          ) : (
-                            <div key={key} className={rowClassName}>
-                              {row}
+                              {/* the programme link is stretched over the row, so the Apply link can sit beside it instead of inside it */}
+                              {item?.link ? (
+                                <Link
+                                  href={item.link}
+                                  className="!text-[#212121] !no-underline after:absolute after:inset-0"
+                                >
+                                  {item?.title}
+                                </Link>
+                              ) : (
+                                <span>{item?.title}</span>
+                              )}
+                              <a
+                                href={applyLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="relative z-10 text-xs 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-normal text-[#4A5565] shrink-0 !no-underline"
+                              >
+                                {withLineBreaks(applyLabel)}
+                              </a>
                             </div>
                           );
                         })}

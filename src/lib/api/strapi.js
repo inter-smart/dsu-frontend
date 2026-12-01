@@ -17,6 +17,14 @@ async function isPreview() {
   }
 }
 
+// On dsu.edu.in, nginx serves /international/ from a separate static site, so the International pages
+// live at /internationals/<slug>. This updates links saved in the CMS as /international/<slug>.
+// Bare /international/ and deeper or file paths belong to the static site and are left alone.
+const OLD_INTL_LINK =
+  /(?<=["'(]|https?:\/\/(?:www\.)?dsu\.edu\.in)\/international(?=\/[a-z0-9-]+\/?["'()?#\\\s])/gi;
+
+export const updateInternationalLinks = (text) => text.replace(OLD_INTL_LINK, "/internationals");
+
 export async function fetchAPI(path, params = {}, options = NO_STORE) {
   try {
     const mergedOptions = {
@@ -50,7 +58,7 @@ export async function fetchAPI(path, params = {}, options = NO_STORE) {
     const text = await response.text();
     if (!text || text.trim() === "") return null;
 
-    const json = JSON.parse(text);
+    const json = JSON.parse(updateInternationalLinks(text));
 
     if (json?.error) return null;
 

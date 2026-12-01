@@ -16,7 +16,12 @@ const nextConfig: NextConfig = {
     ] }];
   },
   async redirects() {
-    return [];
+    // Old International URLs. On dsu.edu.in nginx answers these itself (static site);
+    // this covers local and beta, where they reach Next.js.
+    return [
+      { source: "/international", destination: "/internationals", permanent: false },
+      { source: "/international/:slug", destination: "/internationals/:slug", permanent: false },
+    ];
   },
   async rewrites() {
     // DEPLOY_ENV=live on the live server (dsu.edu.in); anything else in production is the beta server

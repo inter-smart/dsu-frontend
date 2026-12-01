@@ -147,7 +147,7 @@ const local_data = {
       ],
     },
   ],
-  bottomRow: [  
+  bottomRow: [
     {
       title: "DSU MAIN CAMPUS:",
       items: [
@@ -549,13 +549,13 @@ export default function Footer({ data = local_data, brochures = [] }) {
             {
               data?.description && (
 
-            <Text
-              size="p1"
-              className="text-sm lg:text-[11px] 2xl:text-xs 3xl:text-base mb-3.75 2xl:mb-5"
-            >
-              {withLineBreaks(data?.description)}
-            </Text>
-            )}
+                <Text
+                  size="p1"
+                  className="text-sm lg:text-[11px] 2xl:text-xs 3xl:text-base mb-3.75 2xl:mb-5"
+                >
+                  {withLineBreaks(data?.description)}
+                </Text>
+              )}
             <div className="w-full h-auto mb-7.5 sm:mb-12.5 lg:mb-15 2xl:mb-17.5 3xl:mb-22.5 gap-2.5 lg:gap-1.75 2xl:gap-2.5 flex flex-wrap">
               {data?.socialLinks?.length > 0 && data.socialLinks.map((item) => {
                 // CMS icons may be empty (not uploaded yet): fall back to the bundled icon of that network
@@ -564,75 +564,75 @@ export default function Footer({ data = local_data, brochures = [] }) {
                 const dark = item?.icon?.dark || fallback?.dark;
                 const label = item?.icon?.alternativeText || "Social link";
                 return (
-                <div key={item?.id} className="w-auto h-auto">
-                  <Link
-                    href={item?.link || "#"}
-                    {...(item?.openInNewTab === false ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                    aria-label={label}
-                    className="group w-11.25 lg:w-8.75 2xl:w-10 3xl:w-11.25 h-auto aspect-square p-2.5 lg:p-2 2xl:p-2.5 bg-black dark:bg-white rounded-[5px] overflow-hidden transition-colors duration-400 flex items-center justify-center hover:bg-linear-to-r hover:from-(--basecolor) hover:to-(--basecolor2)"
-                  >
-                    {light && (
-                      <Image
-                        src={light}
-                        alt={label}
-                        width={45}
-                        height={45}
-                        className="w-full h-full object-contain dark:hidden"
-                      />
-                    )}
-                    {dark && (
-                      <Image
-                        src={dark}
-                        alt={label}
-                        width={45}
-                        height={45}
-                        className="w-full h-full object-contain hidden dark:block group-hover:filter-[brightness(0)_saturate(100%)_invert(100%)_sepia(0%)_saturate(7487%)_hue-rotate(66deg)_brightness(106%)_contrast(100%)]"
-                      />
-                    )}
-                  </Link>
-                </div>
+                  <div key={item?.id} className="w-auto h-auto">
+                    <Link
+                      href={item?.link || "#"}
+                      {...(item?.openInNewTab === false ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                      aria-label={label}
+                      className="group w-11.25 lg:w-8.75 2xl:w-10 3xl:w-11.25 h-auto aspect-square p-2.5 lg:p-2 2xl:p-2.5 bg-black dark:bg-white rounded-[5px] overflow-hidden transition-colors duration-400 flex items-center justify-center hover:bg-linear-to-r hover:from-(--basecolor) hover:to-(--basecolor2)"
+                    >
+                      {light && (
+                        <Image
+                          src={light}
+                          alt={label}
+                          width={45}
+                          height={45}
+                          className="w-full h-full object-contain dark:hidden"
+                        />
+                      )}
+                      {dark && (
+                        <Image
+                          src={dark}
+                          alt={label}
+                          width={45}
+                          height={45}
+                          className="w-full h-full object-contain hidden dark:block group-hover:filter-[brightness(0)_saturate(100%)_invert(100%)_sepia(0%)_saturate(7487%)_hue-rotate(66deg)_brightness(106%)_contrast(100%)]"
+                        />
+                      )}
+                    </Link>
+                  </div>
                 );
               })}
             </div>
             {brochures.length > 0 && (
-            <div className="w-full h-auto block max-2xl:max-w-full">
-              <div className="text-lg lg:text-sm 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit mb-3.75 lg:mb-2.5 3xl:mb-3.75">
-                DOWNLOAD BROCHURES
+              <div className="w-full h-auto block max-2xl:max-w-full">
+                <div className="text-lg lg:text-sm 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit mb-3.75 lg:mb-2.5 3xl:mb-3.75">
+                  DOWNLOAD BROCHURES
+                </div>
+                <div className="w-full h-auto mb-2.5">
+                  <Select className="w-full h-auto" value={brochureId} onValueChange={setBrochureId}>
+                    <SelectTrigger aria-label="Select program" className="!text-sm lg:!text-xs 2xl:!text-[13px] 3xl:!text-base !font-light !text-black dark:!text-white w-full !h-11.25 lg:!h-8.75 3xl:!h-11.25 rounded-[5px] border-[#C7C7C7] [&>svg]:text-black dark:[&>svg]:text-white">
+                      <SelectValue placeholder="Select Program">{selectedBrochure?.title}</SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectLabel>Select Program</SelectLabel>
+                        {brochures.map((b) => (
+                          <SelectItem key={b.id} value={b.id}>
+                            {withLineBreaks(b.title)}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  disabled={!selectedBrochure}
+                  onClick={handleDownload}
+                  className="w-full !h-10 rounded-[5px] lg:gap-2.5 2xl:gap-3.75"
+                >
+                  <span className="w-4.25 h-auto aspect-square overflow-hidden block">
+                    <Image
+                      src={"/images/download-icon.svg"}
+                      alt="Download Icon"
+                      width={15}
+                      height={15}
+                      className="w-full h-full object-contain"
+                    />
+                  </span>
+                  Download PDF
+                </Button>
               </div>
-              <div className="w-full h-auto mb-2.5">
-                <Select className="w-full h-auto" value={brochureId} onValueChange={setBrochureId}>
-                  <SelectTrigger aria-label="Select program" className="!text-sm lg:!text-xs 2xl:!text-[13px] 3xl:!text-base !font-light !text-black dark:!text-white w-full !h-11.25 lg:!h-8.75 3xl:!h-11.25 rounded-[5px] border-[#C7C7C7] [&>svg]:text-black dark:[&>svg]:text-white">
-                    <SelectValue placeholder="Select Program">{selectedBrochure?.title}</SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectLabel>Select Program</SelectLabel>
-                      {brochures.map((b) => (
-                        <SelectItem key={b.id} value={b.id}>
-                          {withLineBreaks(b.title)}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </div>
-              <Button
-                disabled={!selectedBrochure}
-                onClick={handleDownload}
-                className="w-full !h-10 rounded-[5px] lg:gap-2.5 2xl:gap-3.75"
-              >
-                <span className="w-4.25 h-auto aspect-square overflow-hidden block">
-                  <Image
-                    src={"/images/download-icon.svg"}
-                    alt="Download Icon"
-                    width={15}
-                    height={15}
-                    className="w-full h-full object-contain"
-                  />
-                </span>
-                Download PDF
-              </Button>
-            </div>
             )}
           </div>
           <div className="w-(--width) lg:w-[calc(100%-var(--width))] max-sm:p-[10px_10px_25px_10px] lg:pl-10 xl:pl-15 2xl:pl-17.5 3xl:pl-22.5">
@@ -662,7 +662,7 @@ export default function Footer({ data = local_data, brochures = [] }) {
         </div>
         <div className="w-full h-auto my-[40px_30px] lg:my-[20px_30px] 2xl:my-[20px_40px] 3xl:my-[30px_50px] lg:border border-[#D4D4D4] lg:rounded-[7px] 2xl:rounded-[10px] overflow-hidden">
           <div className="w-full h-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.4fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_minmax(0,1.15fr)] gap-1 lg:gap-1 2xl:gap-2 3xl:gap-2">
-             {data?.bottomLinks.length>0 && data?.bottomLinks?.map((item, index) => (
+            {data?.bottomLinks.length > 0 && data?.bottomLinks?.map((item, index) => (
               <div
                 key={index}
                 className="lg:[--gap:25px] 2xl:[--gap:30px] 3xl:[--gap:40px] w-full h-full p-[10px_15px] lg:py-(--gap) lg:first:pl-(--gap) max-lg:border max-lg:border-(--basecolor)/10 md:border-r lg:border-[#D4D4D4] lg:last:border-0 block"
@@ -679,17 +679,15 @@ export default function Footer({ data = local_data, brochures = [] }) {
                     {withLineBreaks(item.title)}
                   </div>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#212121] dark:text-white lg:hidden transition-transform duration-300 ease-in-out ${
-                      openAccordion === index ? "rotate-180" : "rotate-0"
-                    }`}
+                    className={`w-4 h-4 text-[#212121] dark:text-white lg:hidden transition-transform duration-300 ease-in-out ${openAccordion === index ? "rotate-180" : "rotate-0"
+                      }`}
                   />
                 </button>
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] lg:grid-rows-[1fr] ${
-                    openAccordion === index
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] lg:grid-rows-[1fr] ${openAccordion === index
                       ? "grid-rows-[1fr]"
                       : "grid-rows-[0fr]"
-                  }`}
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <ul className="w-full h-auto block">
@@ -719,7 +717,7 @@ export default function Footer({ data = local_data, brochures = [] }) {
               Copyright © 2026 DSU. All Rights Reserved
             </div>
             <div className="text-sm lg:text-xs 3xl:text-sm font-normal text-white gap-2.5 flex items-center">
-              Designed & developed By:
+              Powered By:
               <Link
                 href={"https://www.intersmartsolution.com/"}
                 aria-label="Intersmart Link"
