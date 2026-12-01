@@ -3,12 +3,15 @@ import AcademicProgram from "@/components/sections/academics/academic-program";
 import { getSchoolDepartments } from "@/lib/api";
 import { departmentItems } from "@/lib/schools/items";
 import { loadSchoolTabData, schoolTabMetadata } from "@/lib/schools/tab-page";
+import { buildMetadata } from "@/lib/seo";
 
 const TAB = "departments";
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    return schoolTabMetadata(slug, TAB);
+    const metadata = await schoolTabMetadata(slug, TAB);
+    if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/${TAB}`).alternates;
+    return metadata;
 }
 
 // Only schools with departments have this tab; loadSchoolTabData 404s for the others.

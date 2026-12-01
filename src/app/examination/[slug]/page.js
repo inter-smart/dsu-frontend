@@ -1,5 +1,10 @@
 import ExaminationTemplate from "@/components/sections/examination/examination-template";
 import { getExaminationBySlug, getExaminations } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadExaminationBySlug = cache(getExaminationBySlug);
 
 export async function generateStaticParams() {
   const entries = (await getExaminations()) || [];
@@ -10,21 +15,19 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getExaminationBySlug(slug);
+  const pageData = await loadExaminationBySlug(slug);
 
   return {
     title:
       pageData?.seo?.metaTitle || "Examination | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/examination/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const pageData = await getExaminationBySlug(slug);
+  const pageData = await loadExaminationBySlug(slug);
 
   if (!pageData) return null;
 

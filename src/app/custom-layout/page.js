@@ -8,6 +8,7 @@ import AcademicMenubar from "@/components/sections/academics/academicMenubar";
 import { loadEntityMenu } from "@/lib/schools/entity";
 import { fetchAPI } from "@/lib/api/strapi";
 import { hasContent } from "@/lib/has-content";
+import { buildMetadata } from "@/lib/seo";
 
 // Served by proxy.js for pages whose "Page Layout" is "Flexible page": built from the page's own sections.
 const TOP_BAR_FLAGS = {
@@ -36,7 +37,8 @@ const getMenu = async (searchParams, page) => {
 
 export async function generateMetadata({ searchParams }) {
     const page = await getPage(searchParams);
-    return { title: page?.seo?.metaTitle, description: page?.seo?.metaDescription };
+    const { path } = await searchParams;
+    return buildMetadata(page?.seo, path || "/custom-layout");
 }
 
 export default async function CustomLayoutPage({ searchParams }) {

@@ -2,6 +2,11 @@ import { notFound, permanentRedirect } from "next/navigation";
 import InnerHero from "@/components/layout/common/InnerHero";
 import NewsEventsDetail from "@/components/sections/news-events/news-events-detail";
 import { getAnnouncementBySlug, getAnnouncements } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadAnnouncementBySlug = cache(getAnnouncementBySlug);
 
 
 
@@ -21,20 +26,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getAnnouncementBySlug(slug);
+  const pageData = await loadAnnouncementBySlug(slug);
 
   return {
     title: pageData?.seo?.metaTitle || undefined,
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/announcements/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const pageData = await getAnnouncementBySlug(slug);
+  const pageData = await loadAnnouncementBySlug(slug);
 
   if (!pageData) notFound();
   // only News & Event entries with type "Announcement" belong here

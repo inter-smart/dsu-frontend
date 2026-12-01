@@ -1,4 +1,4 @@
-import { redirectToSlug } from "@/lib/page-routes";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import AiFirstHero from "@/components/sections/ai-first/ai-first-hero";
 import AboutInitiative from "@/components/sections/ai-first/ai-first-about-initiative";
 import EducationAmplified from "@/components/sections/ai-first/ai-first-education-amplified";
@@ -9,6 +9,11 @@ import BePartOfFuture from "@/components/sections/ai-first/ai-first-be-part-of-f
 import ShapeFuture from "@/components/sections/ai-first/ai-first-shape-future";
 import ReadyCta from "@/components/sections/ai-first/ai-first-ready-cta";
 import { getAiFirstPage } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadAiFirstPage = cache(getAiFirstPage);
 
 const local_data = {
   hero: {
@@ -381,18 +386,18 @@ function mergeData(cms) {
 }
 
 export async function generateMetadata() {
-  const seo = (await getAiFirstPage())?.seo;
+  const seo = (await loadAiFirstPage())?.seo;
 
   return {
     title: seo?.metaTitle || "AI First @ DSU",
     description: seo?.metaDescription || undefined,
-    alternates: seo?.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: buildMetadata(seo, `/${(await getPageSlugs())?.["ai-first"] || "ai-first"}`).alternates,
   };
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("ai-first", viaSlug);
-  const data = mergeData(await getAiFirstPage());
+  const data = mergeData(await loadAiFirstPage());
 
   // The CMS sends { showSection: false } for a section switched off with "Show This Section".
   const hidden = (section) => section?.showSection === false;

@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
 import WhyChoose from "@/components/sections/academics/why-choose";
+import { buildMetadata } from "@/lib/seo";
 
 
 const local_data = {
@@ -140,4 +141,5 @@ export default function page() {
 export const metadata = {
     title: "Why Choose | Academics | Dayananda Sagar University",
     description: "Why Choose – Academics at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/academics/why-choose").alternates,
 };

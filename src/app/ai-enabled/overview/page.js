@@ -4,6 +4,7 @@ import AcademicContact from "@/components/sections/academics/academic-contact";
 import AiAcademicMenubar from "@/components/sections/ai-enabled/Ai-academicMenubar";
 import AiVisionMission from "@/components/sections/ai-enabled/Ai-vision-mission";
 import AiHighlights from "@/components/sections/ai-enabled/Ai-highlights";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -180,4 +181,5 @@ export default function page() {
 export const metadata = {
     title: "Overview | AI-Enabled | Dayananda Sagar University",
     description: "Overview – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/overview").alternates,
 };

@@ -6,6 +6,7 @@ import AiAcademicMenubar from "@/components/sections/ai-enabled/Ai-academicMenub
 import AiIndustryEngagement from "@/components/sections/ai-enabled/Ai-industry-enagement";
 import AiPartnerwithus from "@/components/sections/ai-enabled/Ai-partnerwithus";
 import AiRecentClinic from "@/components/sections/ai-enabled/Ai-recent-clinic";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -311,4 +312,5 @@ export default function page() {
 export const metadata = {
     title: "Industry Connect | AI-Enabled | Dayananda Sagar University",
     description: "Industry Connect – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/industry-connect").alternates,
 };

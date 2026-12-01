@@ -4,6 +4,7 @@ import FacultyPublications from "@/components/sections/faculty/faculty-publicati
 import FacultyAchievements from "@/components/sections/faculty/faculty-achievements";
 import FacultyProfessorInfo from "@/components/sections/faculty/faculty-professor-info";
 import { getFacultyBySlug } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
 
 
 
@@ -14,9 +15,7 @@ export async function generateMetadata({ params }) {
   return {
     title: pageData?.seo?.metaTitle || undefined,
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/${slug}`).alternates,
   };
 }
 

@@ -2,6 +2,7 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import AcademicCollaboration from "@/components/sections/academics/academic-collaboration";
 import AcademicPartners from "@/components/sections/academics/academic-partners";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -212,4 +213,5 @@ export default function page() {
 export const metadata = {
     title: "Industry Collabration | Academics | Dayananda Sagar University",
     description: "Industry Collabration – Academics at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/academics/industry-collabration").alternates,
 };

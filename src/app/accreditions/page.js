@@ -1,6 +1,11 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import ProfessionalAccredition from "@/components/sections/professional-accredition/professional-accredition";
 import { getAccreditationPage } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadAccreditationPage = cache(getAccreditationPage);
 
 
 
@@ -21,21 +26,19 @@ const DEFAULT_HERO = {
 };
 
 export async function generateMetadata() {
-  const pageData = await getAccreditationPage();
+  const pageData = await loadAccreditationPage();
 
   return {
     title:
       pageData?.seo?.metaTitle ||
       "Accreditations | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, "/accreditions").alternates,
   };
 }
 
 export default async function Page() {
-  const pageData = await getAccreditationPage();
+  const pageData = await loadAccreditationPage();
 
   // keep the local banner until one is uploaded in Strapi
   const hero = {

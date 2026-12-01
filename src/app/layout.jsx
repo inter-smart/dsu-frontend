@@ -18,6 +18,7 @@ const roboto = Roboto({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://dsu.edu.in"),
   title: "Dayananda Sagar University",
   description: "Dayananda Sagar University, Bengaluru: AI-driven programmes, research and innovation, industry collaborations and placements.",
   robots:

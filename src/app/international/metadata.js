@@ -1,9 +1,11 @@
+import { buildMetadata } from "@/lib/seo";
+
 // Page metadata of an International entry (shared by /international and /international/[slug])
-export function internationalMetadata(page) {
+export function internationalMetadata(page, path) {
     const metadata = {
         title: page?.seo?.metaTitle || page?.title || "International Admission",
     };
     if (page?.seo?.metaDescription) metadata.description = page.seo.metaDescription;
-    if (page?.seo?.canonicalUrl) metadata.alternates = { canonical: page.seo.canonicalUrl };
+    metadata.alternates = buildMetadata(page?.seo, path).alternates;
     return metadata;
 }

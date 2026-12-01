@@ -6,6 +6,11 @@ import NBAAccreditedProgram from "@/components/sections/NBA/NBA-accredited-progr
 import NBABoard from "@/components/sections/NBA/NBA-board";
 import ProfessionalAccredition from "@/components/sections/professional-accredition/professional-accredition";
 import { getAccreditationBySlug } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadAccreditationBySlug = cache(getAccreditationBySlug);
 
 
 
@@ -18,21 +23,19 @@ const DEFAULT_HERO_MEDIA = {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getAccreditationBySlug(slug);
+  const pageData = await loadAccreditationBySlug(slug);
 
   return {
     title:
       pageData?.seo?.metaTitle || "Accreditations | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/accreditions/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const pageData = await getAccreditationBySlug(slug);
+  const pageData = await loadAccreditationBySlug(slug);
 
   if (!pageData) notFound();
 

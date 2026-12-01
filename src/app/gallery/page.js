@@ -1,10 +1,14 @@
-import { seoMetadata } from "@/lib/seo";
-import { redirectToSlug } from "@/lib/page-routes";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import Gallery from "@/components/sections/gallery/gallery";
 import FlexibleSections from "@/components/flexible/FlexibleSections";
 import FloatingContactRail from "@/components/layout/common/floating-contact-rail";
 import { getGalleryPage, getGalleryItems } from "@/lib/api";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadGalleryPage = cache(getGalleryPage);
 
 
 
@@ -95,13 +99,15 @@ const local_data = {
 };
 
 export async function generateMetadata() {
-  const pageData = await getGalleryPage();
-  return seoMetadata(pageData?.seo, "Gallery | Dayananda Sagar University");
+  const pageData = await loadGalleryPage();
+  const metadata = seoMetadata(pageData?.seo, "Gallery | Dayananda Sagar University");
+  metadata.alternates = buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["gallery"] || "gallery"}`).alternates;
+  return metadata;
 }
 
 export default async function page({ viaSlug } = {}) {
   await redirectToSlug("gallery", viaSlug);
-  const pageData = await getGalleryPage();
+  const pageData = await loadGalleryPage();
   const items = await getGalleryItems();
 
   const hero = pageData?.hero || local_data.hero;

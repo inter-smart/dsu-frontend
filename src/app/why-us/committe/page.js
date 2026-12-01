@@ -3,6 +3,7 @@ import DSUAct from "@/components/sections/why-us/DSU-act";
 import DSUCommitee from "@/components/sections/why-us/DSU-Commitee";
 import { getCommittees } from "@/lib/api";
 import { getStudentSupportMenu } from "@/lib/api/women-redressal";
+import { buildMetadata } from "@/lib/seo";
 
 
 
@@ -137,4 +138,5 @@ export default async function Page() {
 export const metadata = {
     title: "Committee | Why Us | Dayananda Sagar University",
     description: "Committee – Why Us at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/why-us/committe").alternates,
 };

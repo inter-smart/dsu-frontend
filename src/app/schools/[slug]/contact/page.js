@@ -1,12 +1,15 @@
 import SchoolTabShell from "@/components/sections/academics/school-tab-shell";
 import AcademicContact from "@/components/sections/academics/academic-contact";
 import { hasContent, loadSchoolTabData, schoolTabMetadata } from "@/lib/schools/tab-page";
+import { buildMetadata } from "@/lib/seo";
 
 const TAB = "contact";
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    return schoolTabMetadata(slug, TAB);
+    const metadata = await schoolTabMetadata(slug, TAB);
+    if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/${TAB}`).alternates;
+    return metadata;
 }
 
 export default async function Page({ params }) {

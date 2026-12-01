@@ -1,5 +1,10 @@
 import StudentSuccessTemplate from "@/components/sections/placements/templates/StudentSuccessTemplate";
 import { getPlacementStudentSuccessPage } from "@/lib/api/placement";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadPlacementStudentSuccessPage = cache(getPlacementStudentSuccessPage);
 
 const local_data = {
   seo: {
@@ -392,10 +397,11 @@ const local_data = {
 };
 
 export async function generateMetadata() {
-  const apiData = await getPlacementStudentSuccessPage();
+  const apiData = await loadPlacementStudentSuccessPage();
   return {
     title: apiData?.seo?.metaTitle || local_data.seo.metaTitle,
     description: apiData?.seo?.metaDescription || local_data.seo.metaDescription,
+    alternates: buildMetadata(apiData?.seo, "/placement/student-success").alternates,
   };
 }
 
@@ -410,7 +416,7 @@ const fallback = {
 };
 
 export default async function page() {
-    const apiData = await getPlacementStudentSuccessPage();
+    const apiData = await loadPlacementStudentSuccessPage();
 
     // API data when the entry exists, otherwise the static local_data
     return <StudentSuccessTemplate data={apiData || fallback} />;

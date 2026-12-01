@@ -1,5 +1,10 @@
 import RecruitersIndustryTemplate from "@/components/sections/placements/templates/RecruitersIndustryTemplate";
 import { getPlacementRecruitersIndustryPage } from "@/lib/api/placement";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadPlacementRecruitersIndustryPage = cache(getPlacementRecruitersIndustryPage);
 
 const IMG = "/images/recruiters-industry";
 
@@ -308,11 +313,12 @@ const local_data = {
 };
 
 export async function generateMetadata() {
-  const apiData = await getPlacementRecruitersIndustryPage();
+  const apiData = await loadPlacementRecruitersIndustryPage();
   return {
     title: apiData?.seo?.metaTitle || local_data.seo.metaTitle,
     description:
       apiData?.seo?.metaDescription || local_data.seo.metaDescription,
+    alternates: buildMetadata(apiData?.seo, "/placement/recruiters-industry").alternates,
   };
 }
 
@@ -328,7 +334,7 @@ const fallback = {
 };
 
 export default async function page() {
-    const apiData = await getPlacementRecruitersIndustryPage();
+    const apiData = await loadPlacementRecruitersIndustryPage();
 
     // API data when the entry exists, otherwise the static local_data
     return <RecruitersIndustryTemplate data={apiData || fallback} />;

@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const isLive = process.env.DEPLOY_ENV === "live";
 
 const nextConfig: NextConfig = {
+  htmlLimitedBots: /.*/,
   // Inlined at build time so metadata and robots.txt agree with the headers
   env: { SITE_INDEXABLE: String(isLive) },
   async headers() {

@@ -1,14 +1,20 @@
 import CeadcTemplate from "@/components/sections/why-us/templates/ceadc-template";
 import { getCeadcPage } from "@/lib/api/ceadc";
 import { getStudentSupportMenu } from "@/lib/api/women-redressal";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadCeadcPage = cache(getCeadcPage);
 
 export const revalidate = 60;
 
 export async function generateMetadata() {
-  const apiData = await getCeadcPage();
+  const apiData = await loadCeadcPage();
   return {
     title: apiData?.seo?.metaTitle || "CEADC | Dayananda Sagar University",
     description: apiData?.seo?.metaDescription || undefined,
+    alternates: buildMetadata(apiData?.seo, "/why-us/CEADC").alternates,
   };
 }
 
@@ -189,7 +195,7 @@ const local_data = {
 };
 
 export default async function Page() {
-  const apiData = await getCeadcPage();
+  const apiData = await loadCeadcPage();
   const menu = await getStudentSupportMenu();
 
   // API data when the entry exists, otherwise the static local_data

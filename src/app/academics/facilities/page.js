@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar"; 
 import AcademicFacilities from "@/components/sections/academics/academic-facilities";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -161,4 +162,5 @@ export default function page() {
 export const metadata = {
     title: "Facilities | Academics | Dayananda Sagar University",
     description: "Facilities – Academics at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/academics/facilities").alternates,
 };

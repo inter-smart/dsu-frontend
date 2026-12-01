@@ -1,10 +1,15 @@
-import { redirectToSlug } from "@/lib/page-routes";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import HistoryDetails from "@/components/sections/history/history-Details";
 import HistoryNewpahse from "@/components/sections/history/history-newpahse";
 import HistoryPillers from "@/components/sections/history/history-pillers";
 import HistoryTimeline from "@/components/sections/history/history-Timeline";
 import { getHistoryPage } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadHistoryPage = cache(getHistoryPage);
 
 const FALLBACK_BANNER = "/images/about-Banner.jpg";
 
@@ -66,20 +71,18 @@ function getValidSections(page) {
 }
 
 export async function generateMetadata() {
-  const pageData = await getHistoryPage();
+  const pageData = await loadHistoryPage();
 
   return {
     title: pageData?.seo?.metaTitle || "History | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["history"] || "history"}`).alternates,
   };
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("history", viaSlug);
-  const pageData = await getHistoryPage();
+  const pageData = await loadHistoryPage();
 
   if (!pageData) return null;
 

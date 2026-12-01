@@ -3,6 +3,7 @@ import AcademicAchievements from "@/components/sections/academics/academic-achie
 import PlacementmenuBar from "@/components/sections/placements/PlacementmenuBar";
 import SchoolPlacement from "@/components/sections/placements/School-placement";
 import StudentSuccessStories from "@/components/sections/placements/student-success-stories";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -208,4 +209,5 @@ export default function page() {
 export const metadata = {
     title: "Statistics | Placement | Dayananda Sagar University",
     description: "Statistics – Placement at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/placement/Statistics").alternates,
 };

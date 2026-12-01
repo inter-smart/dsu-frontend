@@ -5,13 +5,16 @@ import AcademicOverview from "@/components/sections/academics/academic-overview"
 import AcademicContact from "@/components/sections/academics/academic-contact";
 import { getSchoolTab } from "@/lib/api";
 import { hasContent, usesDepartments, schoolTabMetadata } from "@/lib/schools/tab-page";
+import { buildMetadata } from "@/lib/seo";
 
 
 
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    return schoolTabMetadata(slug, "overview");
+    const metadata = await schoolTabMetadata(slug, "overview");
+    if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/overview`).alternates;
+    return metadata;
 }
 
 export default async function Page({ params }) {

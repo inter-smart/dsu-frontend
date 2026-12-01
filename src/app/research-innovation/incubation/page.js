@@ -2,6 +2,11 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import PhdProgrammes from "@/components/sections/reseach-innovation/PhdProgrammes";
 import IndustryCentres from "@/components/sections/reseach-innovation/IndustryCentres";
 import { getIncubationPage, INCUBATION_LISTING_PATH } from "@/lib/api/incubation";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadIncubationPage = cache(getIncubationPage);
 
 const local_data = {
     hero: {
@@ -53,7 +58,7 @@ const local_data = {
 // The "Incubation & Entrepreneurship Page" single type + a card per published entry; the static
 // content above for whatever is not published yet.
 const loadPage = async () => {
-    const cms = await getIncubationPage();
+    const cms = await loadIncubationPage();
     return {
         seo: cms?.seo || null,
         hero: cms?.hero || local_data.hero,
@@ -67,6 +72,7 @@ export async function generateMetadata() {
     return {
         title: page.seo?.metaTitle || "Incubation & Entrepreneurship | Dayananda Sagar University",
         description: page.seo?.metaDescription || "Incubation & Entrepreneurship",
+        alternates: buildMetadata(page.seo, INCUBATION_LISTING_PATH).alternates,
     };
 }
 

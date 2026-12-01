@@ -11,3 +11,18 @@ export function seoMetadata(seo, fallbackTitle) {
         openGraph: title || description ? { title, description } : undefined,
     };
 }
+
+// Canonical URL plus the CMS meta title / description; a blank CMS field is left unset so the layout default applies.
+export function buildMetadata(seo, path) {
+    const metadata = { alternates: { canonical: path } };
+    if (seo && seo.metaTitle) {
+        metadata.title = seo.metaTitle;
+    }
+    if (seo && seo.metaDescription) {
+        metadata.description = seo.metaDescription;
+    }
+    if (seo && seo.canonicalUrl) {
+        metadata.alternates.canonical = seo.canonicalUrl;
+    }
+    return metadata;
+}

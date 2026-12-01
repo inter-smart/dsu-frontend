@@ -1,4 +1,4 @@
-import { redirectToSlug } from "@/lib/page-routes";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import ArchitectureSection from "@/components/sections/NVIDIA/architecture-section"
 import BannerSection from "@/components/sections/NVIDIA/banner-section"
 import JourneySection from "@/components/sections/NVIDIA/journey-section"
@@ -12,6 +12,11 @@ import GatewaySection from "@/components/sections/NVIDIA/gateway-section"
 import MasterAi from "@/components/sections/NVIDIA/MasterAi"
 import { getNvidiaPage } from "@/lib/api"
 import { mergeData } from "@/lib/utils"
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadNvidiaPage = cache(getNvidiaPage);
 
 
 const local_data = {
@@ -933,19 +938,19 @@ const DEFAULT_TITLE = "NVIDIA AI Centre of Excellence | Dayananda Sagar Universi
 
 
 export async function generateMetadata() {
-    const pageData = await getNvidiaPage();
+    const pageData = await loadNvidiaPage();
     const seo = pageData?.seo;
 
     return {
         title: seo?.metaTitle || local_data.seo.metaTitle || DEFAULT_TITLE,
         description: seo?.metaDescription || undefined,
-        alternates: seo?.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+        alternates: buildMetadata(seo, `/${(await getPageSlugs())?.["nvidia"] || "NVIDIA"}`).alternates,
     };
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("nvidia", viaSlug);
-    const pageData = await getNvidiaPage();
+    const pageData = await loadNvidiaPage();
     const data = mergeData(pageData, local_data);
 
     // The CMS sends { showSection: false } for a section switched off with "Show This Section".

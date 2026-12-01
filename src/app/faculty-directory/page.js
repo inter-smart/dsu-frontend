@@ -1,8 +1,12 @@
-import { seoMetadata } from "@/lib/seo";
-import { redirectToSlug } from "@/lib/page-routes";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import FacultyDirectoryListing from "@/components/sections/faculty/faculty-directory-listing";
 import { getFacultyDirectoryPage } from "@/lib/api";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadFacultyDirectoryPage = cache(getFacultyDirectoryPage);
 
 
 
@@ -254,13 +258,15 @@ const local_data = {
 };
 
 export async function generateMetadata() {
-  const pageData = await getFacultyDirectoryPage();
-  return seoMetadata(pageData?.seo, "Faculty Directory | Dayananda Sagar University");
+  const pageData = await loadFacultyDirectoryPage();
+  const metadata = seoMetadata(pageData?.seo, "Faculty Directory | Dayananda Sagar University");
+  metadata.alternates = buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["faculty-directory"] || "faculty-directory"}`).alternates;
+  return metadata;
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("faculty-directory", viaSlug);
-  const page = await getFacultyDirectoryPage();
+  const page = await loadFacultyDirectoryPage();
   const hero = page?.hero;
   // `local_data` until Strapi is reachable and has published faculty
   const facultyListing = page?.facultyListing;

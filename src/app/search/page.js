@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { searchSite } from "@/lib/api/search";
+import { buildMetadata } from "@/lib/seo";
 
 const PAGE_SIZE = 10;
 const MIN_QUERY = 2;
@@ -15,6 +16,7 @@ export async function generateMetadata({ searchParams }) {
   return {
     title: q ? `Search results for "${q}"` : "Search",
     robots: { index: false, follow: true },
+    alternates: buildMetadata(null, "/search").alternates,
   };
 }
  

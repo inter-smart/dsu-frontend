@@ -3,6 +3,11 @@ import PhdProgrammes from "@/components/sections/reseach-innovation/PhdProgramme
 import IndustryCentres from "@/components/sections/reseach-innovation/IndustryCentres";
 import { redirect } from "next/navigation";
 import { DEFAULT_INNOVATION_SLUG, getInnovationPage, innovationListingPath } from "@/lib/api/innovation";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadInnovationPage = cache(getInnovationPage);
 
 
 export const local_data = {
@@ -134,7 +139,7 @@ export const local_data = {
 // The "Innovation Page" single type + a card per published "Innovation" entry; the static content
 // above for whatever is not published yet.
 const loadPage = async () => {
-    const cms = await getInnovationPage();
+    const cms = await loadInnovationPage();
     return {
         slug: cms?.slug || DEFAULT_INNOVATION_SLUG,
         seo: cms?.seo || null,
@@ -149,6 +154,7 @@ export async function generateMetadata() {
     return {
         title: page.seo?.metaTitle || "Innovation | Dayananda Sagar University",
         description: page.seo?.metaDescription || "Innovation",
+        alternates: buildMetadata(page.seo, innovationListingPath(page.slug)).alternates,
     };
 }
 

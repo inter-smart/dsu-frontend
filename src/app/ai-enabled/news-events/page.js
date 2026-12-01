@@ -3,6 +3,7 @@ import AcademicCollaboration from "@/components/sections/academics/academic-coll
 import AcademicPartners from "@/components/sections/academics/academic-partners";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
 import NewsEvents from "@/components/sections/news-events/news-events";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -120,4 +121,5 @@ export default function page() {
 export const metadata = {
     title: "News Events | AI-Enabled | Dayananda Sagar University",
     description: "News Events – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/news-events").alternates,
 };

@@ -1,6 +1,11 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import IQAC from "@/components/sections/why-us/IQAC";
 import { getIqacPageBySlug } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadIqacPageBySlug = cache(getIqacPageBySlug);
 
 const local_data = {
     hero: {
@@ -70,7 +75,7 @@ export const revalidate = 60;
 
 export default async function page() {
     // CMS entry (slug "IQAC-activities", template "IQAC-activities") when published, otherwise local_data
-    const cms = await getIqacPageBySlug("IQAC-activities");
+    const cms = await loadIqacPageBySlug("IQAC-activities");
     const apiPage = cms?.template === "IQAC-activities" && cms.activitiesSection ? cms : null;
 
     return (
@@ -81,7 +86,10 @@ export default async function page() {
     );
 }
 
-export const metadata = {
-    title: "IQAC Activities | Why Us | Dayananda Sagar University",
-    description: "Internal Quality Assurance Cell (IQAC) activities, seminars, workshops, and quality enhancement initiatives at Dayananda Sagar University.",
-};
+export async function generateMetadata() {
+    const seo = (await loadIqacPageBySlug("IQAC-activities"))?.seo;
+    const metadata = buildMetadata(seo, "/why-us/IQAC-activities");
+    if (!metadata.title) metadata.title = "IQAC Activities | Why Us | Dayananda Sagar University";
+    if (!metadata.description) metadata.description = "Internal Quality Assurance Cell (IQAC) activities, seminars, workshops, and quality enhancement initiatives at Dayananda Sagar University.";
+    return metadata;
+}

@@ -1,5 +1,10 @@
 import InternshipTemplate from "@/components/sections/placements/templates/InternshipTemplate";
 import { getPlacementInternshipPage } from "@/lib/api/placement";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadPlacementInternshipPage = cache(getPlacementInternshipPage);
 
 const local_data = {
     id: 24,
@@ -293,10 +298,11 @@ const local_data = {
 }
 
 export async function generateMetadata() {
-    const apiData = await getPlacementInternshipPage();
+    const apiData = await loadPlacementInternshipPage();
     return {
         title: apiData?.seo?.metaTitle || local_data.seo.metaTitle,
         description: apiData?.seo?.metaDescription || local_data.seo.metaDescription,
+        alternates: buildMetadata(apiData?.seo, "/placement/internship").alternates,
     };
 }
 
@@ -312,7 +318,7 @@ const fallback = {
 };
 
 export default async function page() {
-    const apiData = await getPlacementInternshipPage();
+    const apiData = await loadPlacementInternshipPage();
 
     // API data when the entry exists, otherwise the static local_data
     return <InternshipTemplate data={apiData || fallback} />;

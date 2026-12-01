@@ -4,6 +4,7 @@ import AcademicCollaboration from "@/components/sections/academics/academic-coll
 import AcademicFacultyAchievements from "@/components/sections/academics/academic-faculty-achievements";
 import AcademicPartners from "@/components/sections/academics/academic-partners";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
   id: 24,
@@ -172,4 +173,5 @@ export default function page() {
 export const metadata = {
     title: "Achievements | Academics | Dayananda Sagar University",
     description: "Achievements – Academics at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/academics/achievements").alternates,
 };

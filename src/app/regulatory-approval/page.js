@@ -1,7 +1,12 @@
-import { redirectToSlug } from "@/lib/page-routes";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import RegulatoryApprovalList from "@/components/sections/regulatory-approval/approval-list";
 import { getRegulatoryApprovalPage } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadRegulatoryApprovalPage = cache(getRegulatoryApprovalPage);
 
 
 
@@ -15,22 +20,20 @@ const DEFAULT_HERO = {
 };
 
 export async function generateMetadata() {
-  const pageData = await getRegulatoryApprovalPage();
+  const pageData = await loadRegulatoryApprovalPage();
 
   return {
     title:
       pageData?.seo?.metaTitle ||
       "Regulatory Approvals | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["regulatory-approval"] || "regulatory-approval"}`).alternates,
   };
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("regulatory-approval", viaSlug);
-  const pageData = await getRegulatoryApprovalPage();
+  const pageData = await loadRegulatoryApprovalPage();
 
   return (
     <>

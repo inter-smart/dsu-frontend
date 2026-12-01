@@ -1,10 +1,14 @@
-import { seoMetadata } from "@/lib/seo";
-import { redirectToSlug } from "@/lib/page-routes";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 ﻿import InnerHero from "@/components/layout/common/InnerHero";
 import NationalRanking from "@/components/sections/national-Ranking/national-Ranking";
 import NationalRankingStats from "@/components/sections/national-Ranking/national-Ranking-stats";
 import FlexibleSections from "@/components/flexible/FlexibleSections";
 import { getNationalRankingPage } from "@/lib/api";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadNationalRankingPage = cache(getNationalRankingPage);
 
 
 
@@ -130,13 +134,15 @@ const local_data = {
   ],
 };
 export async function generateMetadata() {
-  const pageData = await getNationalRankingPage();
-  return seoMetadata(pageData?.seo, "National Ranking | Dayananda Sagar University");
+  const pageData = await loadNationalRankingPage();
+  const metadata = seoMetadata(pageData?.seo, "National Ranking | Dayananda Sagar University");
+  metadata.alternates = buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["national-ranking"] || "national-ranking"}`).alternates;
+  return metadata;
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("national-ranking", viaSlug);
-  const data = await getNationalRankingPage();
+  const data = await loadNationalRankingPage();
 
   if (!data) return null;
 

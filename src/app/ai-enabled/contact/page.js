@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar"; 
 import AcademicContact from "@/components/sections/academics/academic-contact";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -76,4 +77,5 @@ export default function page() {
 export const metadata = {
     title: "Contact | AI-Enabled | Dayananda Sagar University",
     description: "Contact – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/contact").alternates,
 };

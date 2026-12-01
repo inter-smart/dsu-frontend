@@ -1,9 +1,13 @@
-import { seoMetadata } from "@/lib/seo";
-import { redirectToSlug } from "@/lib/page-routes";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import Journey from "@/components/layout/common/journey";
 import Contact from "@/components/sections/contact/contact";
 import { getContactPage } from "@/lib/api";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadContactPage = cache(getContactPage);
 
 
 
@@ -243,13 +247,15 @@ import { getContactPage } from "@/lib/api";
 // };
 
 export async function generateMetadata() {
-  const pageData = await getContactPage();
-  return seoMetadata(pageData?.seo, "Contact Us | Dayananda Sagar University");
+  const pageData = await loadContactPage();
+  const metadata = seoMetadata(pageData?.seo, "Contact Us | Dayananda Sagar University");
+  metadata.alternates = buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["contact"] || "contact"}`).alternates;
+  return metadata;
 }
 
 export default async function Page({ viaSlug } = {}) {
   await redirectToSlug("contact", viaSlug);
-  const data = await getContactPage();
+  const data = await loadContactPage();
   const pageData = data || {};
 
   const hero = pageData.hero?.heroMedia

@@ -1,6 +1,7 @@
 ﻿import InnerHero from "@/components/layout/common/InnerHero" 
 import DSUCell from "@/components/sections/why-us/DSU-Cell"
 import { getStudentSupportMenu } from "@/lib/api/women-redressal";
+import { buildMetadata } from "@/lib/seo";
 
 
 
@@ -90,4 +91,5 @@ export default async function Page() {
 export const metadata = {
     title: "Support Cell | Why Us | Dayananda Sagar University",
     description: "Support Cell – Why Us at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/why-us/support-cell").alternates,
 };
