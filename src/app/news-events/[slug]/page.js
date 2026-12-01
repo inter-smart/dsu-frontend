@@ -15,6 +15,9 @@ const DEFAULT_HERO_MEDIA = {
   mime: "image/png",
 };
 
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const items = (await getNewsEvents()) || [];
   return items
