@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Roboto } from "next/font/google";
+import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -51,18 +52,6 @@ export default async function RootLayout({ children }) {
           }}
         />
 
-        {/* Google Analytics (Universal Analytics) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-62364370-1', 'auto');
-  ga('send', 'pageview');`,
-          }}
-        />
-
         {/* Google Analytics 4 */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-SRLEQFR0SN" />
         <script
@@ -88,18 +77,24 @@ export default async function RootLayout({ children }) {
           <PageLoader />
         </ThemeProvider>
 
-        {/* Plumb5 */}
-        <script
+        {/* Third-party scripts that change the DOM load after hydration, to avoid mismatches */}
+
+        {/* Google Analytics (Universal Analytics) */}
+        <Script
+          id="google-universal-analytics"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function () {
-  var p5 = document.createElement('script');
-  p5.type = 'text/javascript';
-  p5.src = 'https://src.plumb5.com/dsu_edu_in.js';
-  var p5s = document.getElementsByTagName('script')[0];
-  p5s.parentNode.insertBefore(p5, p5s);
-})();`,
+            __html: `(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-62364370-1', 'auto');
+  ga('send', 'pageview');`,
           }}
         />
+
+        {/* Plumb5 */}
+        <Script src="https://src.plumb5.com/dsu_edu_in.js" strategy="afterInteractive" />
       </body>
     </html>
   );
