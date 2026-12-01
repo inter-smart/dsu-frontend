@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 
+// Only the live server (DEPLOY_ENV=live) may be indexed; beta and local stay hidden from search engines
+const isLive = process.env.DEPLOY_ENV === "live";
+
 const nextConfig: NextConfig = {
+  // Inlined at build time so metadata and robots.txt agree with the headers
+  env: { SITE_INDEXABLE: String(isLive) },
   async headers() {
     return [{ source: "/:path*", headers: [
-      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+      ...(isLive ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]),
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

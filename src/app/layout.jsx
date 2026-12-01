@@ -20,7 +20,10 @@ const roboto = Roboto({
 export const metadata = {
   title: "Dayananda Sagar University",
   description: "Dayananda Sagar University, Bengaluru: AI-driven programmes, research and innovation, industry collaborations and placements.",
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noarchive: true } },
+  robots:
+    process.env.SITE_INDEXABLE === "true"
+      ? { index: true, follow: true }
+      : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noarchive: true } },
 };
 
 export default async function RootLayout({ children }) {
