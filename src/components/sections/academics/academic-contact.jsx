@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useState, useEffect } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,10 +18,15 @@ import {
     SelectValue,
 } from "@/components/ui/select"; 
 import { withLineBreaks } from "@/lib/line-breaks";
+import { loadRecaptcha, recaptchaHeaders } from "@/lib/recaptcha";
 
 const inputStyle = `h-[40px] 2xl:h-[45px] 3xl:h-[60px] w-full border border-black/10 rounded-[3px] 2xl:rounded-[4px] 3xl:rounded-[5px] border-[#E5E7EB] dark:border-[#333] bg-white dark:bg-[#1f1f1f]  text-[11px] xl:text-[13px] 2xl:text-[14px] 3xl:text-[16px]  font-normal placeholder:text-[#4A5565]/50 text-[#212121] dark:text-[#F9FAFB]`
 
 export default function AcademicContact({ data, schoolSlug }) {
+    useEffect(() => {
+        loadRecaptcha();
+    }, []);
+
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -75,7 +80,7 @@ export default function AcademicContact({ data, schoolSlug }) {
             const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
             const response = await fetch(`${baseUrl}/api/school-enquiries`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...(await recaptchaHeaders("school_enquiry")) },
                 body: JSON.stringify({
                     data: {
                         name: values.name,

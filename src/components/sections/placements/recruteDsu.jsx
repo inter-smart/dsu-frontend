@@ -2,7 +2,7 @@
 
 import FormError from "@/components/ui/form-error";
 import { clean, validateName, validateSubject, validateEmail, validatePhone, validateMessage, useFieldErrors } from "@/lib/form-validation";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,10 +16,15 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { withLineBreaks } from "@/lib/line-breaks";
+import { loadRecaptcha, recaptchaHeaders } from "@/lib/recaptcha";
 
 const inputStyle = `h-[40px] 2xl:h-[45px] 3xl:h-[50px] w-full border border-black/10 rounded-[4px] 2xl:rounded-[6px] border-[#E5E7EB] dark:border-[#333] bg-white dark:bg-[#1f1f1f] text-[11px] xl:text-[13px] 2xl:text-[14px] font-normal placeholder:text-[#9CA3AF] text-[#212121] dark:text-[#F9FAFB] focus-visible:ring-1 focus-visible:ring-[#F97316]`;
 
 export default function RecruiteDsu({ data }) {
+    useEffect(() => {
+        loadRecaptcha();
+    }, []);
+
     const {
         leftCard = {
             title: "Recruit the Talent That Moves Your Organisation Forward.",
@@ -94,7 +99,7 @@ export default function RecruiteDsu({ data }) {
             const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
             const response = await fetch(`${baseUrl}/api/recruit-enquiries`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...(await recaptchaHeaders("recruit_enquiry")) },
                 body: JSON.stringify({ data: payload }),
             });
 
