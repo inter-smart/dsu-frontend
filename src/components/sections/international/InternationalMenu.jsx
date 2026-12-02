@@ -10,7 +10,7 @@ export async function getInternationalMenuItems() {
         .filter((e) => e.slug)
         .map((e) => ({
             label: e.title,
-            href: e.slug === mainSlug ? "/international" : `/international/${e.slug}`,
+            href: e.slug === mainSlug ? "/internationals" : `/internationals/${e.slug}`,
         }));
 }
 

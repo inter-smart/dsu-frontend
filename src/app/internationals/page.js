@@ -7,7 +7,7 @@ import { cache } from "react";
 const loadInternationalPage = cache(getInternationalPage);
 
 export async function generateMetadata() {
-    return internationalMetadata(await loadInternationalPage(), "/international");
+    return internationalMetadata(await loadInternationalPage(), "/internationals");
 }
 
 export default async function Page() {

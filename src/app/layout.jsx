@@ -5,13 +5,14 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import SmoothScrollProvider from "@/components/providers/smooth-scroll-provider";
-import { getHeader, getFooter } from "@/lib/api/layout";
+import { getHeader, getFooter, getFloatingAction } from "@/lib/api/layout";
 import { getProgrammes } from "@/lib/api/academics";
 import FileLinkTarget from "@/components/providers/file-link-target";
 import PreviewBanner from "@/components/layout/common/preview-banner";
 import ScrollReveal from "@/components/providers/scroll-reveal";
 import SidebarWidget from "@/components/layout/common/sidebar-widget";
 import PageLoader from "@/components/providers/PageLoader";
+import { defaultOpenGraph } from "@/lib/seo";
 
 const roboto = Roboto({
   variable: "--font-sans",
@@ -22,6 +23,7 @@ export const metadata = {
   metadataBase: new URL("https://dsu.edu.in"),
   title: "Dayananda Sagar University",
   description: "Dayananda Sagar University, Bengaluru: AI-driven programmes, research and innovation, industry collaborations and placements.",
+  openGraph: defaultOpenGraph,
   robots:
     process.env.SITE_INDEXABLE === "true"
       ? { index: true, follow: true }
@@ -29,10 +31,11 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const [header, footer, programmes] = await Promise.all([
+  const [header, footer, programmes, floatingAction] = await Promise.all([
     getHeader(),
     getFooter(),
     getProgrammes().catch(() => []),
+    getFloatingAction(),
   ]);
   const brochures = (Array.isArray(programmes) ? programmes : [])
     .filter((p) => p?.brochure?.url)
@@ -70,7 +73,7 @@ export default async function RootLayout({ children }) {
             <main className="flex-1">{children}</main>
             <Footer data={footer ?? undefined} brochures={brochures} />
             <ScrollReveal />
-            <SidebarWidget />
+            <SidebarWidget {...floatingAction} />
             <FileLinkTarget />
             <PreviewBanner />
           </SmoothScrollProvider>

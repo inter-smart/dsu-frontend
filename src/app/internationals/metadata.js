@@ -1,6 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 
-// Page metadata of an International entry (shared by /international and /international/[slug])
+// Page metadata of an International entry (shared by /internationals and /internationals/[slug])
 export function internationalMetadata(page, path) {
     const metadata = {
         title: page?.seo?.metaTitle || page?.title || "International Admission",

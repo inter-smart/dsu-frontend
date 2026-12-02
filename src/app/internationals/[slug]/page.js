@@ -7,12 +7,12 @@ import { cache } from "react";
 // Shared by the metadata and the page so Strapi is queried once per request.
 const loadInternationalPageBySlug = cache(getInternationalPageBySlug);
 
-// Every other International entry (a second International Admission design or a Flexible Page) lives at /international/<slug>
+// Every other International entry (a second International Admission design or a Flexible Page) lives at /internationals/<slug>
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const entry = await loadInternationalPageBySlug(slug);
-    // the admission template is the same page as /international
-    const path = entry?.template === "international-admission" ? "/international" : `/international/${slug}`;
+    // the admission template is the same page as /internationals
+    const path = entry?.template === "international-admission" ? "/internationals" : `/internationals/${slug}`;
     return internationalMetadata(entry, path);
 }
 
