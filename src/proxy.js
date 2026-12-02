@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+// Same base as fetchAPI (lib/api/strapi.js): on the server the CMS is reached through its private address
+// (STRAPI_INTERNAL_URL) when set. The live server cannot always reach its own public URL; with that URL the
+// list below never loaded, so no "Flexible page" layout and no CMS redirect was ever applied.
+const STRAPI_URL =
+  process.env.STRAPI_INTERNAL_URL || process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 const TTL = 30_000; // how long the list counts as fresh
 const TIMEOUT = 3_000; // never hold a page request longer than this on the CMS
 // first segments under /ai-enabled that are static pages (src/app/ai-enabled/<name>), not school slugs
