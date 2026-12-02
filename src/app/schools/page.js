@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getSchools } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Schools" };
+export const metadata = { title: "Schools", alternates: buildMetadata(null, "/schools").alternates };
 
 export default async function Page() {
   const schools = await getSchools();

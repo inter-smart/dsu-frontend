@@ -12,6 +12,12 @@ import {
     getInnovationListingSlug,
     innovationDetailPath,
 } from "@/lib/api/innovation";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadInnovationBySlug = cache(getInnovationBySlug);
+const loadInnovationListingSlug = cache(getInnovationListingSlug);
 
 
 const blocks = (text) => [
@@ -383,10 +389,11 @@ export const local_data = [
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    const cms = await getInnovationBySlug(slug);
-    if (cms) return { title: cms.seo?.metaTitle || cms.title, description: cms.seo?.metaDescription };
+    const cms = await loadInnovationBySlug(slug);
+    const path = innovationDetailPath(await loadInnovationListingSlug(), slug);
+    if (cms) return { title: cms.seo?.metaTitle || cms.title, description: cms.seo?.metaDescription, alternates: buildMetadata(cms.seo, path).alternates };
     const page = local_data.find((item) => item.slug === slug);
-    return page ? { title: `${page.detail?.heading || "Innovation"} | Dayananda Sagar University` } : {};
+    return page ? { title: `${page.detail?.heading || "Innovation"} | Dayananda Sagar University`, alternates: buildMetadata(null, path).alternates } : {};
 }
 
 // A published "Innovation" entry with this slug; the static page above while there is none.
@@ -395,11 +402,11 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params, viaSlug }) {
     const { slug } = await params;
     if (!viaSlug) {
-        const listingSlug = await getInnovationListingSlug();
+        const listingSlug = await loadInnovationListingSlug();
         if (listingSlug !== DEFAULT_INNOVATION_SLUG) redirect(innovationDetailPath(listingSlug, slug));
     }
 
-    const cms = await getInnovationBySlug(slug);
+    const cms = await loadInnovationBySlug(slug);
     if (cms) return <CmsPageView page={cms} />;
 
     const page = local_data.find((item) => item.slug === slug);

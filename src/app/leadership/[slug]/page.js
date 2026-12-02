@@ -2,10 +2,15 @@ import { notFound } from "next/navigation";
 import InnerHero from "@/components/layout/common/InnerHero";
 import ChancellorMessage from "@/components/sections/chancellor/chancellor-message";
 import { getLeadershipMemberBySlug } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadLeadershipMemberBySlug = cache(getLeadershipMemberBySlug);
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const member = await getLeadershipMemberBySlug(slug);
+  const member = await loadLeadershipMemberBySlug(slug);
 
   return {
     title:
@@ -14,15 +19,13 @@ export async function generateMetadata({ params }) {
         ? `${member.name} | Dayananda Sagar University`
         : "Leadership | Dayananda Sagar University"),
     description: member?.seo?.metaDescription || undefined,
-    alternates: member?.seo?.canonicalUrl
-      ? { canonical: member.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(member?.seo, `/leadership/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const member = await getLeadershipMemberBySlug(slug);
+  const member = await loadLeadershipMemberBySlug(slug);
 
   if (!member) notFound();
 

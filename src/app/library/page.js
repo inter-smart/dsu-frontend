@@ -1,17 +1,23 @@
 import { notFound } from "next/navigation";
 import CmsPageView from "@/components/flexible/CmsPageView";
 import { getLibraryBySlug } from "@/lib/api/library";
-import { seoMetadata } from "@/lib/seo";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
 import { libraryMenu } from "@/lib/library-menu";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadLibraryBySlug = cache(getLibraryBySlug);
 
 // The Library page: the "Library" entry with the slug "library" (About Library template, or flexible sections)
 export async function generateMetadata() {
-    const page = await getLibraryBySlug("library");
-    return seoMetadata(page?.seo, page?.hero?.title || page?.title || "Library");
+    const page = await loadLibraryBySlug("library");
+    const metadata = seoMetadata(page?.seo, page?.hero?.title || page?.title || "Library");
+    metadata.alternates = buildMetadata(page?.seo, "/library").alternates;
+    return metadata;
 }
 
 export default async function Page() {
-    const page = await getLibraryBySlug("library");
+    const page = await loadLibraryBySlug("library");
     if (!page) notFound();
 
     return <CmsPageView page={{ ...page, sidebar: libraryMenu(page.menu) }} sidebarLayout={page.template === "flexible-page"} />;

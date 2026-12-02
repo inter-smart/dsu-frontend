@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero"; 
 import AiBSCMenubar from "@/components/sections/ai-enabled/BSC-nursing/bsc-Menubar";
 import BscDownloads from "@/components/sections/ai-enabled/BSC-nursing/downloads";
+import { buildMetadata } from "@/lib/seo";
  
 const local_data = {
     id: 24,
@@ -128,4 +129,5 @@ export default function page() {
 export const metadata = {
     title: "Downloads | B.Sc Nursing | Dayananda Sagar University",
     description: "Downloads – B.Sc Nursing at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/BSC-nursing/downloads").alternates,
 };

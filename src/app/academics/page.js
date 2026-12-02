@@ -11,6 +11,7 @@ import AcademicProgram from "@/components/sections/academics/academic-program";
 import AcademicContact from "@/components/sections/academics/academic-contact";
 import AcademicNews from "@/components/sections/academics/academic-news";
 import AcademicInfrastructure from "@/components/sections/academics/academic-infrastructure";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -679,4 +680,5 @@ export default function page() {
 export const metadata = {
     title: "Academics | Dayananda Sagar University",
     description: "Academics at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/academics").alternates,
 };

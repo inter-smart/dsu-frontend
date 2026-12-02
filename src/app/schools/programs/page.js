@@ -2,6 +2,7 @@
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
 import AcademicContact from "@/components/sections/academics/academic-contact";
 import AcademicProgram from "@/components/sections/academics/academic-program";
+import { buildMetadata } from "@/lib/seo";
 
 
 
@@ -147,4 +148,5 @@ export default function Page() {
 export const metadata = {
     title: "Programs | Schools | Dayananda Sagar University",
     description: "Programs – Schools at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/schools/programs").alternates,
 };

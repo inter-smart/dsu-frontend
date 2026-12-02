@@ -1,12 +1,13 @@
 "use client";
 
 import { validateName, validateEmail, validatePhone } from "@/lib/form-validation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import StepPersonal from "./step-personal";
 import StepEducation from "./step-education";
 import StepExperience from "./step-experience";
 import StepAddressResume from "./step-address-resume";
+import { loadRecaptcha, recaptchaHeaders } from "@/lib/recaptcha";
 
 const STEPS = [
   { id: 1, label: "Personal" },
@@ -19,6 +20,10 @@ const STEPS = [
 
 // `job` is the published job-opening fetched on the server for ?job={slug}, or null
 export default function ApplyForm({ job }) {
+  useEffect(() => {
+    loadRecaptcha();
+  }, []);
+
   const matchedJob = job;
   const jobSlug = job?.slug || "";
 
@@ -110,6 +115,7 @@ export default function ApplyForm({ job }) {
       const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
       const response = await fetch(`${baseUrl}/api/job-applications`, {
         method: "POST",
+        headers: await recaptchaHeaders("job_application"),
         body: body,
       });
 

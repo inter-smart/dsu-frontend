@@ -2,6 +2,7 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import AcademicAchievements from "@/components/sections/academics/academic-achievements";
 import AcademicFacultyAchievements from "@/components/sections/academics/academic-faculty-achievements";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -155,4 +156,5 @@ export default function page() {
 export const metadata = {
     title: "Achievements | AI-Enabled | Dayananda Sagar University",
     description: "Achievements – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/achievements").alternates,
 };

@@ -2,6 +2,7 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import AcademicContact from "@/components/sections/academics/academic-contact";
 import AiBSCMenubar from "@/components/sections/ai-enabled/BSC-nursing/bsc-Menubar";
 import BscCurriculum from "@/components/sections/ai-enabled/BSC-nursing/curriculum";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     hero: {
@@ -82,4 +83,5 @@ export default function page() {
 export const metadata = {
     title: "Curriculum | B.Sc Nursing | Dayananda Sagar University",
     description: "Curriculum – B.Sc Nursing at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/BSC-nursing/curriculum").alternates,
 };

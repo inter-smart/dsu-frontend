@@ -1,6 +1,11 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import IQAC from "@/components/sections/why-us/IQAC";
 import { getIqacPageBySlug } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadIqacPageBySlug = cache(getIqacPageBySlug);
 
 const local_data = {
     id: 24,
@@ -484,7 +489,7 @@ export const revalidate = 60;
 
 export default async function page() {
     // CMS entry (slug "iqac", template "IQAC") when published, otherwise local_data
-    const cms = await getIqacPageBySlug("iqac");
+    const cms = await loadIqacPageBySlug("iqac");
     const apiPage = cms?.template === "IQAC" && cms.iqacSection ? cms : null;
 
     return (
@@ -495,7 +500,10 @@ export default async function page() {
     );
 }
 
-export const metadata = {
-    title: "IQAC | Why Us | Dayananda Sagar University",
-    description: "IQAC – Why Us at Dayananda Sagar University.",
-};
+export async function generateMetadata() {
+    const seo = (await loadIqacPageBySlug("iqac"))?.seo;
+    const metadata = buildMetadata(seo, "/why-us/IQAC");
+    if (!metadata.title) metadata.title = "IQAC | Why Us | Dayananda Sagar University";
+    if (!metadata.description) metadata.description = "IQAC – Why Us at Dayananda Sagar University.";
+    return metadata;
+}

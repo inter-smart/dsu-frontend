@@ -8,37 +8,6 @@ import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { withLineBreaks } from "@/lib/line-breaks";
 
-// Static upcoming events. Edit the values here.
-const UPCOMING_EVENTS = [
-  {
-    id: 1,
-    title: "Fireside Chat with Mr. M. R. Rangaswami, Founder, Indiaspora",
-    day: "30",
-    monthYear: "Nov 2026",
-    category: "Seminar / Expert Talk",
-    image: "/images/events/upcoming-1.jpg",
-    link: "/news-events",
-  },
-  {
-    id: 2,
-    title: "E-SPARK 2026 - Inter-Collegiate Startup Idea Competition",
-    day: "10",
-    monthYear: "Dec 2026",
-    category: "Competition",
-    image: "/images/events/upcoming-2.jpg",
-    link: "/news-events",
-  },
-  {
-    id: 3,
-    title: "Second International Conference on Augmented Reality, Intelligent Systems & Industrial Automation",
-    day: "18-19",
-    monthYear: "Dec 2026",
-    category: "Conference / Symposium",
-    image: "/images/events/upcoming-3.jpg",
-    link: "/news-events",
-  },
-];
-
 // Maps an announcement from the API to the upcoming-event tile shape.
 const toTile = (item) => ({
   id: item?.id,
@@ -46,7 +15,7 @@ const toTile = (item) => ({
   day: String(item?.date || "").replace(/(st|nd|rd|th)$/i, ""),
   monthYear: item?.year || "",
   category: item?.category || "Announcement",
-  image: item?.announcement_image?.url || "/images/events/upcoming-1.png",
+  image: item?.announcement_image?.url || "/images/events/upcoming-1.jpg",
   link: item?.externalLink || item?.link,
 });
 
@@ -101,99 +70,99 @@ export default function Events({ data }) {
           </div>
           <div className="[--width:100%] lg:[--width:510px] 2xl:[--width:610px] 3xl:[--width:770px] w-full h-auto flex flex-wrap">
             {hasLatest && (
-              <div data-reveal className={`w-(--width) ${hasAnnouncements ? "max-lg:pb-6.25 max-lg:mb-7.5 max-lg:border-b max-lg:border-black/10" : ""}`}>
-                <div className="w-full h-auto mb-2.5 2xl:mb-3.75 3xl:mb-5 hidden sm:flex items-center flex-wrap justify-between">
-                  <div className="flex items-center">
-                    <Heading
-                      as="h3"
-                      size="h2"
-                      className="pr-2.5 2xl:pr-3.75 3xl:pr-5 dark:bg-none dark:text-white"
+            <div data-reveal className={`w-(--width) ${hasAnnouncements ? "max-lg:pb-6.25 max-lg:mb-7.5 max-lg:border-b max-lg:border-black/10" : ""}`}>
+              <div className="w-full h-auto mb-2.5 2xl:mb-3.75 3xl:mb-5 hidden sm:flex items-center flex-wrap justify-between">
+                <div className="flex items-center">
+                  <Heading
+                    as="h3"
+                    size="h2"
+                    className="pr-2.5 2xl:pr-3.75 3xl:pr-5 dark:bg-none dark:text-white"
+                  >
+                    {data?.latestTitle || "Latest Happenings"}
+                  </Heading>
+                  <div className="[--size:30px] gap-1.25 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={scrollPrev}
+                      className="w-(--size) h-(--size) p-[5px_10px] border border-[#D9D9D9] dark:border-white/10 flex items-center justify-center hover:[filter:brightness(0)_saturate(100%)_inverting(100%)_sepia(3%)_saturate(7%)_hue-rotate(62deg)_brightness(104%)_contrast(100%)] transition-opacity duration-500 hover:opacity-50"
+                      aria-label="Previous slide"
                     >
-                      {data?.latestTitle || "Latest Happenings"}
-                    </Heading>
-                    <div className="[--size:30px] gap-1.25 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={scrollPrev}
-                        className="w-(--size) h-(--size) p-[5px_10px] border border-[#D9D9D9] dark:border-white/10 flex items-center justify-center hover:[filter:brightness(0)_saturate(100%)_inverting(100%)_sepia(3%)_saturate(7%)_hue-rotate(62deg)_brightness(104%)_contrast(100%)] transition-opacity duration-500 hover:opacity-50"
-                        aria-label="Previous slide"
-                      >
-                        <Image
-                          src="/images/left-arrow-button.svg"
-                          width={15}
-                          height={15}
-                          alt="Previous"
-                          className="w-full h-full object-contain"
-                        />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={scrollNext}
-                        className="w-(--size) h-(--size) p-[5px_10px] border border-[#D9D9D9] dark:border-white/10 flex items-center justify-center transition-opacity duration-500 hover:opacity-50"
-                        aria-label="Next slide"
-                      >
-                        <Image
-                          src="/images/right-arrow-button.svg"
-                          width={15}
-                          height={15}
-                          alt="Next"
-                          className="w-full h-full object-contain"
-                        />
-                      </button>
-                    </div>
-                  </div>
-                  <div>
-                    {data?.latestButton?.label && data?.latestButton?.url && (
-                      <Link
-                        href={safeHref(data.latestButton.url)}
-                        target={data.latestButton.target === "_blank" ? "_blank" : undefined}
-                        className="text-sm 3xl:text-base leading-normal font-bold uppercase bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit transition-opacity duration-500 hover:opacity-50"
-                      >
-                        {withLineBreaks(data.latestButton.label)}
-                      </Link>
-                    )}
+                      <Image
+                        src="/images/left-arrow-button.svg"
+                        width={15}
+                        height={15}
+                        alt="Previous"
+                        className="w-full h-full object-contain"
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={scrollNext}
+                      className="w-(--size) h-(--size) p-[5px_10px] border border-[#D9D9D9] dark:border-white/10 flex items-center justify-center transition-opacity duration-500 hover:opacity-50"
+                      aria-label="Next slide"
+                    >
+                      <Image
+                        src="/images/right-arrow-button.svg"
+                        width={15}
+                        height={15}
+                        alt="Next"
+                        className="w-full h-full object-contain"
+                      />
+                    </button>
                   </div>
                 </div>
-                <div className="w-full h-auto overflow-hidden" ref={emblaRef}>
-                  <div className="w-full h-auto -ml-2.5 flex backface-hidden touch-pan-y touch-pinch-zoom">
-                    {data?.latest_list?.map((item) => (
-                      <div key={item?.id} className="min-w-0 flex-[0_0_100%] pl-2.5">
-                        <div className="group w-full h-full block relative z-0">
-                          <div className="w-full h-auto lg:min-h-90.5 2xl:min-h-92.5 3xl:min-h-107.5 aspect-765/430 rounded-[5px] 2xl:rounded-[8px] 3xl:rounded-[10px] overflow-hidden">
-                            <Image
-                              src={
-                                item?.featured_image?.url
-                              }
-                              width={760}
-                              height={430}
-                              alt={
-                                item?.featured_image?.alternativeText ||
-                                "Latest Happenings"
-                              }
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                            />
-                          </div>
-                          <div className="sm:w-[85%] h-auto p-2.5 sm:p-5 absolute z-1 inset-[auto_auto_0_0]">
-                            <h4 className="text-[16px] sm:text-[20px] xl:text-[24px] 2xl:text-[30px] 3xl:text-[36px] leading-[1.1] font-bold text-white mb-[10px] line-clamp-1">
-                              {withLineBreaks(item?.title)}
-                            </h4>
-                            <div className="text-[14px] sm:text-[16px] 3xl:text-[16px] leading-normal font-normal text-white mb-[10px] sm:mb-[20px] line-clamp-3">
-                              {withLineBreaks(item?.description)}
-                            </div>
-                            <Link
-                              href={safeHref(item?.externalLink || item?.link, "/news-events")}
-                              {...(item?.externalLink ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                              className="text-[14px] 3xl:text-[15px] leading-normal font-bold uppercase bg-gradient-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit transition-opacity duration-500 hover:opacity-50"
-                            >
-                              Read More {" > "}
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                <div>
+                  {data?.latestButton?.label && data?.latestButton?.url && (
+                    <Link
+                      href={safeHref(data.latestButton.url)}
+                      target={data.latestButton.target === "_blank" ? "_blank" : undefined}
+                      className="text-sm 3xl:text-base leading-normal font-bold uppercase bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit transition-opacity duration-500 hover:opacity-50"
+                    >
+                      {withLineBreaks(data.latestButton.label)}
+                    </Link>
+                  )}
                 </div>
               </div>
+              <div className="w-full h-auto overflow-hidden" ref={emblaRef}>
+                <div className="w-full h-auto -ml-2.5 flex backface-hidden touch-pan-y touch-pinch-zoom">
+                  {data?.latest_list?.map((item) => (
+                    <div key={item?.id} className="min-w-0 flex-[0_0_100%] pl-2.5">
+                      <div className="group w-full h-full block relative z-0">
+                        <div className="w-full h-auto lg:min-h-90.5 2xl:min-h-92.5 3xl:min-h-107.5 aspect-765/430 rounded-[5px] 2xl:rounded-[8px] 3xl:rounded-[10px] overflow-hidden">
+                          <Image
+                            src={
+                              item?.featured_image?.url
+                            }
+                            width={760}
+                            height={430}
+                            alt={
+                              item?.featured_image?.alternativeText ||
+                              "Latest Happenings"
+                            }
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+                        </div>
+                        <div className="sm:w-[85%] h-auto p-2.5 sm:p-5 absolute z-1 inset-[auto_auto_0_0]">
+                          <h4 className="text-[16px] sm:text-[20px] xl:text-[24px] 2xl:text-[30px] 3xl:text-[36px] leading-[1.1] font-bold text-white mb-[10px] line-clamp-1">
+                            {withLineBreaks(item?.title)}
+                          </h4>
+                          <div className="text-[14px] sm:text-[16px] 3xl:text-[16px] leading-normal font-normal text-white mb-[10px] sm:mb-[20px] line-clamp-3">
+                            {withLineBreaks(item?.description)}
+                          </div>
+                          <Link
+                            href={safeHref(item?.externalLink || item?.link, "/news-events")}
+                            {...(item?.externalLink ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            className="text-[14px] 3xl:text-[15px] leading-normal font-bold uppercase bg-gradient-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit transition-opacity duration-500 hover:opacity-50"
+                          >
+                            Read More {" > "}
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
             )}
             {hasAnnouncements && (
             <div data-reveal style={{ "--reveal-delay": "150ms" }} className={`w-(--width) ${hasLatest ? "lg:w-[calc(100%-var(--width))] lg:pl-6 xl:pl-10 2xl:pl-12.5 3xl:pl-15" : "lg:!w-full"}`}>
@@ -254,7 +223,7 @@ export default function Events({ data }) {
                 ref={announcementsEmblaRef}
               >
                 <div className="w-full h-full flex flex-col backface-hidden touch-pan-y touch-pinch-zoom">
-                  {UPCOMING_EVENTS.map((event) => (
+                  {upcomingEvents.map((event) => (
                     <div
                       key={event.id}
                       className="min-h-0 flex-[0_0_calc(100%/3)] py-1.5"

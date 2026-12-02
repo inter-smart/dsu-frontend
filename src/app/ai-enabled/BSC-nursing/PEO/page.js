@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import AiBSCMenubar from "@/components/sections/ai-enabled/BSC-nursing/bsc-Menubar";
 import PoPsoSection from "@/components/sections/ai-enabled/BSC-nursing/po-pso";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -75,4 +76,5 @@ export default function page() {
 export const metadata = {
     title: "PEO | B.Sc Nursing | Dayananda Sagar University",
     description: "PEO – B.Sc Nursing at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/BSC-nursing/PEO").alternates,
 };

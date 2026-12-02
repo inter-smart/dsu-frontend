@@ -7,8 +7,16 @@ import {
   getRegulatoryApprovalBySlug,
   getRegulatoryApprovals,
 } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadRegulatoryApprovalBySlug = cache(getRegulatoryApprovalBySlug);
 
 
+
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const menu = (await getRegulatoryApprovals()) || [];
@@ -19,23 +27,21 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getRegulatoryApprovalBySlug(slug);
+  const pageData = await loadRegulatoryApprovalBySlug(slug);
 
   return {
     title:
       pageData?.seo?.metaTitle ||
       "Regulatory Approvals | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/regulatory-approval/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
   const [pageData, menu] = await Promise.all([
-    getRegulatoryApprovalBySlug(slug),
+    loadRegulatoryApprovalBySlug(slug),
     getRegulatoryApprovals(),
   ]);
 

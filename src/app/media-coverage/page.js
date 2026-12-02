@@ -1,5 +1,5 @@
-import { seoMetadata } from "@/lib/seo";
-import { redirectToSlug } from "@/lib/page-routes";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import MediaCoverage from "@/components/sections/media-coverage/media-coverage";
 import FloatingContactRail from "@/components/layout/common/floating-contact-rail";
@@ -8,6 +8,10 @@ import {
   getMediaCoverageItemsPaged,
   MEDIA_PAGE_SIZE,
 } from "@/lib/api/media-coverage";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadMediaCoveragePage = cache(getMediaCoveragePage);
 
 export const revalidate = 60;
 
@@ -92,13 +96,15 @@ const local_data = {
 };
 
 export async function generateMetadata() {
-  const pageData = await getMediaCoveragePage();
-  return seoMetadata(pageData?.seo, "Media Coverage | Dayananda Sagar University");
+  const pageData = await loadMediaCoveragePage();
+  const metadata = seoMetadata(pageData?.seo, "Media Coverage | Dayananda Sagar University");
+  metadata.alternates = buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["media-coverage"] || "media-coverage"}`).alternates;
+  return metadata;
 }
 
 export default async function page({ viaSlug } = {}) {
   await redirectToSlug("media-coverage", viaSlug);
-  const pageData = await getMediaCoveragePage();
+  const pageData = await loadMediaCoveragePage();
   const paged = await getMediaCoverageItemsPaged(1, MEDIA_PAGE_SIZE, {
     next: { revalidate: 60 },
   });

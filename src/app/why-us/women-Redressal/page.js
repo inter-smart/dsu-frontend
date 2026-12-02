@@ -3,14 +3,20 @@ import DSUWomenRedressal from "@/components/sections/why-us/DSU-womenredressal";
 import { getWomenRedressalPage } from "@/lib/api/women-redressal";
 import { getStudentSupportMenu } from "@/lib/api/women-redressal";
 import { hasContent } from "@/lib/has-content";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadWomenRedressalPage = cache(getWomenRedressalPage);
 
 export const revalidate = 60;
 
 export async function generateMetadata() {
-    const apiData = await getWomenRedressalPage();
+    const apiData = await loadWomenRedressalPage();
     return {
         title: apiData?.seo?.metaTitle || "Women Redressal Cell | Dayananda Sagar University",
         description: apiData?.seo?.metaDescription || undefined,
+        alternates: buildMetadata(apiData?.seo, "/why-us/women-Redressal").alternates,
     };
 }
 const local_data = {
@@ -370,7 +376,7 @@ const local_data = {
     }
 }
 export default async function Page() {
-    const apiData = await getWomenRedressalPage();
+    const apiData = await loadWomenRedressalPage();
     const menu = await getStudentSupportMenu();
 
     // API data when the entry exists, otherwise the static local_data

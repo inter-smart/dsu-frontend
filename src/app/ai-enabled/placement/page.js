@@ -3,6 +3,7 @@ import AcademicCollaboration from "@/components/sections/academics/academic-coll
 import AcademicPartners from "@/components/sections/academics/academic-partners";
 import AcademicPlacementReport from "@/components/sections/academics/academic-placement-report";
 import AcademicMenubar from "@/components/sections/academics/academicMenubar";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -220,4 +221,5 @@ export default function page() {
 export const metadata = {
     title: "Placement | AI-Enabled | Dayananda Sagar University",
     description: "Placement – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/placement").alternates,
 };

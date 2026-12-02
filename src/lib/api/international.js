@@ -16,7 +16,7 @@ export async function getInternationalPageBySlug(slug) {
   return fetchAPI(slugPath("/api/international-pages", slug), {}, REVALIDATE);
 }
 
-// The main /international page: the first published entry that uses the International Admission template
+// The main /internationals page: the first published entry that uses the International Admission template
 export async function getInternationalPage() {
   const entries = await getInternationalPages();
   const entry = (entries || []).find((e) => e.template === "international-admission");

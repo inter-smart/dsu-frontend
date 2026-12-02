@@ -1,18 +1,24 @@
-import { redirectToSlug } from "@/lib/page-routes";
+import { redirectToSlug, getPageSlugs } from "@/lib/page-routes";
 import InnerHero from "@/components/layout/common/InnerHero";
 import CareerIntro from "@/components/sections/career/career-intro";
 import CareerOpenings from "@/components/sections/career/career-openings";
 import FloatingContactRail from "@/components/layout/common/floating-contact-rail";
 import { jobs } from "@/components/sections/career/jobs-data";
 import { getCareersPage, getJobOpenings } from "@/lib/api/career";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadCareersPage = cache(getCareersPage);
 
 export const revalidate = 60;
 
 export async function generateMetadata() {
-  const apiData = await getCareersPage();
+  const apiData = await loadCareersPage();
   return {
     title: apiData?.seo?.metaTitle || "Career | Dayananda Sagar University",
     description: apiData?.seo?.metaDescription || undefined,
+    alternates: buildMetadata(apiData?.seo, `/${(await getPageSlugs())?.["careers"] || "career"}`).alternates,
   };
 }
 
@@ -45,7 +51,7 @@ const local_data = {
 
 export default async function page({ viaSlug } = {}) {
   await redirectToSlug("careers", viaSlug);
-  const apiPage = await getCareersPage();
+  const apiPage = await loadCareersPage();
   const apiJobs = await getJobOpenings();
 
   const hero = apiPage?.hero || local_data.hero;

@@ -1,5 +1,6 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import SdgIntroduction from "@/components/sections/SDG/SdgInroduction";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -222,4 +223,5 @@ export default function page() {
 export const metadata = {
     title: "SDG Initiative | Dayananda Sagar University",
     description: "SDG Initiative at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/SDG-initiative").alternates,
 };

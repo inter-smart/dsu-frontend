@@ -1,5 +1,10 @@
 import AboutPlacementTemplate from "@/components/sections/placements/templates/AboutPlacementTemplate";
 import { getPlacementAboutPage } from "@/lib/api/placement";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadPlacementAboutPage = cache(getPlacementAboutPage);
 
 
 const local_data = {
@@ -570,10 +575,11 @@ const local_data = {
 }
 
 export async function generateMetadata() {
-    const apiData = await getPlacementAboutPage();
+    const apiData = await loadPlacementAboutPage();
     return {
         title: apiData?.seo?.metaTitle || local_data.seo.metaTitle,
         description: apiData?.seo?.metaDescription || local_data.seo.metaDescription,
+        alternates: buildMetadata(apiData?.seo, "/placement").alternates,
     };
 }
 
@@ -592,7 +598,7 @@ const fallback = {
 };
 
 export default async function page() {
-    const apiData = await getPlacementAboutPage();
+    const apiData = await loadPlacementAboutPage();
 
     // API data when the entry exists, otherwise the static local_data
     return <AboutPlacementTemplate data={apiData || fallback} />;

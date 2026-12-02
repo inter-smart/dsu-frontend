@@ -13,16 +13,14 @@ import HomeAcademic from "@/components/sections/home/home-academic";
 import HomeHero from "@/components/sections/home/home-hero";
 import HomeResearch from "@/components/sections/home/home-research-innovation";
 import HomeCollaborations from "@/components/sections/home/home-collaborations";
+import { buildMetadata } from "@/lib/seo";
 
 // Shared by the metadata and the page so Strapi is queried once per request.
 const loadHome = cache(getHomePage);
 
 export async function generateMetadata() {
   const seo = (await loadHome())?.seo;
-  return {
-    ...(seo?.metaTitle && { title: seo.metaTitle }),
-    ...(seo?.metaDescription && { description: seo.metaDescription }),
-  };
+  return buildMetadata(seo, "/");
 }
 
 export default async function Home() {
@@ -49,7 +47,7 @@ export default async function Home() {
   const news = { title: cms?.latestNews?.title, news_list: newsList || [], button: cms?.latestNews?.button };
 
   return (
-    <main className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen">
       {hasContent(hero) && <HomeHero data={{ hero, heroMarquee }} />}
       {show("centresOfExcellence") && <HomeExcellence data={cms.centresOfExcellence} />}
       {show("academicPrograms") && <HomeAcademic data={cms.academicPrograms} />}
@@ -62,6 +60,6 @@ export default async function Home() {
       {cms?.events?.showSection !== false && <Events data={events} />}
       {cms?.latestNews?.showSection !== false && <News data={news} />}
       {show("journey") && <Journey data={cms.journey} />}
-    </main>
+    </div>
   );
 }

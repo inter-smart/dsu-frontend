@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero"
 import ChancellorMessage from "@/components/sections/chancellor/chancellor-message"
 import { redirect } from "next/navigation";
+import { buildMetadata } from "@/lib/seo";
 
 
 
@@ -98,4 +99,5 @@ export default function Page() {
 export const metadata = {
     title: "Chancellor | Dayananda Sagar University",
     description: "Chancellor at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/leadership/dr-d-hemachandra-sagar").alternates,
 };

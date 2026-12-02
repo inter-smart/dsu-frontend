@@ -2,6 +2,11 @@ import { notFound } from "next/navigation";
 import InnerHero from "@/components/layout/common/InnerHero";
 import NewsEventsDetail from "@/components/sections/news-events/news-events-detail";
 import { getMediaCoverageBySlug, getMediaCoverageItems } from "@/lib/api/media-coverage";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadMediaCoverageBySlug = cache(getMediaCoverageBySlug);
 
 export const revalidate = 60;
 
@@ -12,19 +17,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getMediaCoverageBySlug(slug);
+  const pageData = await loadMediaCoverageBySlug(slug);
   return {
     title: pageData?.seo?.metaTitle || undefined,
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/media-coverage/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const pageData = await getMediaCoverageBySlug(slug);
+  const pageData = await loadMediaCoverageBySlug(slug);
   if (!pageData) notFound();
 
   return (

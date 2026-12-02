@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import AiAcademicMenubar from "@/components/sections/ai-enabled/Ai-academicMenubar";
-import LibraryAutomation from "@/components/sections/ai-enabled/library/library-automation"; 
+import LibraryAutomation from "@/components/sections/ai-enabled/library/library-automation";
+import { buildMetadata } from "@/lib/seo"; 
 
 const local_data = {
     id: 24,
@@ -86,4 +87,5 @@ export default function Page() {
 export const metadata = {
     title: "Automation | Library | Dayananda Sagar University",
     description: "Automation – Library at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/library/automation").alternates,
 };

@@ -24,7 +24,8 @@ export default function NewsEventsDetail({
   return (
     <section className="w-full h-auto py-10 sm:py-[70px_80px] lg:py-[90px_110px] 2xl:py-[110px_130px] 3xl:py-[100px] block">
       <div className="container">
-        <div className={`${hasRelated ? "[--width:100%] lg:[--width:285px] xl:[--width:330px] 2xl:[--width:390px] 3xl:[--width:500px]" : "[--width:0px]"} w-full h-auto flex flex-wrap`}>
+        {/* ScrollReveal tags this block (data-reveal / is-revealed) before hydration finishes */}
+        <div suppressHydrationWarning className={`${hasRelated ? "[--width:100%] lg:[--width:285px] xl:[--width:330px] 2xl:[--width:390px] 3xl:[--width:500px]" : "[--width:0px]"} w-full h-auto flex flex-wrap`}>
           <div className={hasRelated ? "w-(--width) lg:w-[calc(100%-var(--width))] h-auto lg:pr-3.75 2xl:pr-5 3xl:pr-7.5 max-lg:mb-5" : "w-full h-auto"}>
             {/* <div className="group w-full h-auto aspect-1210/665 mb-5 sm:mb-7.5 2xl:mb-10 3xl:mb-12.5 rounded-[5px] sm:rounded-[7px] 2xl:rounded-[10px] overflow-hidden block relative z-0 bg-gray-200 dark:bg-white/10"> */}
             {/* {data?.newsEventsDetailImage?.url && (

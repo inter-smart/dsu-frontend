@@ -4,6 +4,7 @@ import DeanMessage from "@/components/sections/academics/dean-message";
 import AiLaboratory from "@/components/sections/ai-enabled/Ai-laboratory";
 import AiFacility from "@/components/sections/ai-enabled/Ai-facility";
 import AiClinicalFacility from "@/components/sections/ai-enabled/Ai-clinical-facility";
+import { buildMetadata } from "@/lib/seo";
 
 
 const local_data = {
@@ -330,4 +331,5 @@ export default function page() {
 export const metadata = {
     title: "Laboratory | AI-Enabled | Dayananda Sagar University",
     description: "Laboratory – AI-Enabled at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/laboratory").alternates,
 };

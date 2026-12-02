@@ -6,6 +6,7 @@ import CampusFacility from "@/components/sections/placements/campus-facility";
 import PlacementTeam from "@/components/sections/placements/placement-team";
 import RecruiteDsu from "@/components/sections/placements/recruteDsu";
 import PlacementDocuments from "@/components/sections/placements/PlacementDocuments";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -349,4 +350,5 @@ export default function page() {
 export const metadata = {
     title: "Corporate Connect | Placement | Dayananda Sagar University",
     description: "Corporate Connect – Placement at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/placement/corporate-connect").alternates,
 };

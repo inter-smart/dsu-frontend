@@ -2,6 +2,11 @@ import { notFound } from "next/navigation";
 import InnerHero from "@/components/layout/common/InnerHero";
 import NewsEventsDetail from "@/components/sections/news-events/news-events-detail";
 import { getAlumniEventsPage, getNewsEventBySlug } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadNewsEventBySlug = cache(getNewsEventBySlug);
 
 
 
@@ -13,9 +18,12 @@ const DEFAULT_HERO_MEDIA = {
 
 // Alumni event = a News & Event entry with type "Alumni"
 async function getAlumniEvent(slug) {
-  const pageData = await getNewsEventBySlug(slug);
+  const pageData = await loadNewsEventBySlug(slug);
   return pageData?.newsEventsDetail?.type === "Alumni" ? pageData : null;
 }
+
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const { pageData } = await getAlumniEventsPage();
@@ -31,9 +39,7 @@ export async function generateMetadata({ params }) {
   return {
     title: pageData?.seo?.metaTitle || undefined,
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/alumni/events/${slug}`).alternates,
   };
 }
 

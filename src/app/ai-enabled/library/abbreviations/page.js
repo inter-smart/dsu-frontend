@@ -2,6 +2,7 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import AiAcademicMenubar from "@/components/sections/ai-enabled/Ai-academicMenubar";
 import LibraryDownloads from "@/components/sections/ai-enabled/library/library-download";
 import LibraryOverview from "@/components/sections/ai-enabled/library/library-overview";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -142,4 +143,5 @@ export default function page() {
 export const metadata = {
     title: "Abbreviations | Library | Dayananda Sagar University",
     description: "Abbreviations – Library at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/library/abbreviations").alternates,
 };

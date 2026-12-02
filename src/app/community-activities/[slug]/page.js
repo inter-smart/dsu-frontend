@@ -5,10 +5,25 @@ import {
   getCommunityActivities,
   getCommunityActivityBySlug,
 } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadCommunityActivityBySlug = cache(getCommunityActivityBySlug);
 
 
 
 const COMMUNITY_TYPE = "Community Activities";
+
+// Shared inner-page hero, used when Strapi has no banner for the entry
+const DEFAULT_HERO_MEDIA = {
+  url: "/images/media-coverage-hero-644103.png",
+  alternativeText: "DSU campus",
+  mime: "image/png",
+};
+
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const items = (await getCommunityActivities()) || [];
@@ -19,20 +34,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getCommunityActivityBySlug(slug);
+  const pageData = await loadCommunityActivityBySlug(slug);
 
   return {
     title: pageData?.seo?.metaTitle || undefined,
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/community-activities/${slug}`).alternates,
   };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const pageData = await getCommunityActivityBySlug(slug);
+  const pageData = await loadCommunityActivityBySlug(slug);
 
   if (!pageData) notFound();
   // only News & Event entries with type "Community Activities" belong here
@@ -45,9 +58,16 @@ export default async function Page({ params }) {
         : `/news-events/${encodeURIComponent(slug)}`);
   }
 
+  const hero = pageData.hero && {
+    ...pageData.hero,
+    heroMedia: pageData.hero.heroMedia?.url
+      ? pageData.hero.heroMedia
+      : DEFAULT_HERO_MEDIA,
+  };
+
   return (
     <>
-      {pageData.hero && <InnerHero data={pageData.hero} />}
+      {hero && <InnerHero data={hero} />}
       {pageData.newsEventsDetail && (
         <NewsEventsDetail
           data={pageData.newsEventsDetail}

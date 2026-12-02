@@ -4,6 +4,7 @@ import ApplyForm from "@/components/sections/career/apply-form/apply-form";
 import FloatingContactRail from "@/components/layout/common/floating-contact-rail";
 
 import { getCareersPage, getJobOpening } from "@/lib/api/career";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
   hero: {
@@ -44,4 +45,5 @@ export default async function page({ searchParams }) {
 export const metadata = {
     title: "Apply | Career | Dayananda Sagar University",
     description: "Apply – Career at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/career/apply").alternates,
 };

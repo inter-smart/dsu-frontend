@@ -2,6 +2,7 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import DoctoralResearch from "@/components/sections/reseach-innovation/DoctoralResearch";
 import PhdProgrammes from "@/components/sections/reseach-innovation/PhdProgrammes";
 import PostDoctoralCta from "@/components/sections/reseach-innovation/PostDoctoralCta";
+import { buildMetadata } from "@/lib/seo";
 
 
 export const local_data = {
@@ -170,6 +171,10 @@ export const local_data = {
         },
     }
 };
+
+export function generateMetadata() {
+    return buildMetadata(null, "/research-innovation/doctoral-research");
+}
 
 export default function page() {
     return (

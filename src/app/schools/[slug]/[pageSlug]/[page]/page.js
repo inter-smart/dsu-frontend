@@ -5,6 +5,7 @@ import FlexibleSections from "@/components/flexible/FlexibleSections";
 import { SchoolLibrarySubpage, schoolLibraryPageMetadata } from "@/components/sections/academics/school-library-page";
 import { DEPARTMENT_TABS, loadDepartmentFlexPage } from "@/lib/schools/entity";
 import { resolveSchoolChild } from "@/lib/schools/route";
+import { buildMetadata } from "@/lib/seo";
 
 // /schools/[school]/[x]/[y] is either
 //   - a department tab (or a Flexible Page created under the department): x = department, y = tab / page slug, or
@@ -17,12 +18,16 @@ export async function generateMetadata({ params }) {
     if (target.kind === "department") {
         if (!isOwnTab(page)) {
             const { page: flex } = await loadDepartmentFlexPage(slug, pageSlug, page);
-            return { title: flex.seo?.metaTitle, description: flex.seo?.metaDescription };
+            return buildMetadata(flex.seo, `/schools/${slug}/${pageSlug}/${page}`);
         }
-        return departmentMetadata(slug, pageSlug, page);
+        const metadata = await departmentMetadata(slug, pageSlug, page);
+        if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/${pageSlug}/${page}`).alternates;
+        return metadata;
     }
     if (target.kind === "other-school") return {};
-    return schoolLibraryPageMetadata(slug, page, pageSlug);
+    const metadata = await schoolLibraryPageMetadata(slug, page, pageSlug);
+    if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/${pageSlug}/${page}`).alternates;
+    return metadata;
 }
 
 export default async function Page({ params }) {

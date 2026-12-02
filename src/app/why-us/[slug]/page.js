@@ -18,6 +18,15 @@ import {
     getAqarPageBySlug,
     getIqacPageBySlug,
 } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadStudentSupportPageBySlug = cache(getStudentSupportPageBySlug);
+const loadAcademicQualityBySlug = cache(getAcademicQualityBySlug);
+const loadComplianceDisclosureBySlug = cache(getComplianceDisclosureBySlug);
+const loadAqarPageBySlug = cache(getAqarPageBySlug);
+const loadIqacPageBySlug = cache(getIqacPageBySlug);
 
 
 
@@ -31,6 +40,9 @@ const studentSupportTemplates = {
     ceadc: { Component: DSUDEADC, dataKey: "capabilityEnhancementCells" },
 };
 
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
     const menu = (await getComplianceDisclosures()) || [];
     return menu
@@ -41,26 +53,24 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const [academicQualityPage, aqarPage, iqacPage, disclosurePage, studentSupportPage] = await Promise.all([
-        getAcademicQualityBySlug(slug),
-        getAqarPageBySlug(slug),
-        getIqacPageBySlug(slug),
-        getComplianceDisclosureBySlug(slug),
-        getStudentSupportPageBySlug(slug),
+        loadAcademicQualityBySlug(slug),
+        loadAqarPageBySlug(slug),
+        loadIqacPageBySlug(slug),
+        loadComplianceDisclosureBySlug(slug),
+        loadStudentSupportPageBySlug(slug),
     ]);
     const pageData = academicQualityPage || aqarPage || iqacPage || disclosurePage || studentSupportPage;
 
     return {
         title: pageData?.seo?.metaTitle || "Compliance & Disclosures | Dayananda Sagar University",
         description: pageData?.seo?.metaDescription || undefined,
-        alternates: pageData?.seo?.canonicalUrl
-            ? { canonical: pageData.seo.canonicalUrl }
-            : undefined,
+        alternates: buildMetadata(pageData?.seo, `/why-us/${slug}`).alternates,
     };
 }
 
 export default async function Page({ params }) {
     const { slug } = await params;
-    const academicQualityPage = await getAcademicQualityBySlug(slug);
+    const academicQualityPage = await loadAcademicQualityBySlug(slug);
 
     if (academicQualityPage) {
         return (
@@ -73,7 +83,7 @@ export default async function Page({ params }) {
         );
     }
 
-    const aqarPage = await getAqarPageBySlug(slug);
+    const aqarPage = await loadAqarPageBySlug(slug);
 
     if (aqarPage) {
         return (
@@ -86,7 +96,7 @@ export default async function Page({ params }) {
         );
     }
 
-    const iqacPage = await getIqacPageBySlug(slug);
+    const iqacPage = await loadIqacPageBySlug(slug);
 
     if (iqacPage) {
         if (iqacPage.template === "IQAC") {
@@ -129,12 +139,12 @@ export default async function Page({ params }) {
     }
 
     const [pageData, menu] = await Promise.all([
-        getComplianceDisclosureBySlug(slug),
+        loadComplianceDisclosureBySlug(slug),
         getComplianceDisclosures(),
     ]);
 
     if (!pageData) {
-        const studentSupportPage = await getStudentSupportPageBySlug(slug);
+        const studentSupportPage = await loadStudentSupportPageBySlug(slug);
 
         if (studentSupportPage?.template === "flexible-page") {
             const studentSupportMenu = await getStudentSupportMenu();

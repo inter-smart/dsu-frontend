@@ -5,6 +5,11 @@ import NIRFRanking from "@/components/sections/NIRF/NIRF-ranking";
 import SdgIntroduction from "@/components/sections/SDG/SdgInroduction";
 import SDGInitativeDetails from "@/components/sections/SDG/SDG-initiativeDetails";
 import { getRankingBySlug, getRankings } from "@/lib/api";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadRankingBySlug = cache(getRankingBySlug);
 
 
 
@@ -29,7 +34,7 @@ export async function generateStaticParams() {
 const getPageData = (slug, category = []) =>
   category.length > 2
     ? null
-    : getRankingBySlug(slug, category[0], category[1]);
+    : loadRankingBySlug(slug, category[0], category[1]);
 
 export async function generateMetadata({ params }) {
   const { slug, category } = await params;
@@ -40,9 +45,7 @@ export async function generateMetadata({ params }) {
       pageData?.seo?.metaTitle ||
       "National Rankings | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl
-      ? { canonical: pageData.seo.canonicalUrl }
-      : undefined,
+    alternates: buildMetadata(pageData?.seo, `/national-ranking/${[slug].concat(category || []).join("/")}`).alternates,
   };
 }
 

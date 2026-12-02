@@ -3,14 +3,20 @@ import DSUOmbudsman from "@/components/sections/why-us/DSU-Ombudsman";
 import { getOmbudsmanPage } from "@/lib/api/ombudsman";
 import { getStudentSupportMenu } from "@/lib/api/women-redressal";
 import { hasContent } from "@/lib/has-content";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadOmbudsmanPage = cache(getOmbudsmanPage);
 
 export const revalidate = 60;
 
 export async function generateMetadata() {
-    const apiData = await getOmbudsmanPage();
+    const apiData = await loadOmbudsmanPage();
     return {
         title: apiData?.seo?.metaTitle || "Ombudsman | Dayananda Sagar University",
         description: apiData?.seo?.metaDescription || undefined,
+        alternates: buildMetadata(apiData?.seo, "/why-us/ombudsman").alternates,
     };
 }
 
@@ -116,7 +122,7 @@ const local_data = {
    
 }
 export default async function Page() {
-    const apiData = await getOmbudsmanPage();
+    const apiData = await loadOmbudsmanPage();
     const menu = await getStudentSupportMenu();
 
     // API data when the entry exists, otherwise the static local_data

@@ -1,6 +1,7 @@
 import InnerHero from "@/components/layout/common/InnerHero";
 import ExaminationCareer from "@/components/sections/examination/examination-career";
 import ExaminationOpening from "@/components/sections/examination/examination-opening";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
   hero: {
@@ -147,4 +148,5 @@ export default function page() {
 export const metadata = {
     title: "Career | Examination | Dayananda Sagar University",
     description: "Career – Examination at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/examination/career").alternates,
 };

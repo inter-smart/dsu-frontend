@@ -11,17 +11,19 @@ export default function AboutVision({ data }) {
   const sectionRef = useRef(null);
   const [openValue, setOpenValue] = useState(0);
 
-  // Parallax background (same jarallax setup as the home industry section); skipped for reduced motion
+  const media = data?.backgroundImage;
+
+  // Parallax background (same jarallax setup as the home industry section); static (speed 1) for reduced motion.
+  // jarallax builds its own <img> from `imgSrc` so it never moves a React-rendered node.
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    jarallax(el, { speed: 0.5 });
+    if (!el || !media?.url) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    jarallax(el, { speed: reduced ? 1 : 0.5, imgSrc: media.url });
     return () => jarallax(el, "destroy");
-  }, []);
+  }, [media?.url]);
 
   if (!data) return null;
-  const media = data?.backgroundImage;
   const values = data?.values;
   const items = (Array.isArray(data?.items) ? data.items : []).filter(
     (item) => item?.title,
@@ -35,17 +37,6 @@ export default function AboutVision({ data }) {
       ref={sectionRef}
       className="jarallax relative z-0 py-[40px] lg:py-[40px_50px] xl:py-[40px_60px] 2xl:py-[50px_80px] 3xl:py-[60px_100px] before:absolute before:content-[''] before:top-0 before:left-0 before:w-full before:h-full before:bg-black/40 before:z-10 before:pointer-events-none"
     >
-      {media?.url && (
-        <Image
-          src={media.url}
-          alt={media.alternativeText || "Vision"}
-          width={1920}
-          height={900}
-          priority
-          className="jarallax-img object-cover absolute top-0 left-0 w-full h-full"
-          sizes="100vw"
-        />
-      )}
       <div className="container">
         <div className="relative z-10 grid gap-[24px] md:grid-cols-[1.15fr_1fr] md:gap-[40px] xl:gap-[56px] 3xl:gap-[80px]">
           <div

@@ -2,6 +2,7 @@ import InnerHero from "@/components/layout/common/InnerHero";
 import AiAcademicMenubar from "@/components/sections/ai-enabled/Ai-academicMenubar";
 import LibraryOverview from "@/components/sections/ai-enabled/library/library-overview";
 import LibraryServices from "@/components/sections/ai-enabled/library/library-services";
+import { buildMetadata } from "@/lib/seo";
 
 const local_data = {
     id: 24,
@@ -283,4 +284,5 @@ export default function page() {
 export const metadata = {
     title: "Services | Library | Dayananda Sagar University",
     description: "Services – Library at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/ai-enabled/library/services").alternates,
 };

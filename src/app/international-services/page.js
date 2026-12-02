@@ -8,19 +8,24 @@ import ServiceFaq from "@/components/sections/international/ServiceFaq";
 import ServiceFeature from "@/components/sections/international/ServiceFeature";
 import ServiceIntro from "@/components/sections/international/ServiceIntro";
 import SupportServices from "@/components/sections/international/SupportServices";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadInternationalServicesPage = cache(getInternationalServicesPage);
 
 export async function generateMetadata() {
-    const page = await getInternationalServicesPage();
+    const page = await loadInternationalServicesPage();
     const metadata = {
         title: page?.seo?.metaTitle || page?.title || "International Student Services",
     };
     if (page?.seo?.metaDescription) metadata.description = page.seo.metaDescription;
-    if (page?.seo?.canonicalUrl) metadata.alternates = { canonical: page.seo.canonicalUrl };
+    metadata.alternates = buildMetadata(page?.seo, "/international-services").alternates;
     return metadata;
 }
 
 export default async function Page() {
-    const page = await getInternationalServicesPage();
+    const page = await loadInternationalServicesPage();
 
     // The content lives in Strapi only: without it there is nothing true to show
     if (!page) {

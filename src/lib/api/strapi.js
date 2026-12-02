@@ -17,6 +17,14 @@ async function isPreview() {
   }
 }
 
+// On dsu.edu.in, nginx serves /international/ from a separate static site, so the International pages
+// live at /internationals/<slug>. This updates links saved in the CMS as /international/<slug>.
+// Bare /international/ and deeper or file paths belong to the static site and are left alone.
+const OLD_INTL_LINK =
+  /(?<=["'(]|https?:\/\/(?:www\.)?dsu\.edu\.in)\/international(?=\/[a-z0-9-]+\/?["'()?#\\\s])/gi;
+
+export const updateInternationalLinks = (text) => text.replace(OLD_INTL_LINK, "/internationals");
+
 export async function fetchAPI(path, params = {}, options = NO_STORE) {
   try {
     const mergedOptions = {
@@ -38,7 +46,10 @@ export async function fetchAPI(path, params = {}, options = NO_STORE) {
       ([, value]) => value !== undefined && value !== null && value !== "",
     );
     const queryString = new URLSearchParams(query).toString();
-    const url = `${STRAPI_URL}${path}${queryString ? `?${queryString}` : ""}`;
+    // Server-side fetches can use a private address (e.g. http://127.0.0.1:1337) set in STRAPI_INTERNAL_URL;
+    // the public NEXT_PUBLIC_STRAPI_URL is still used for media links the browser loads.
+    const apiBase = (typeof window === "undefined" && process.env.STRAPI_INTERNAL_URL) || STRAPI_URL;
+    const url = `${apiBase}${path}${queryString ? `?${queryString}` : ""}`;
 
     const response = await fetch(url, mergedOptions);
 
@@ -47,7 +58,7 @@ export async function fetchAPI(path, params = {}, options = NO_STORE) {
     const text = await response.text();
     if (!text || text.trim() === "") return null;
 
-    const json = JSON.parse(text);
+    const json = JSON.parse(updateInternationalLinks(text));
 
     if (json?.error) return null;
 
@@ -65,5 +76,8 @@ export function getStrapiMedia(media) {
   if (!media) return null;
   const url = typeof media === "string" ? media : media?.url;
   if (!url || typeof url !== "string") return null;
+  // Files from before S3 (/uploads/<file>) are served from NEXT_PUBLIC_MEDIA_URL when it is set
+  const mediaUrl = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\/+$/, "");
+  if (mediaUrl && url.startsWith("/uploads/")) return `${mediaUrl}${url}`;
   return url.startsWith("/") ? `${STRAPI_URL}${url}` : url;
 }

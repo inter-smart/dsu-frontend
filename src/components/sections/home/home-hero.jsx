@@ -39,6 +39,8 @@ export default function HomeHero({ data }) {
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   // The first slide's text is in the server HTML (no entrance animation) so the <h1> paints as LCP without waiting for hydration.
   const [advanced, setAdvanced] = useState(false);
+  // ADDED: mute state for the video banner (starts muted so autoplay is allowed)
+  const [isMuted, setIsMuted] = useState(true);
   useEffect(() => {
     if (!heroEmblaApi) return;
     const onSelect = () => {
@@ -50,6 +52,27 @@ export default function HomeHero({ data }) {
     heroEmblaApi.on("select", onSelect);
     return () => heroEmblaApi.off("select", onSelect);
   }, [heroEmblaApi]);
+
+  // ADDED: apply mute state to the real <video> elements (only the active slide can have sound)
+  useEffect(() => {
+    if (!heroEmblaApi) return;
+    const applyMute = () => {
+      heroEmblaApi.slideNodes().forEach((slideNode, i) => {
+        slideNode.querySelectorAll("video").forEach((video) => {
+          video.muted = i === activeHeroIndex ? isMuted : true;
+        });
+      });
+    };
+    applyMute();
+    // LazyVideo may insert/replace the <video> later, so re-apply when the DOM changes
+    const observer = new MutationObserver(applyMute);
+    observer.observe(heroEmblaApi.containerNode(), {
+      childList: true,
+      subtree: true,
+    });
+    return () => observer.disconnect();
+  }, [heroEmblaApi, activeHeroIndex, isMuted, data]);
+
   const scrollPrev = () => {
     heroEmblaApi?.scrollPrev();
   };
@@ -74,7 +97,7 @@ export default function HomeHero({ data }) {
     ],
   );
   return (
-    <section className="lg:[--navigation-btn-size:30px] 3xl:[--navigation-btn-size:40px]  w-full h-auto block relative z-0">
+    <section className="lg:[--navigation-btn-size:30px] 3xl:[--navigation-btn-size:40px]  w-full h-auto block relative z-0 ">
       {data?.hero?.length > 1 && (
       <button
         onClick={scrollPrev}
@@ -110,7 +133,7 @@ export default function HomeHero({ data }) {
           {data?.hero?.map((item, slideIndex) => (
             <div
               key={item?.id}
-              className="w-full h-screen min-w-0 translate-x-0 translate-y-0 flex-[0_0_100%]"
+              className="w-full h-screen min-h-[600px] min-w-0 translate-x-0 translate-y-0 flex-[0_0_100%]"
             >
               <div className="w-full h-full select-none block">
                 <div className="w-full h-full block pointer-events-none relative z-0 before:content-[''] before:w-full before:h-full before:bg-black/20 before:absolute before:z-1 before:inset-0">
@@ -134,7 +157,7 @@ export default function HomeHero({ data }) {
                     />
                   )}
                 </div>
-                <div className="container py-22.5 2xl:py-30 3xl:py-32.5 absolute z-1 inset-[auto_0_0_0]">
+                <div className="container py-18.5 2xl:py-24 3xl:py-25.5 absolute z-1 inset-[auto_0_0_0]">
                   <div className="w-full h-full flex flex-wrap items-end">
                     <motion.div
                       key={`${item?.id}-${activeHeroIndex}`}
@@ -197,6 +220,7 @@ export default function HomeHero({ data }) {
                           ),
                         )}
                       </div>
+                   
                     </motion.div>
                     <div className="w-full md:w-1/2">
                       <div
@@ -240,6 +264,54 @@ export default function HomeHero({ data }) {
                       </div>
                     </div>
                   </div>
+                     {/* ADDED: mute / unmute button under the content, only on the active video slide */}
+                      {item?.media?.type === "video" && slideIndex === activeHeroIndex && (
+                        <div className="w-full h-auto mt-4 lg:mt-5 3xl:mt-6">
+                          <button
+                            type="button"
+                            onClick={() => setIsMuted((prev) => !prev)}
+                            aria-label={isMuted ? "Unmute video" : "Mute video"}
+                            aria-pressed={!isMuted}
+                            className="size-10 lg:size-11 rounded-full bg-black/40 backdrop-blur-[2px] flex items-center justify-center text-white transition-colors duration-300 hover:bg-black/60"
+                          >
+                            {isMuted ? (
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <line x1="22" y1="9" x2="16" y2="15" />
+                                <line x1="16" y1="9" x2="22" y2="15" />
+                              </svg>
+                            ) : (
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                              </svg>
+                            )}
+                          </button>
+                        </div>
+                      )}
                 </div>
               </div>
             </div>

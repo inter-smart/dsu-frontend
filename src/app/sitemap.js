@@ -16,7 +16,7 @@ const STATIC_PATHS = [
   "/academics/facilities", "/academics/achievements", "/academics/industry-collabration",
   "/academics/news-events", "/academics/contact",
   "/schools", "/schools/programs", "/schools/placement-snapshot",
-  "/admission", "/international", "/international-admission", "/international-services", "/study-in-india",
+  "/admission", "/internationals", "/international-admission", "/international-services", "/study-in-india",
   "/placement", "/placement/placement", "/placement/Statistics", "/placement/corporate-connect",
   "/placement/internship", "/placement/placement-contact", "/placement/recruit",
   "/placement/recruiters-industry", "/placement/student-success",
@@ -105,10 +105,10 @@ export default async function sitemap() {
   addAll("/media-coverage", media);
   addAll("/alumni", alumnis);
   addAll("/leadership", leadership);
-  addAll("/faculty-directory", faculty, 0.4);
+  addAll("", faculty, 0.4);
   addAll("/accreditions", accreditation?.accreditationsData?.cards);
   slugs(international).forEach((i) =>
-    add(i.template === "international-admission" ? "/international" : `/international/${i.slug}`, i.updatedAt)
+    add(i.template === "international-admission" ? "/internationals" : `/internationals/${i.slug}`, i.updatedAt)
   );
   slugs(pdfReports).forEach((p) => add(`/${p.slug}`, p.updatedAt));
 

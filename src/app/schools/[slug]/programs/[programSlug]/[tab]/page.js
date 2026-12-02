@@ -2,6 +2,7 @@ import ProgramPage, { programMetadata } from "@/components/sections/academics/pr
 import SchoolTabShell from "@/components/sections/academics/school-tab-shell";
 import FlexibleSections from "@/components/flexible/FlexibleSections";
 import { PROGRAM_TABS, loadProgramFlexPage } from "@/lib/schools/entity";
+import { buildMetadata } from "@/lib/seo";
 
 // a tab that is not one of the programme's own tabs is a Flexible Page created under the programme
 const isOwnTab = (tab) => PROGRAM_TABS.some((t) => t.key === tab);
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }) {
     const { slug, programSlug, tab } = await params;
     if (!isOwnTab(tab)) {
         const { page } = await loadProgramFlexPage(slug, programSlug, tab);
-        return { title: page.seo?.metaTitle, description: page.seo?.metaDescription };
+        return buildMetadata(page.seo, `/schools/${slug}/programs/${programSlug}/${tab}`);
     }
     return programMetadata(slug, programSlug, tab);
 }

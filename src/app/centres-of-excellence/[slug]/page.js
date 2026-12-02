@@ -16,15 +16,20 @@ import HomeHeroSlider from "@/components/sections/center-of-excellence/HomeHeroS
 import { getCentreBySlug } from "@/lib/api";
 import { getPageSlugs } from "@/lib/page-routes";
 import { plainTitle } from "@/lib/line-breaks";
+import { buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadCentreBySlug = cache(getCentreBySlug);
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const pageData = await getCentreBySlug(slug);
+  const pageData = await loadCentreBySlug(slug);
 
   return {
     title: pageData?.seo?.metaTitle || "Centres of Excellence | Dayananda Sagar University",
     description: pageData?.seo?.metaDescription || undefined,
-    alternates: pageData?.seo?.canonicalUrl ? { canonical: pageData.seo.canonicalUrl } : undefined,
+    alternates: buildMetadata(pageData?.seo, `/${(await getPageSlugs())?.["centres-of-excellence"] || "centres-of-excellence"}/${slug}`).alternates,
   };
 }
 
@@ -33,7 +38,7 @@ export default async function Page({ params, viaSlug } = {}) {
   // the Centres listing page may live at a different slug set in the CMS
   const base = (await getPageSlugs())?.["centres-of-excellence"];
   if (!viaSlug && base && base !== "centres-of-excellence") redirect(`/${base}/${slug}`);
-  const d = await getCentreBySlug(slug);
+  const d = await loadCentreBySlug(slug);
 
   if (!d) notFound();
 

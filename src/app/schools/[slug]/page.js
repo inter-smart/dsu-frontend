@@ -14,17 +14,24 @@ import AcademicInfrastructure from "@/components/sections/academics/academic-inf
 import { notFound } from "next/navigation";
 import { hasContent, usesDepartments } from "@/lib/schools/tab-page";
 import { getSchoolBySlug } from "@/lib/api";
-import { seoMetadata } from "@/lib/seo";
+import { seoMetadata, buildMetadata } from "@/lib/seo";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadSchoolBySlug = cache(getSchoolBySlug);
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const school = await getSchoolBySlug(slug);
-  return school?.slug ? seoMetadata(school.seo, school.name) : {};
+  const school = await loadSchoolBySlug(slug);
+  if (!school?.slug) return {};
+  const metadata = seoMetadata(school.seo, school.name);
+  metadata.alternates = buildMetadata(school.seo, `/schools/${slug}`).alternates;
+  return metadata;
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const pageData = await getSchoolBySlug(slug);
+  const pageData = await loadSchoolBySlug(slug);
   // hero/seo come from the school, the home sections from its Main Page tab (`home`)
   if (!pageData?.slug) notFound();
   const data = { ...pageData, ...pageData.home };

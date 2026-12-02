@@ -1,4 +1,10 @@
-// Staging/private deployment: block crawling. noindex is also sent via metadata and X-Robots-Tag.
+// Live site is crawlable; every other deployment is blocked (see SITE_INDEXABLE in next.config.ts)
 export default function robots() {
-  return { rules: { userAgent: "*", disallow: "/" } };
+  if (process.env.SITE_INDEXABLE !== "true") {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: "https://dsu.edu.in/sitemap.xml",
+  };
 }

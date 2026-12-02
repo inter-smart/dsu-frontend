@@ -3,12 +3,15 @@ import AcademicCollaboration from "@/components/sections/academics/academic-coll
 import AcademicPartners from "@/components/sections/academics/academic-partners";
 import AcademicPlacementReport from "@/components/sections/academics/academic-placement-report";
 import { hasContent, loadSchoolTabData, schoolTabMetadata } from "@/lib/schools/tab-page";
+import { buildMetadata } from "@/lib/seo";
 
 const TAB = "placement-snapshot";
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    return schoolTabMetadata(slug, TAB);
+    const metadata = await schoolTabMetadata(slug, TAB);
+    if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/${TAB}`).alternates;
+    return metadata;
 }
 
 export default async function Page({ params }) {

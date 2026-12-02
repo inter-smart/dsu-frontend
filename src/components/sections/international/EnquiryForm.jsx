@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -15,6 +15,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { withLineBreaks } from "@/lib/line-breaks";
+import { loadRecaptcha, recaptchaHeaders } from "@/lib/recaptcha";
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
@@ -174,6 +175,10 @@ function SelectField({ name, label, placeholder, options, hint, disabled, values
 // data: { title, consentText, submitLabel, catalog }. catalog: { schools: [{ id, title, programs: [{ id,
 // title, courses: [{ id, title }] }] }] }; undefined while it is loading.
 export default function EnquiryForm({ data, className = "" }) {
+    useEffect(() => {
+        loadRecaptcha();
+    }, []);
+
     const { title, consentText, submitLabel, catalog } = data;
 
     const [values, setValues] = useState(EMPTY_VALUES);
@@ -275,7 +280,7 @@ export default function EnquiryForm({ data, className = "" }) {
         try {
             const response = await fetch(`${STRAPI_URL}/api/international-enquiries`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...(await recaptchaHeaders("international_enquiry")) },
                 body: JSON.stringify({
                     data: {
                         name: trimmedValues.name,

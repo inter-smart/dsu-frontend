@@ -1,12 +1,15 @@
 import SchoolTabShell from "@/components/sections/academics/school-tab-shell";
 import AiFaculty from "@/components/sections/ai-enabled/Ai-faculty";
 import { hasContent, loadSchoolTabData, schoolTabMetadata } from "@/lib/schools/tab-page";
+import { buildMetadata } from "@/lib/seo";
 
 const TAB = "faculty";
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    return schoolTabMetadata(slug, TAB);
+    const metadata = await schoolTabMetadata(slug, TAB);
+    if (!metadata.alternates) metadata.alternates = buildMetadata(null, `/schools/${slug}/${TAB}`).alternates;
+    return metadata;
 }
 
 // Same layout as a department's Faculty tab; the members are the faculty of the school's departments.

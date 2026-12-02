@@ -1,13 +1,17 @@
 import { getInternationalPage } from "@/lib/api/international";
 import InternationalPageView from "@/components/sections/international/international-page-view";
 import { internationalMetadata } from "./metadata";
+import { cache } from "react";
+
+// Shared by the metadata and the page so Strapi is queried once per request.
+const loadInternationalPage = cache(getInternationalPage);
 
 export async function generateMetadata() {
-    return internationalMetadata(await getInternationalPage());
+    return internationalMetadata(await loadInternationalPage(), "/internationals");
 }
 
 export default async function Page() {
-    const page = await getInternationalPage();
+    const page = await loadInternationalPage();
 
     // The content lives in Strapi only: without it there is nothing true to show
     if (!page) {

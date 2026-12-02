@@ -1,6 +1,7 @@
 
 import InnerHero from '@/components/layout/common/InnerHero'
 import GovernanceFinancecommittte from '@/components/sections/governance/governance-financecommittte'
+import { buildMetadata } from "@/lib/seo";
 
 
 const local_data = {
@@ -108,4 +109,5 @@ export default function page() {
 export const metadata = {
     title: "Finance Commitee | Governance | Dayananda Sagar University",
     description: "Finance Commitee – Governance at Dayananda Sagar University.",
+    alternates: buildMetadata(null, "/governance/finance-commitee").alternates,
 };

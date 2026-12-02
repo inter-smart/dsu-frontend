@@ -10,6 +10,7 @@ import AiFaculty from "@/components/sections/ai-enabled/Ai-faculty";
 import { permanentRedirect } from "next/navigation";
 import { loadProgramPage } from "@/lib/schools/entity";
 import { hasContent } from "@/lib/has-content";
+import { defaultOpenGraph } from "@/lib/seo";
 
 export async function programMetadata(schoolSlug, programmeSlug, tab = "overview", departmentSlug) {
     const { programme, canonical } = await loadProgramPage(schoolSlug, programmeSlug, tab, departmentSlug);
@@ -20,7 +21,7 @@ export async function programMetadata(schoolSlug, programmeSlug, tab = "overview
         title,
         description: metaDescription ?? undefined,
         alternates: { canonical: canonicalUrl || canonical },
-        openGraph: { title, description: metaDescription ?? undefined },
+        openGraph: { ...defaultOpenGraph, title, description: metaDescription ?? undefined },
     };
 }
 
