@@ -81,7 +81,7 @@ export default function AdmissionProgramme({ data }) {
                                 href={applyLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="relative z-10 text-xs 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-normal text-[#4A5565] shrink-0 !no-underline"
+                                className="relative z-10 shrink-0 inline-flex items-center justify-center whitespace-nowrap px-3 py-1.5 2xl:px-4 2xl:py-2 3xl:px-5 3xl:py-2.5 rounded-full border border-[#4A5565]/30 bg-white text-xs 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium text-[#4A5565] !no-underline transition-colors duration-300 hover:bg-linear-to-r hover:from-(--basecolor) hover:to-(--basecolor2) hover:!text-white hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5565]"
                               >
                                 {withLineBreaks(applyLabel)}
                               </a>

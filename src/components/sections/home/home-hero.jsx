@@ -39,8 +39,10 @@ export default function HomeHero({ data }) {
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   // The first slide's text is in the server HTML (no entrance animation) so the <h1> paints as LCP without waiting for hydration.
   const [advanced, setAdvanced] = useState(false);
-  // ADDED: mute state for the video banner (starts muted so autoplay is allowed)
-  const [isMuted, setIsMuted] = useState(true);
+  // sound is ON by default (browser may block it, see fallback below)
+  const [isMuted, setIsMuted] = useState(false);
+  // true when the browser blocked sound autoplay and we fell back to muted
+  const [soundBlocked, setSoundBlocked] = useState(false);
   useEffect(() => {
     if (!heroEmblaApi) return;
     const onSelect = () => {
@@ -53,13 +55,28 @@ export default function HomeHero({ data }) {
     return () => heroEmblaApi.off("select", onSelect);
   }, [heroEmblaApi]);
 
-  // ADDED: apply mute state to the real <video> elements (only the active slide can have sound)
+  // apply mute state to the real <video> elements (only the active slide can have sound).
+  // If the browser blocks sound autoplay, fall back to muted autoplay.
   useEffect(() => {
     if (!heroEmblaApi) return;
     const applyMute = () => {
       heroEmblaApi.slideNodes().forEach((slideNode, i) => {
         slideNode.querySelectorAll("video").forEach((video) => {
-          video.muted = i === activeHeroIndex ? isMuted : true;
+          const shouldMute = i === activeHeroIndex ? isMuted : true;
+          video.muted = shouldMute;
+          if (!shouldMute && video.paused) {
+            const attempt = video.play();
+            if (attempt && typeof attempt.catch === "function") {
+              attempt.catch((err) => {
+                // CHANGED: only fall back when the browser really blocked sound autoplay
+                if (err?.name !== "NotAllowedError") return;
+                video.muted = true;
+                setIsMuted(true);
+                setSoundBlocked(true);
+                video.play().catch(() => {});
+              });
+            }
+          }
         });
       });
     };
@@ -72,6 +89,29 @@ export default function HomeHero({ data }) {
     });
     return () => observer.disconnect();
   }, [heroEmblaApi, activeHeroIndex, isMuted, data]);
+
+  // if sound was blocked, turn it on at the visitor's first interaction
+  useEffect(() => {
+    if (!soundBlocked || !heroEmblaApi) return;
+    const enableSound = (e) => {
+      // let the mute button handle its own click
+      if (e.target?.closest?.("[data-mute-toggle]")) return;
+      // ADDED: unmute the active video right inside the user gesture (needed by strict browsers)
+      const activeSlide = heroEmblaApi.slideNodes()[activeHeroIndex];
+      activeSlide?.querySelectorAll("video").forEach((video) => {
+        video.muted = false;
+        if (video.paused) video.play().catch(() => {});
+      });
+      setSoundBlocked(false);
+      setIsMuted(false);
+    };
+    const events = ["pointerdown", "keydown", "touchend"];
+    events.forEach((ev) => window.addEventListener(ev, enableSound, true));
+    return () =>
+      events.forEach((ev) =>
+        window.removeEventListener(ev, enableSound, true),
+      );
+  }, [soundBlocked, heroEmblaApi, activeHeroIndex]);
 
   const scrollPrev = () => {
     heroEmblaApi?.scrollPrev();
@@ -142,7 +182,7 @@ export default function HomeHero({ data }) {
                       src={item?.media?.url}
                       eager={slideIndex === activeHeroIndex || slideIndex === (activeHeroIndex + 1) % data.hero.length}
                       autoPlay
-                      muted
+                      muted={slideIndex !== 0} // first slide starts with sound, the rest stay muted
                       loop
                       playsInline
                       className="w-full h-full object-cover"
@@ -264,15 +304,22 @@ export default function HomeHero({ data }) {
                       </div>
                     </div>
                   </div>
-                     {/* ADDED: mute / unmute button under the content, only on the active video slide */}
+                     {/* mute / unmute button under the content, only on the active video slide */}
                       {item?.media?.type === "video" && slideIndex === activeHeroIndex && (
-                        <div className="w-full h-auto mt-4 lg:mt-5 3xl:mt-6">
+                        <div className="w-full h-auto mt-4 lg:mt-5 3xl:mt-6 flex justify-end">
                           <button
                             type="button"
-                            onClick={() => setIsMuted((prev) => !prev)}
+                            data-mute-toggle
+                            onClick={() => {
+                              setSoundBlocked(false); // a manual toggle replaces the "wait for first interaction" fallback
+                              setIsMuted((prev) => !prev);
+                            }}
                             aria-label={isMuted ? "Unmute video" : "Mute video"}
                             aria-pressed={!isMuted}
-                            className="size-10 lg:size-11 rounded-full bg-black/40 backdrop-blur-[2px] flex items-center justify-center text-white transition-colors duration-300 hover:bg-black/60"
+                            // CHANGED: pulses while sound is blocked, as a hint to tap
+                            className={`size-10 lg:size-11 rounded-full bg-black/40 backdrop-blur-[2px] flex items-center justify-center text-white transition-colors duration-300 hover:bg-black/60 ${
+                              soundBlocked ? "animate-pulse ring-2 ring-white/70" : ""
+                            }`}
                           >
                             {isMuted ? (
                               <svg
