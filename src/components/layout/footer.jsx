@@ -600,9 +600,11 @@ export default function Footer({ data = local_data, brochures = [] }) {
                   DOWNLOAD BROCHURES
                 </div>
                 {data?.brochureSubtext && (
-                  <p className="text-sm lg:text-xs 2xl:text-[13px] 3xl:text-base font-light leading-normal mb-3.75 lg:mb-2.5 3xl:mb-3.75">
-                    {withLineBreaks(data.brochureSubtext)}
-                  </p>
+                  <div class="text-[13px] lg:text-xs 2xl:text-[13px] 3xl:text-[15px] leading-[1.4] text-black dark:text-white whitespace-pre-line">
+                    <span class="leading-[1.6] pb-2 pr-1.25 inline-block font-small">
+                      {withLineBreaks(data.brochureSubtext)}
+                    </span>
+                  </div>
                 )}
                 <div className="w-full h-auto mb-2.5">
                   <Select className="w-full h-auto" value={brochureId} onValueChange={setBrochureId}>
@@ -690,8 +692,8 @@ export default function Footer({ data = local_data, brochures = [] }) {
                 </button>
                 <div
                   className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] lg:grid-rows-[1fr] ${openAccordion === index
-                      ? "grid-rows-[1fr]"
-                      : "grid-rows-[0fr]"
+                    ? "grid-rows-[1fr]"
+                    : "grid-rows-[0fr]"
                     }`}
                 >
                   <div className="overflow-hidden">
