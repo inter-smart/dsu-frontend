@@ -30,27 +30,6 @@ export const metadata = {
       : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noarchive: true } },
 };
 
-// Whether a brochure file is really in storage, remembered for 10 minutes so pages do not wait on it.
-// Only a definite "not found" (404 / 403 from the bucket) hides a brochure; if storage cannot be reached
-// the brochure stays listed.
-const BROCHURE_TTL = 10 * 60_000;
-const brochureChecks = new Map();
-
-async function brochureExists(url) {
-  const hit = brochureChecks.get(url);
-  if (hit && Date.now() - hit.at < BROCHURE_TTL) return hit.ok;
-  let ok = true;
-  try {
-    const abs = /^https?:\/\//i.test(url) ? url : new URL(url, "https://dsu.edu.in").href;
-    const res = await fetch(abs, { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(3000) });
-    ok = res.status !== 404 && res.status !== 403;
-  } catch {
-    ok = hit?.ok ?? true;
-  }
-  brochureChecks.set(url, { at: Date.now(), ok });
-  return ok;
-}
-
 export default async function RootLayout({ children }) {
   const [header, footer, programmes, floatingAction] = await Promise.all([
     getHeader(),
@@ -58,12 +37,12 @@ export default async function RootLayout({ children }) {
     getProgrammes().catch(() => []),
     getFloatingAction(),
   ]);
-  const listed = (Array.isArray(programmes) ? programmes : [])
+  // Every programme with a brochure is listed. Whether the file really exists is not checked here: the
+  // server cannot reliably reach its own public /uploads URL (from inside it answers "not found" for every
+  // file), which hid all brochures. The footer tells the visitor when a file turns out to be missing.
+  const brochures = (Array.isArray(programmes) ? programmes : [])
     .filter((p) => p?.brochure?.url)
     .map((p) => ({ id: String(p.documentId || p.id), title: p.title, url: p.brochure.url }));
-  // a brochure whose file is missing from storage (media entry left without its file) is left out of the list
-  const exists = await Promise.all(listed.map((b) => brochureExists(b.url)));
-  const brochures = listed.filter((_, i) => exists[i]);
 
   return (
     <html
