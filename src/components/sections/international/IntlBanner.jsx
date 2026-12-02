@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import EnquiryForm from "./EnquiryForm"; 
+import NpfEnquiryWidget from "./NpfEnquiryWidget";
 import { withLineBreaks } from "@/lib/line-breaks";
 
-export default function IntlBanner({ data, formData }) {
+export default function IntlBanner({ data }) {
     const { image, subtitle, title, button, scholarship } = data;
     const breadcrumb = data.breadcrumb || [];
 
@@ -166,8 +166,8 @@ export default function IntlBanner({ data, formData }) {
                         {/* END ADDED */}
                     </div>
 
-                    {/* Right: enquiry form (only when its section has content) */}
-                    {formData && <EnquiryForm data={formData} className="mt-4" />}
+                    {/* Right: NoPaperForms enquiry widget */}
+                    <NpfEnquiryWidget className="mt-4" />
                 </div>
             </div>
         </section>

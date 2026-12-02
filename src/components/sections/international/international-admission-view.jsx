@@ -1,6 +1,6 @@
 import { hasContent } from "@/lib/has-content";
 import IntlBanner from "@/components/sections/international/IntlBanner";
-import EnquiryForm from "@/components/sections/international/EnquiryForm";
+import NpfEnquiryWidget from "@/components/sections/international/NpfEnquiryWidget";
 import TopMenu from "@/components/sections/international/TopMenu";
 import IntlAbout from "@/components/sections/international/IntlAbout";
 import AwardsSlider from "@/components/sections/international/AwardsSlider";
@@ -23,16 +23,6 @@ export default function InternationalAdmissionView({ page }) {
     const showGallery = hasContent(page.gallery);
     const showProcess = hasContent(page.admissionProcess);
 
-    let formData = null;
-    if (hasContent(page.enquiryForm)) {
-        formData = {
-            title: page.enquiryForm.title,
-            consentText: page.enquiryForm.consentText,
-            submitLabel: page.enquiryForm.submitLabel,
-            catalog: catalog,
-        };
-    }
-
     // The tab menu has a tab only for a section that is on the page
     const tabs = [];
     if (showAbout) tabs.push({ id: "about", label: "About Us", href: "#about-us" });
@@ -44,10 +34,10 @@ export default function InternationalAdmissionView({ page }) {
 
     return (
         <>
-            {showHero && <IntlBanner data={page.hero} formData={formData} />}
-            {!showHero && formData && ( 
+            {showHero && <IntlBanner data={page.hero} />}
+            {!showHero && (
                 <section className="container pb-10 pt-[130px] lg:pt-[240px]">
-                    <EnquiryForm data={formData} />
+                    <NpfEnquiryWidget />
                 </section>
             )}
             {tabs.length > 0 && <TopMenu data={tabs} />}
