@@ -497,9 +497,20 @@ export default function Footer({ data = local_data, brochures = [] }) {
   const handleDownload = async () => {
     if (!selectedBrochure) return;
     const { url, title } = selectedBrochure;
+    let res;
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("download failed");
+      res = await fetch(url);
+    } catch {
+      // network / CORS failure: let the browser open the file itself
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    // the file is missing from storage: never send the visitor to the storage's raw error page
+    if (!res.ok) {
+      alert("Sorry, this brochure is not available right now. Please try again later or contact admissions@dsu.edu.in.");
+      return;
+    }
+    try {
       const blobUrl = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
       a.href = blobUrl;
