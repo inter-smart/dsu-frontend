@@ -599,6 +599,11 @@ export default function Footer({ data = local_data, brochures = [] }) {
                 <div className="text-lg lg:text-sm 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit mb-3.75 lg:mb-2.5 3xl:mb-3.75">
                   DOWNLOAD BROCHURES
                 </div>
+                {data?.brochureSubtext && (
+                  <p className="text-sm lg:text-xs 2xl:text-[13px] 3xl:text-base font-light leading-normal mb-3.75 lg:mb-2.5 3xl:mb-3.75">
+                    {withLineBreaks(data.brochureSubtext)}
+                  </p>
+                )}
                 <div className="w-full h-auto mb-2.5">
                   <Select className="w-full h-auto" value={brochureId} onValueChange={setBrochureId}>
                     <SelectTrigger aria-label="Select program" className="!text-sm lg:!text-xs 2xl:!text-[13px] 3xl:!text-base !font-light !text-black dark:!text-white w-full !h-11.25 lg:!h-8.75 3xl:!h-11.25 rounded-[5px] border-[#C7C7C7] [&>svg]:text-black dark:[&>svg]:text-white">

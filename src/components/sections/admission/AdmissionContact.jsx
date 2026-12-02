@@ -7,6 +7,20 @@ import PhoneNumbers from "@/components/ui/phone-numbers";
 import { BlocksRenderer } from "@/components/ui/blocks-renderer";
 import { withLineBreaks } from "@/lib/line-breaks";
 
+// Address fields are Strapi rich text (blocks); paragraphs inherit the surrounding text styles.
+function AddressBlocks({ content }) {
+  return (
+    <div className="whitespace-pre-line [&_p+p]:mt-1 [&_a]:underline">
+      <BlocksRenderer
+        content={content}
+        blocks={{
+          paragraph: ({ children }) => <p className="my-0">{children}</p>,
+        }}
+      />
+    </div>
+  );
+}
+
 export default function AdmissionContact({ data }) {
   const contactData = data;
   const heading = contactData?.heading;
@@ -198,7 +212,9 @@ export default function AdmissionContact({ data }) {
                   </div>
                   <div className="flex items-center   gap-3">
                     <div className="text-[13px] 2xl:text-[15px] 3xl:text-[18px] leading-snug font-normal text-[#4A5565] dark:text-gray-200">
-                      {addressCol.value?.includes("Bengaluru") ? (
+                      {Array.isArray(addressCol.value) ? (
+                        <AddressBlocks content={addressCol.value} />
+                      ) : addressCol.value?.includes("Bengaluru") ? (
                         <>
                           <span>
                             {addressCol.value.split("Bengaluru")[0].trim()}
@@ -321,7 +337,11 @@ export default function AdmissionContact({ data }) {
                   </div>
 
                   <div className="text_1 leading-snug font-normal text-[#4A5565] dark:text-[#9CA3AF]">
-                    {item?.address}
+                    {Array.isArray(item?.address) ? (
+                      <AddressBlocks content={item.address} />
+                    ) : (
+                      item?.address
+                    )}
                   </div>
 
                   {item?.directions && (
