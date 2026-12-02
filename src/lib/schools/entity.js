@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getDepartmentLibraryPage, getDepartmentTab, getProgrammeTab, getSchoolBySlug } from "@/lib/api";
 import { getSchoolTabs } from "@/lib/schools/tabs";
 import { getFlexiblePageBySlug } from "@/lib/api/flexible-page";
-import { departmentHref, libraryHref, librarySidebarItems, programmeBase, programmeHref } from "@/lib/schools/items";
+import { departmentHref, libraryHref, librarySidebarItems, programmeBase, programmeHref, programmeLinkHref } from "@/lib/schools/items";
 
 // Department and programme pages, resolved from the real hierarchy:
 //   /schools/[school]/[department]/[tab]
@@ -274,8 +274,8 @@ export function departmentProgramsSection(schoolSlug, department, programmes = d
   const programItem = (p) => ({
     id: p.slug,
     title: p.title,
-    // no Overview page: no link
-    url: p.hasOverview === false ? undefined : programmeHref(schoolSlug, p.slug),
+    // Overview, else the programme's first menu page; no page at all: no link
+    url: programmeLinkHref(schoolSlug, p),
     degree: p.level,
     duration: p.duration,
   });
