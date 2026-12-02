@@ -1,13 +1,12 @@
-import { redirect } from "next/navigation";
-import { programMetadata } from "@/components/sections/academics/program-page";
+import { notFound, redirect } from "next/navigation";
+import { getProgrammeTab } from "@/lib/api";
+import { programmeBase } from "@/lib/schools/items";
 
-// Bare programme URL redirects to the canonical Overview tab: /schools/[school]/programs/[programme]/overview
-export async function generateMetadata({ params }) {
-    const { slug, programSlug } = await params;
-    return programMetadata(slug, programSlug);
-}
-
+// Bare programme URL redirects to the programme's landing page: Overview, else the first page of its menu
+// (/schools/[school]/programs/[programme]/<page>).
 export default async function Page({ params }) {
     const { slug, programSlug } = await params;
-    redirect(`/schools/${slug}/programs/${programSlug}/overview`);
+    const res = await getProgrammeTab(programSlug, "shell");
+    if (!res?.slug || res.school?.slug !== slug || !res.landingPage) notFound();
+    redirect(`${programmeBase(slug, programSlug)}/${res.landingPage}`);
 }
