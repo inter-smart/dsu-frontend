@@ -632,10 +632,11 @@ export default function Footer({ data = local_data, brochures = [] }) {
                   </span>
                   Download PDF
                 </Button>
+                <p className="text-[13px] mt-3 leading-snug text-black/90">Discover your academic possibilities. Download our latest brochures to explore programmes, specialisations, learning opportunities and career pathways at DSU.</p>
               </div>
             )}
           </div>
-          <div className="w-(--width) lg:w-[calc(100%-var(--width))] max-sm:p-[10px_10px_25px_10px] lg:pl-10 xl:pl-15 2xl:pl-17.5 3xl:pl-22.5">
+          <div className="w-(--width) lg:w-[calc(100%-var(--width))] max-sm:p-[10px_10px_25px_10px] lg:pl-10 xl:pl-10 2xl:pl-17.5 3xl:pl-22.5">
             {/* below lg: "Helpline" and "Contact" accordions with stacked cards; lg+: the original grids */}
             <FooterGroup
               title="Helpline"
