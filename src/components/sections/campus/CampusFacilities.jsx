@@ -141,6 +141,8 @@ function FacilitySection({ section, index }) {
                         {section?.button?.label && (
                             <Link
                                 href={section?.button?.href || "/"}
+                                target={section?.button?.target === "_blank" ? "_blank" : undefined}
+                                rel={section?.button?.target === "_blank" ? "noopener noreferrer" : undefined}
                                 className="group mt-4 lg:mt-5 inline-flex items-center gap-3 h-11 lg:h-12 2xl:h-12.5 px-4 lg:px-5 rounded-[3px] 2xl:rounded-[4px] bg-linear-to-r from-(--basecolor) to-(--basecolor2) text-white text-base 2xl:text-lg leading-none font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
                             >
                                 {withLineBreaks(section.button.label)}

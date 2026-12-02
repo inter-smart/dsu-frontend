@@ -37,7 +37,10 @@ export default function AdmissionDates({ data }) {
     const heading = datesData?.heading || defaultDatesData.heading;
     const description = datesData?.description || defaultDatesData.description;
     const groups = datesData?.groups || [];
-    const note = datesData?.note || defaultDatesData.note;
+    // Only fall back to the default note when no CMS data is provided at all;
+    // if the CMS entry exists but the note is empty, hide the note section.
+    const note = data ? data.note : defaultDatesData.note;
+    const hasNote = Boolean(note?.title?.trim() || note?.description?.trim());
 
     return (
         <section className="relative bg-white dark:bg-[#101010] py-[30px] sm:py-[40px] lg:py-[40px] xl:py-[55px] 2xl:py-[70px] 3xl:py-[90px]">
@@ -99,15 +102,19 @@ export default function AdmissionDates({ data }) {
                 </div>
 
                 {/* Bottom Note */}
-                {note && (
+                {hasNote && (
                     <div className="mt-2 sm:mt-6 xl:mt-8 2xl:mt-10 3xl:mt-12">
                         <div className="w-full h-full p-[20px] 2xl:p-[25px] 3xl:p-[30px] rounded-[3px] xl:rounded-[4px] 2xl:rounded-[6px] 3xl:rounded-[10px] bg-[linear-gradient(180deg,#FFF8EE_0%,#FFF3E0_100%)]">
-                            <h4 className="text-[12px] sm:text-[13px] xl:text-[16px] 2xl:text-[18px] 3xl:text-[22px] font-semibold text-[#1E1E1E] dark:text-white">
-                                {withLineBreaks(note.title)}
-                            </h4>
-                            <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-[12px] 3xl:text-[15px] text-[#6B7280] dark:text-[#9CA3AF] leading-[1.6] max-w-[800px] lg:text-[14px] xl:text-[14px] 2xl:text-[13px]">
-                                {withLineBreaks(note.description)}
-                            </p>
+                            {note.title && (
+                                <h4 className="text-[12px] sm:text-[13px] xl:text-[16px] 2xl:text-[18px] 3xl:text-[22px] font-semibold text-[#1E1E1E] dark:text-white">
+                                    {withLineBreaks(note.title)}
+                                </h4>
+                            )}
+                            {note.description && (
+                                <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-[12px] 3xl:text-[15px] text-[#6B7280] dark:text-[#9CA3AF] leading-[1.6] max-w-[800px] lg:text-[14px] xl:text-[14px] 2xl:text-[13px]">
+                                    {withLineBreaks(note.description)}
+                                </p>
+                            )}
                         </div>
                     </div>
                 )}

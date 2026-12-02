@@ -75,6 +75,8 @@ export default function CampusGreen({ data }) {
                     {data.button?.href && (
                         <Link
                             href={data.button.href}
+                            target={data.button.target === "_blank" ? "_blank" : undefined}
+                            rel={data.button.target === "_blank" ? "noopener noreferrer" : undefined}
                             className="mt-10 inline-flex items-center gap-3 rounded-[3px] bg-gradient-to-r from-[#E8402A] to-[#F26B21] px-7 py-2.5 text-base font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
                             {withLineBreaks(data.button.label)}
