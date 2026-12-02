@@ -399,7 +399,7 @@ export default function NewsEventsDetail({
                 </h2>
 
                 {/* ADDED: Swiper replaces the grid container */}
-                <div className="w-full h-auto min-w-0">
+                <div className="w-full h-auto min-w-0 relative">
                   <Swiper
                     modules={[Navigation, Pagination, A11y]}
                     slidesPerView={1}

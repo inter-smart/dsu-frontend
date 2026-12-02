@@ -7,6 +7,9 @@ import { cache } from "react";
 // Shared by the metadata and the page so Strapi is queried once per request.
 const loadAdmissionBySlug = cache(getAdmissionBySlug);
 
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const entries = (await getAdmissions()) || [];
   return entries

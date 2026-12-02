@@ -22,6 +22,9 @@ async function getAlumniEvent(slug) {
   return pageData?.newsEventsDetail?.type === "Alumni" ? pageData : null;
 }
 
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const { pageData } = await getAlumniEventsPage();
   return (pageData?.alumniEvents?.events || [])

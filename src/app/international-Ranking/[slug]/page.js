@@ -16,6 +16,9 @@ const loadInternationalRankingBySlug = cache(getInternationalRankingBySlug);
 
 const BASE_PATH = "/international-Ranking";
 
+// fetchAPI uses no-store fetches; without this the route throws "static to dynamic" at runtime
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const menu = (await getInternationalRankings()) || [];
   return menu
