@@ -4,7 +4,10 @@ export default function robots() {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: [
+      { userAgent: "*", allow: "/" },
+      { userAgent: "SiteAuditBot", allow: "/" },
+    ],
     sitemap: "https://dsu.edu.in/sitemap.xml",
   };
 }
