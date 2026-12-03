@@ -141,7 +141,7 @@ export default function PlacementContact(props) {
                     {/* title and button on the same line */}
                     <div className="flex flex-wrap items-center justify-center max-sm:text-center sm:justify-between gap-4 lg:gap-8">
                         <div className=" ">
-                            <h2 className="text-[28px] sm:text-[32px] xl:text-[38px] 2xl:text-[44px] font-bold text-[#1F1F1F] dark:text-white leading-[1.12]">
+                            <h2 className="text-[24px] sm:text-[28px] xl:text-[35px] 2xl:text-[44px] font-bold text-[#1F1F1F] dark:text-white leading-[1.12]">
                                 {data?.heading?.includes("Contact for Training") ? (
                                     <>
                                         Contact for<br className='max-lg:hidden' />Training
