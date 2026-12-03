@@ -27,6 +27,17 @@ const DEFAULT_SOCIAL_ICONS = {
   youtube: { light: "/images/social-icon-5.svg", dark: "/images/social-icon-5-dark.svg" },
 };
 
+// CMS links typed without a leading "/" (e.g. "centre-of-excellence/cyber-security") resolve against the
+// current page, so they only work from the home page and 404 elsewhere. Make them root-relative; a bare
+// domain ("dsu.edu.in/...", "www.x.com") gets https:// instead.
+const normalizeHref = (href) => {
+  const v = String(href ?? "").trim();
+  if (!v) return "#";
+  if (/^([a-z][a-z0-9+.-]*:|\/|#|\?)/i.test(v)) return v;
+  if (/^(www\.|[\w-]+(\.[\w-]+)*\.(in|com|org|net|edu|ac\.in|co\.in|gov\.in)(\/|$))/i.test(v)) return `https://${v}`;
+  return `/${v.replace(/^\.\//, "")}`;
+};
+
 const local_data = {
   logo: {
     light: {
@@ -712,7 +723,7 @@ export default function Footer({ data = local_data, brochures = [] }) {
                       {item.links.map((item, index) => (
                         <li key={index}>
                           <Link
-                            href={item?.url || "#"}
+                            href={normalizeHref(item?.url)}
                             {...ctaLinkProps(item)}
                             className="text-[15px] lg:text-[13px] 2xl:text-[14px] 3xl:text-[16px] leading-[1.5] font-medium text-black dark:text-[#FFFF] py-2.5 lg:py-1.25 3xl:py-1 transition-colors duration-300 block hover:text-(--basecolor) dark:hover:text-(--basecolor)"
                           >
@@ -847,7 +858,7 @@ function LinkCard({ items }) {
                     />
                   ) : item.href ? (
                     <Link
-                      href={item?.href}
+                      href={normalizeHref(item?.href)}
                       {...(item?.openInNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="py-0.5 min-h-6 inline-block hover:text-(--basecolor) transition-colors"
                     >
