@@ -40,14 +40,20 @@ export const programmeBase = (schoolSlug, programmeSlug) => `/schools/${schoolSl
 // Where a programme link (school Programs / Departments tab, department Programs tab) lands: its Overview tab.
 export const programmeHref = (schoolSlug, programmeSlug) => `${programmeBase(schoolSlug, programmeSlug)}/overview`;
 
+// Link of a listed programme: the API's `landingPage` (Overview, else the first page of the programme's menu);
+// no page at all -> no link. Older API responses without `landingPage` fall back to `hasOverview`.
+export const programmeLinkHref = (schoolSlug, p) => {
+  if (p.landingPage !== undefined) return p.landingPage ? `${programmeBase(schoolSlug, p.slug)}/${p.landingPage}` : undefined;
+  return p.hasOverview === false ? undefined : programmeHref(schoolSlug, p.slug);
+};
+
 export function programmeItems(schoolSlug, programmes = []) {
   return programmes
     .filter((p) => p?.slug)
     .map((p) => ({
       id: p.documentId ?? p.id ?? p.slug,
       title: p.title,
-      // a programme without an Overview page has no link (every programme link lands on Overview)
-      href: p.hasOverview === false ? undefined : programmeHref(schoolSlug, p.slug),
+      href: programmeLinkHref(schoolSlug, p),
       academicLevel: p.academicLevel ?? LEVEL_CODES[p.level] ?? p.level ?? "",
       meta: p.duration || undefined,
     }));

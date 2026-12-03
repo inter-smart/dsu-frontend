@@ -37,6 +37,9 @@ export default async function RootLayout({ children }) {
     getProgrammes().catch(() => []),
     getFloatingAction(),
   ]);
+  // Every programme with a brochure is listed. Whether the file really exists is not checked here: the
+  // server cannot reliably reach its own public /uploads URL (from inside it answers "not found" for every
+  // file), which hid all brochures. The footer tells the visitor when a file turns out to be missing.
   const brochures = (Array.isArray(programmes) ? programmes : [])
     .filter((p) => p?.brochure?.url)
     .map((p) => ({ id: String(p.documentId || p.id), title: p.title, url: p.brochure.url }));

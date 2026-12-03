@@ -1,17 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import EnquiryForm from "./EnquiryForm"; 
+import NpfEnquiryWidget from "./NpfEnquiryWidget";
 import { withLineBreaks } from "@/lib/line-breaks";
 
-export default function IntlBanner({ data, formData }) {
+export default function IntlBanner({ data }) {
     const { image, subtitle, title, button, scholarship } = data;
     const breadcrumb = data.breadcrumb || [];
 
-    // ADDED: contact details. Uses CMS fields if present, otherwise the values from the design
-    const phones = Array.isArray(data.phones) && data.phones.length
-        ? data.phones
-        : ["+91 9606022149", "+91 9606022150"];
-    const email = data.email || "international-admissions@dsu.edu.in";
+    // contact details from the CMS (Banner → Phone Numbers / Email); the row hides when both are empty
+    const phones = Array.isArray(data.phones) ? data.phones.filter(Boolean) : [];
+    const email = data.email || "";
 
     return (
         <section className="relative w-full overflow-hidden bg-black lg:min-h-screen flex items-end">
@@ -77,24 +75,24 @@ export default function IntlBanner({ data, formData }) {
                         {/* Button + scholarship */}
                         <div className="mt-6 flex flex-wrap items-center gap-x-10 gap-y-5 2xl:mt-[40px] 2xl:gap-x-[90px]">
                             {button && (
-                            <Link
-                                href={button.url}
-                                target={button.isExternal ? "_blank" : undefined}
-                                rel={button.isExternal ? "noopener noreferrer" : undefined}
-                                className="inline-flex h-[44px] items-center gap-4 rounded-[3px] bg-linear-to-r from-(--basecolor) to-(--basecolor2) px-5 text-[15px] font-medium text-white transition-opacity duration-300 hover:opacity-90 2xl:h-[50px] 2xl:gap-[18px] 2xl:text-[18px]"
-                            >
-                                {withLineBreaks(button.label)}
-                                <div className="size-[16px] flex items-center justify-center">
-                                    <svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="7.68152" cy="1.37879" r="1.37879" fill="white" />
-                                        <circle cx="7.68152" cy="6.49988" r="1.37879" fill="white" />
-                                        <circle cx="7.68152" cy="11.621" r="1.37879" fill="white" />
-                                        <circle cx="13.9852" cy="6.49988" r="1.37879" fill="white" />
-                                        <circle cx="1.37879" cy="6.49988" r="1.37879" fill="white" />
-                                    </svg>
+                                <Link
+                                    href={button.url}
+                                    target={button.isExternal ? "_blank" : undefined}
+                                    rel={button.isExternal ? "noopener noreferrer" : undefined}
+                                    className="inline-flex h-[44px] items-center gap-4 rounded-[3px] bg-linear-to-r from-(--basecolor) to-(--basecolor2) px-5 text-[15px] font-medium text-white transition-opacity duration-300 hover:opacity-90 2xl:h-[50px] 2xl:gap-[18px] 2xl:text-[18px]"
+                                >
+                                    {withLineBreaks(button.label)}
+                                    <div className="size-[16px] flex items-center justify-center">
+                                        <svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="7.68152" cy="1.37879" r="1.37879" fill="white" />
+                                            <circle cx="7.68152" cy="6.49988" r="1.37879" fill="white" />
+                                            <circle cx="7.68152" cy="11.621" r="1.37879" fill="white" />
+                                            <circle cx="13.9852" cy="6.49988" r="1.37879" fill="white" />
+                                            <circle cx="1.37879" cy="6.49988" r="1.37879" fill="white" />
+                                        </svg>
 
-                                </div>
-                            </Link>
+                                    </div>
+                                </Link>
                             )}
 
                             {scholarship && (
@@ -118,56 +116,55 @@ export default function IntlBanner({ data, formData }) {
                             )}
                         </div>
 
-                        {/* ADDED: Phone + email row */}
-                        {/* {(phones.length > 0 || email) && ( */}
-                            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px] font-medium text-white lg:text-[16px] 2xl:mt-[36px] 2xl:gap-x-6 2xl:text-[18px]">
-                                {phones.length > 0 && (
-                                    <div className="flex items-center gap-3">
-                                        {/* Phone icon */}
-                                        <svg className="size-[22px] shrink-0 text-[#FBBF24] 2xl:size-[26px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
-                                        </svg>
-                                        {phones.map((phone, i) => (
-                                            <div key={phone} className="flex items-center gap-5 2xl:gap-6">
-                                                {i > 0 && (
-                                                    <span className="h-5 w-px bg-white/60" aria-hidden="true" />
-                                                )}
-                                                <a
-                                                    href={`tel:${String(phone).replace(/[^\d+]/g, "")}`}
-                                                    className="transition-opacity duration-300 hover:text-[#dc2626]"
-                                                >
-                                                    {phone}
-                                                </a>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
+                        {/* Phone + email row */}
+                        {(phones.length > 0 || email) && (
+                        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px] font-medium text-white lg:text-[16px] 2xl:mt-[36px] 2xl:gap-x-6 2xl:text-[18px]">
+                            {phones.length > 0 && (
+                                <div className="flex items-center gap-3">
+                                    {/* Phone icon */}
+                                    <svg className="size-[22px] shrink-0 text-[#FBBF24] 2xl:size-[26px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
+                                    </svg>
+                                    {phones.map((phone, i) => (
+                                        <div key={phone} className="flex items-center gap-5 2xl:gap-6">
+                                            {i > 0 && (
+                                                <span className="h-5 w-px bg-white/60" aria-hidden="true" />
+                                            )}
+                                            <a
+                                                href={`tel:${String(phone).replace(/[^\d+]/g, "")}`}
+                                                className="transition-opacity duration-300 hover:text-[#dc2626]"
+                                            >
+                                                {phone}
+                                            </a>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
 
-                                {phones.length > 0 && email && (
-                                    <span className="hidden h-5 w-px bg-white/60 sm:block" aria-hidden="true" />
-                                )}
+                            {phones.length > 0 && email && (
+                                <span className="hidden h-5 w-px bg-white/60 sm:block" aria-hidden="true" />
+                            )}
 
-                                {email && (
-                                    <div className="flex items-center gap-3">
-                                        {/* Mail icon */}
-                                        <svg className="size-[24px] shrink-0 text-[#FBBF24] 2xl:size-[28px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path d="M3 5h18a1 1 0 0 1 1 1v.51l-10 6.25L2 6.51V6a1 1 0 0 1 1-1zm-1 4.86V18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9.86l-9.47 5.92a1 1 0 0 1-1.06 0L2 9.86z" />
-                                        </svg>
-                                        <a
-                                            href={`mailto:${email}`}
-                                            className="break-all transition-opacity duration-300 hover:text-[#dc2626]"
-                                        >
-                                            {email}
-                                        </a>
-                                    </div>
-                                )}
-                            </div>
-                        {/* )} */}
-                        {/* END ADDED */}
+                            {email && (
+                                <div className="flex items-center gap-3">
+                                    {/* Mail icon */}
+                                    <svg className="size-[24px] shrink-0 text-[#FBBF24] 2xl:size-[28px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3 5h18a1 1 0 0 1 1 1v.51l-10 6.25L2 6.51V6a1 1 0 0 1 1-1zm-1 4.86V18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9.86l-9.47 5.92a1 1 0 0 1-1.06 0L2 9.86z" />
+                                    </svg>
+                                    <a
+                                        href={`mailto:${email}`}
+                                        className="break-all transition-opacity duration-300 hover:text-[#dc2626]"
+                                    >
+                                        {email}
+                                    </a>
+                                </div>
+                            )}
+                        </div>
+                        )}
                     </div>
 
-                    {/* Right: enquiry form (only when its section has content) */}
-                    {formData && <EnquiryForm data={formData} className="mt-4" />}
+                    {/* Right: NoPaperForms enquiry widget */}
+                    <NpfEnquiryWidget className="mt-4" />
                 </div>
             </div>
         </section>

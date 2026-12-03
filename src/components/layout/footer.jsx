@@ -497,9 +497,20 @@ export default function Footer({ data = local_data, brochures = [] }) {
   const handleDownload = async () => {
     if (!selectedBrochure) return;
     const { url, title } = selectedBrochure;
+    let res;
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("download failed");
+      res = await fetch(url);
+    } catch {
+      // network / CORS failure: let the browser open the file itself
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    // the file is missing from storage: never send the visitor to the storage's raw error page
+    if (!res.ok) {
+      alert("Sorry, this brochure is not available right now. Please try again later or contact admissions@dsu.edu.in.");
+      return;
+    }
+    try {
       const blobUrl = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
       a.href = blobUrl;
@@ -599,6 +610,13 @@ export default function Footer({ data = local_data, brochures = [] }) {
                 <div className="text-lg lg:text-sm 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium bg-linear-to-r from-(--basecolor) to-(--basecolor2) bg-clip-text text-transparent w-fit mb-3.75 lg:mb-2.5 3xl:mb-3.75">
                   DOWNLOAD BROCHURES
                 </div>
+                {data?.brochureSubtext && (
+                  <div class="text-[13px] lg:text-xs 2xl:text-[13px] 3xl:text-[15px] leading-[1.4] text-black dark:text-white whitespace-pre-line">
+                    <span class="leading-[1.6] pb-2 pr-1.25 inline-block font-small">
+                      {withLineBreaks(data.brochureSubtext)}
+                    </span>
+                  </div>
+                )}
                 <div className="w-full h-auto mb-2.5">
                   <Select className="w-full h-auto" value={brochureId} onValueChange={setBrochureId}>
                     <SelectTrigger aria-label="Select program" className="!text-sm lg:!text-xs 2xl:!text-[13px] 3xl:!text-base !font-light !text-black dark:!text-white w-full !h-11.25 lg:!h-8.75 3xl:!h-11.25 rounded-[5px] border-[#C7C7C7] [&>svg]:text-black dark:[&>svg]:text-white">
@@ -685,8 +703,8 @@ export default function Footer({ data = local_data, brochures = [] }) {
                 </button>
                 <div
                   className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] lg:grid-rows-[1fr] ${openAccordion === index
-                      ? "grid-rows-[1fr]"
-                      : "grid-rows-[0fr]"
+                    ? "grid-rows-[1fr]"
+                    : "grid-rows-[0fr]"
                     }`}
                 >
                   <div className="overflow-hidden">

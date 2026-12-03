@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getDepartmentLibraryPage, getDepartmentTab, getProgrammeTab, getSchoolBySlug } from "@/lib/api";
 import { getSchoolTabs } from "@/lib/schools/tabs";
 import { getFlexiblePageBySlug } from "@/lib/api/flexible-page";
-import { departmentHref, libraryHref, librarySidebarItems, programmeBase, programmeHref } from "@/lib/schools/items";
+import { departmentHref, libraryHref, librarySidebarItems, programmeBase, programmeLinkHref } from "@/lib/schools/items";
 
 // Department and programme pages, resolved from the real hierarchy:
 //   /schools/[school]/[department]/[tab]
@@ -204,7 +204,8 @@ export async function loadProgramFlexPage(schoolSlug, programmeSlug, pageSlug) {
     redirect(`${programmeBase(page.programme.school.slug, page.programme.slug)}/${pageSlug}`);
   }
 
-  const res = await getProgrammeTab(programmeSlug, "overview");
+  // the programme shell and menu, whichever pages the programme has (Overview may not exist)
+  const res = await getProgrammeTab(programmeSlug, "shell");
   if (!res?.slug || res.school?.slug !== schoolSlug) notFound();
 
   const base = programmeBase(schoolSlug, programmeSlug);
@@ -212,7 +213,7 @@ export async function loadProgramFlexPage(schoolSlug, programmeSlug, pageSlug) {
   const trail = [
     { label: res.school.name, href: `/schools/${schoolSlug}` },
     ...(owner ? [{ label: owner.name, href: departmentHref(schoolSlug, owner.slug) }] : []),
-    { label: res.title, href: programmeHref(schoolSlug, programmeSlug) },
+    { label: res.title, href: programmeLinkHref(schoolSlug, res) },
     { label: page.title, href: `${base}/${pageSlug}` },
   ];
   return {
@@ -244,7 +245,7 @@ export async function loadProgramPage(schoolSlug, programmeSlug, tab, department
   const trail = [
     { label: res.school.name, href: `/schools/${schoolSlug}` },
     ...(owner ? [{ label: owner.name, href: departmentHref(schoolSlug, owner.slug) }] : []),
-    { label: res.title, href: programmeHref(schoolSlug, programmeSlug) },
+    { label: res.title, href: programmeLinkHref(schoolSlug, res) },
     ...(tab === "overview" ? [] : [{ label: entry.label, href: menuHref(base, tab) }]),
   ];
 
@@ -274,8 +275,8 @@ export function departmentProgramsSection(schoolSlug, department, programmes = d
   const programItem = (p) => ({
     id: p.slug,
     title: p.title,
-    // no Overview page: no link
-    url: p.hasOverview === false ? undefined : programmeHref(schoolSlug, p.slug),
+    // Overview, else the programme's first menu page; no page at all: no link
+    url: programmeLinkHref(schoolSlug, p),
     degree: p.level,
     duration: p.duration,
   });
@@ -314,8 +315,9 @@ export function departmentProgramsSection(schoolSlug, department, programmes = d
 // Tab menu for a tab page that the CMS serves with its own "flexible-page" layout (/custom-layout): such a page
 // has no tab component of its own, so the menu is rebuilt from the page URL. Returns
 // { kind: "programme" | "department" | "school", items, home, title, slug, hasDepartments } or null for any other page.
-async function firstTab(load, slug, tab, tabs) {
-  for (const key of new Set([tabs.some((t) => t.key === tab) ? tab : "overview", "overview"])) {
+// `fallback`: the page loaded when `tab` is not one of `tabs` or has no data ("shell" for programmes: any programme).
+async function firstTab(load, slug, tab, tabs, fallback = "overview") {
+  for (const key of new Set([tabs.some((t) => t.key === tab) ? tab : fallback, fallback])) {
     const res = await load(slug, key);
     if (res?.slug) return res;
   }
@@ -334,7 +336,7 @@ export async function loadEntityMenu(path) {
   let m = clean.match(/^\/schools\/([^/]+)\/programs\/([^/]+)(?:\/([^/]+))?$/);
   if (m) {
     const [, schoolSlug, programmeSlug, tab] = m;
-    const res = await firstTab(getProgrammeTab, programmeSlug, tab, PROGRAM_TABS);
+    const res = await firstTab(getProgrammeTab, programmeSlug, tab, PROGRAM_TABS, "shell");
     if (!res || res.school?.slug !== schoolSlug) return null;
     const base = programmeBase(schoolSlug, programmeSlug);
     return { kind: "programme", title: res.title, items: menuFor(shownTabs(PROGRAM_TABS, res), base, res.extraTabs, res.menuOrder) };

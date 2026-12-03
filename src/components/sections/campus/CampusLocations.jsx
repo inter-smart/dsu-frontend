@@ -270,6 +270,8 @@ export default function CampusLocations({ data }) {
                     <div className="w-full flex justify-center mt-8 lg:mt-10 2xl:mt-14">
                         <Link
                             href={data.button.href || "/"}
+                            target={data.button.target === "_blank" ? "_blank" : undefined}
+                            rel={data.button.target === "_blank" ? "noopener noreferrer" : undefined}
                             className="group inline-flex items-center gap-3 h-11 lg:h-12 2xl:h-12.5 px-5 rounded-[3px] 2xl:rounded-[4px] bg-linear-to-r from-(--basecolor) to-(--basecolor2) text-white text-base 2xl:text-lg leading-none font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
                         >
                             {withLineBreaks(data.button.label)}
