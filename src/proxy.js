@@ -4,22 +4,38 @@ import { NextResponse } from "next/server";
 // (STRAPI_INTERNAL_URL) when set. The live server cannot always reach its own public URL; with that URL the
 // list below never loaded, so no "Flexible page" layout and no CMS redirect was ever applied.
 const STRAPI_URL =
-  process.env.STRAPI_INTERNAL_URL || process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+  process.env.STRAPI_INTERNAL_URL ||
+  process.env.NEXT_PUBLIC_STRAPI_URL ||
+  "http://localhost:1337";
 const TTL = 30_000; // how long the list counts as fresh
 const TIMEOUT = 3_000; // never hold a page request longer than this on the CMS
 // first segments under /ai-enabled that are static pages (src/app/ai-enabled/<name>), not school slugs
 const STATIC_AI_ENABLED = new Set([
-  "BSC-nursing", "achievements", "contact", "faculty", "hod-message", "industry-connect", "laboratory",
-  "library", "news-events", "overview", "placement", "program-offered", "student-chapters",
+  "BSC-nursing",
+  "achievements",
+  "contact",
+  "faculty",
+  "hod-message",
+  "industry-connect",
+  "laboratory",
+  "library",
+  "news-events",
+  "overview",
+  "placement",
+  "program-offered",
+  "student-chapters",
 ]);
-let cache ={ at: 0, paths: [], loaded: false };
+let cache = { at: 0, paths: [], loaded: false };
 let inFlight = null; // one shared refresh at a time, so requests never pile up on the CMS
 
 async function fetchPaths(preview) {
   const res = await fetch(`${STRAPI_URL}/api/flexible-overrides`, {
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT),
-    headers: preview && process.env.PREVIEW_SECRET ? { "x-preview-secret": process.env.PREVIEW_SECRET } : {},
+    headers:
+      preview && process.env.PREVIEW_SECRET
+        ? { "x-preview-secret": process.env.PREVIEW_SECRET }
+        : {},
   });
   if (!res.ok) throw new Error(`flexible-overrides ${res.status}`);
   return res.json();
@@ -63,8 +79,15 @@ let rulesInFlight = null;
 
 function refreshRules() {
   if (!rulesInFlight) {
-    rulesInFlight = fetch(`${STRAPI_URL}/api/redirect-rules`, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT) })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`redirect-rules ${res.status}`))))
+    rulesInFlight = fetch(`${STRAPI_URL}/api/redirect-rules`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT),
+    })
+      .then((res) =>
+        res.ok
+          ? res.json()
+          : Promise.reject(new Error(`redirect-rules ${res.status}`)),
+      )
       .then((rules) => {
         rulesCache = { at: Date.now(), rules, loaded: true };
         return rules;
@@ -86,14 +109,18 @@ async function getRules() {
 // Finds the CMS redirect for this request. "/old/*" matches everything below /old, and "*" in the
 // new URL is replaced by the matched rest. A rule with "?x=1" only matches that query string.
 function matchRule(rules, pathname, search) {
-  const path = (decodeURIComponent(pathname).replace(/\/+$/, "") || "/").toLowerCase();
+  const path = (
+    decodeURIComponent(pathname).replace(/\/+$/, "") || "/"
+  ).toLowerCase();
   const withQuery = search ? `${path}${search.toLowerCase()}` : path;
   for (const rule of rules) {
     const from = String(rule.from || "").toLowerCase();
     if (from.endsWith("/*")) {
       const base = from.slice(0, -2);
       if (path === base || path.startsWith(`${base}/`)) {
-        const rest = decodeURIComponent(pathname).slice(base.length).replace(/^\/+/, "");
+        const rest = decodeURIComponent(pathname)
+          .slice(base.length)
+          .replace(/^\/+/, "");
         return { to: rule.to.replace("*", rest), status: rule.status };
       }
     } else if (from === withQuery || from === path) {
@@ -104,43 +131,62 @@ function matchRule(rules, pathname, search) {
 }
 
 export async function proxy(request) {
-  // /national-Ranking/... was the old URL; send it (and bookmarks / links) to /national-ranking/...
-  // Checked here, not in next.config redirects, because those match case-insensitively and would loop.
   const rawPath = request.nextUrl.pathname;
+
+  // Redirect old national-ranking URLs.
   if (/^\/national-Ranking(\/|$)/.test(rawPath)) {
     const url = request.nextUrl.clone();
     url.pathname = rawPath.replace(/^\/national-Ranking/, "/national-ranking");
     return NextResponse.redirect(url, 308);
   }
 
-  // Department / programme pages moved from /ai-enabled/[school]/... to /schools/[school]/...
-  // The static /ai-enabled pages (overview, library, BSC-nursing, ...) keep their own addresses.
+  // Redirect old AI-enabled department/programme URLs.
   const aiMatch = rawPath.match(/^\/ai-enabled\/([^/]+)\/.+/);
+
   if (aiMatch && !STATIC_AI_ENABLED.has(aiMatch[1])) {
     const url = request.nextUrl.clone();
     url.pathname = rawPath.replace(/^\/ai-enabled\//, "/schools/");
     return NextResponse.redirect(url, 308);
   }
 
-  const hit = matchRule(await getRules(), rawPath, request.nextUrl.search);
+  const preview = request.cookies.has("__prerender_bypass");
+  const path = decodeURIComponent(rawPath).replace(/\/+$/, "") || "/";
+
+  // Load redirect rules and flexible-page paths concurrently.
+  const [rules, paths] = await Promise.all([getRules(), getPaths(preview)]);
+
+  // Apply CMS redirects.
+  const hit = matchRule(rules, rawPath, request.nextUrl.search);
+
   if (hit) {
-    const target = /^https?:\/\//i.test(hit.to) ? new URL(hit.to) : new URL(hit.to, request.url);
-    const response = NextResponse.redirect(target, hit.status === 307 ? 307 : 308);
-    // Without this a browser keeps a permanent redirect forever, even after the rule is deleted in the CMS.
+    const target = /^https?:\/\//i.test(hit.to)
+      ? new URL(hit.to)
+      : new URL(hit.to, request.url);
+
+    const response = NextResponse.redirect(
+      target,
+      hit.status === 307 ? 307 : 308,
+    );
+
     response.headers.set("Cache-Control", "public, max-age=300");
+
     return response;
   }
 
-  const path = decodeURIComponent(request.nextUrl.pathname).replace(/\/+$/, "") || "/";
-  const preview = request.cookies.has("__prerender_bypass");
-  if (!(await getPaths(preview)).includes(path)) return NextResponse.next();
+  // Only rewrite pages marked as Flexible Page in Strapi.
+  if (!paths.includes(path)) {
+    return NextResponse.next();
+  }
 
   const url = request.nextUrl.clone();
   url.pathname = "/custom-layout";
   url.search = `?path=${encodeURIComponent(path)}`;
+
   return NextResponse.rewrite(url);
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|uploads|preview-mode|custom-layout|favicon.ico|robots.txt|.*\\..*).*)"],
+  matcher: [
+    "/((?!api|_next|uploads|preview-mode|custom-layout|favicon.ico|robots.txt|.*\\..*).*)",
+  ],
 };
