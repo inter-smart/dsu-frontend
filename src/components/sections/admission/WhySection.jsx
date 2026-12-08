@@ -12,6 +12,10 @@ import { withLineBreaks } from "@/lib/line-breaks";
 export default function WhySection({ data, compact = false }) {
   if (!data) return null;
 
+  // The widest breakpoint shows 5 cards. When every card already fits on screen, looping/autoplay
+  // only rotates them out of the editor's order, so keep the order fixed and loop only on overflow.
+  const loopSlides = (data?.points?.length ?? 0) > 5;
+
   return (
     <section className="relative bg-[linear-gradient(135deg,#EFF6FF_0%,#F9FAFB_100%)] dark:bg-[linear-gradient(135deg,#000,#000)] py-[40px] xl:py-[50px] 2xl:py-[60px] 3xl:py-[80px]">
       <div className="container">
@@ -48,11 +52,10 @@ export default function WhySection({ data, compact = false }) {
             modules={[Autoplay]}
             slidesPerView={1}
             spaceBetween={10}
-            loop={true}
-            autoplay={{
-              delay: 2000,
-              disableOnInteraction: false,
-            }}
+            loop={loopSlides}
+            autoplay={
+              loopSlides ? { delay: 2000, disableOnInteraction: false } : false
+            }
             breakpoints={{
               480: {
                 slidesPerView: 2,
