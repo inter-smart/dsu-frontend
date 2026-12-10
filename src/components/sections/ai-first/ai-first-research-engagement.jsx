@@ -94,7 +94,7 @@ export default function ResearchEngagement({ data }) {
         </div>
       </div>
       <div className="w-full h-auto mt-7.5 lg:mt-10 3xl:mt-15 border-t border-white/10">
-        <div class="container">
+        <div className="container">
           <div className="w-full h-auto lg:-mx-10 xl:-mx-12.5 2xl:-mx-22.5 3xl:-mx-30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {data.personas.map((persona, index) => (
               <div

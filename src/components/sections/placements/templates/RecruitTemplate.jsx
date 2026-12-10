@@ -5,7 +5,7 @@ import CareerCounselling from "@/components/sections/placements/Career-Counselin
 import CareerGoal from "@/components/sections/placements/Career-Goal";
 import CampusFacility from "@/components/sections/placements/campus-facility";
 import PlacementDocuments from "@/components/sections/placements/PlacementDocuments";
-import PlacementTeam from "@/components/sections/placements/placement-team";
+import RecruitTeam from "@/components/sections/placements/recruit-team";
 import RecruiteDsu from "@/components/sections/placements/recruteDsu";
 import PlacementmenuBar from "@/components/sections/placements/PlacementmenuBar";
 import { hasContent } from "@/lib/has-content";
@@ -33,7 +33,7 @@ export default function RecruitTemplate({ data }) {
             {hasContent(jobPosting) && <CareerGoal data={jobPosting} />}
             {hasContent(campus) && <CampusFacility data={campus} />}
             {hasContent(documents) && <PlacementDocuments data={documents} />}
-            {hasContent(team) && <PlacementTeam data={team} />}
+            {hasContent(team) && <RecruitTeam data={team} />}
             {hasContent(enquiry) && <RecruiteDsu data={enquiry} />}
         </>
     );

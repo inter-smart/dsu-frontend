@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { BlocksRenderer } from "@/components/ui/blocks-renderer";
 import { withLineBreaks } from "@/lib/line-breaks";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
+import ImageSliderArrows from "@/components/sections/placements/image-slider-arrows";
 
 export default function CampusFacility({ data }) {
     const fallbackImage = "/images/campus-img.jpg";
@@ -13,8 +17,12 @@ export default function CampusFacility({ data }) {
             : fallbackImage;
 
     const [imgSrc, setImgSrc] = useState(initialMediaUrl);
+    const swiperRef = useRef(null);
 
     if (!data) return null;
+
+    const gallery = (data.gallery || []).filter((image) => image?.url);
+    const altText = data?.media?.overlay?.heading || data?.heading || "Campus Facilities for Recruitment";
 
     return (
         <section className="relative py-[35px] sm:py-[45px] lg:py-[60px] xl:py-[75px] 2xl:py-[90px] 3xl:py-[110px] bg-white dark:bg-[#0f1011] transition-colors duration-300">
@@ -62,25 +70,44 @@ export default function CampusFacility({ data }) {
 
                     {/* Right Column: Featured Campus Media */}
                     <div className="flex flex-col">
-                        <div className="relative w-full h-full min-h-[380px] sm:min-h-[440px] lg:min-h-full rounded-[16px] xl:rounded-[20px] overflow-hidden shadow-sm">
-                            <Image
-                                src={imgSrc}
-                                alt={
-                                    data?.media?.alternativeText ||
-                                    data?.media?.overlay?.heading ||
-                                    data?.heading ||
-                                    "Campus Facilities for Recruitment"
-                                }
-                                fill
-                                sizes="(max-width: 1024px) 100vw, 50vw"
-                                className="object-cover"
-                                priority
-                                onError={() => setImgSrc(fallbackImage)}
-                            />
+                        <div className="[--navigation-btn-size:33px] 2xl:[--navigation-btn-size:40px] relative w-full h-full min-h-[380px] sm:min-h-[440px] lg:min-h-full rounded-[16px] xl:rounded-[20px] overflow-hidden shadow-sm">
+                            {gallery.length > 1 ? (
+                                // several images: slider behind the overlay, arrows on the sides
+                                <Swiper
+                                    modules={[Autoplay]}
+                                    loop
+                                    autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+                                    onSwiper={(swiper) => (swiperRef.current = swiper)}
+                                    className="absolute! inset-0 w-full h-full"
+                                >
+                                    {gallery.map((image, index) => (
+                                        <SwiperSlide key={image.url + index} className="relative h-full!">
+                                            <Image
+                                                src={image.url}
+                                                alt={image.alternativeText || altText}
+                                                fill
+                                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                                className="object-cover"
+                                                priority={index === 0}
+                                            />
+                                        </SwiperSlide>
+                                    ))}
+                                </Swiper>
+                            ) : (
+                                <Image
+                                    src={imgSrc}
+                                    alt={data?.media?.alternativeText || altText}
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-cover"
+                                    priority
+                                    onError={() => setImgSrc(fallbackImage)}
+                                />
+                            )}
 
                             {/* Dynamic Text Overlay */}
                             {data?.media?.overlay && (
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-[24px] sm:p-[30px] xl:p-[36px] z-10">
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-[24px] sm:p-[30px] xl:p-[36px] z-10">
                                     {data.media.overlay.heading && (
                                         <h3 className="text-white font-bold text-[20px] sm:text-[22px] xl:text-[28px] 2xl:text-[35px] 3xl:text-[45px] mb-[8px] xl:mb-[10px] leading-[1.25]">
                                             {withLineBreaks(data.media.overlay.heading)}
@@ -92,6 +119,13 @@ export default function CampusFacility({ data }) {
                                         </p>
                                     )}
                                 </div>
+                            )}
+
+                            {gallery.length > 1 && (
+                                <ImageSliderArrows
+                                    onPrev={() => swiperRef.current?.slidePrev()}
+                                    onNext={() => swiperRef.current?.slideNext()}
+                                />
                             )}
                         </div>
                     </div>

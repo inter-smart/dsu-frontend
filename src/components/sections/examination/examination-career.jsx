@@ -7,7 +7,7 @@ import { withLineBreaks } from "@/lib/line-breaks";
 export default function ExaminationCareer({ data }) {
   return (
     <section className="w-full h-auto py-10 sm:py-12.5 lg:py-17.5 2xl:py-20 3xl:py-25 block">
-      <div class="container">
+      <div className="container">
         <div className="[--width:100%] md:[--width:370px] lg:[--width:470px] xl:[--width:570px] 2xl:[--width:680px] 3xl:[--width:850px] w-full h-auto flex flex-wrap">
           <div className="w-(--width) md:w-[calc(100%-var(--width))] md:pr-7.5 lg:pr-12.5 xl:pr-17.5 2xl:pr-25 3xl:pr-30 mb-5 sm:mb-7.5 md:mb-0">
             <Heading as="h2" className="mb-5 sm:mb-6.25 lg:mb-7.5 2xl:mb-8.75 3xl:mb-11.25">

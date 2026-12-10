@@ -622,8 +622,8 @@ export default function Footer({ data = local_data, brochures = [] }) {
                   DOWNLOAD BROCHURES
                 </div>
                 {data?.brochureSubtext && (
-                  <div class="text-[13px] lg:text-xs 2xl:text-[13px] 3xl:text-[15px] leading-[1.4] text-black dark:text-white whitespace-pre-line">
-                    <span class="leading-[1.6] pb-2 pr-1.25 inline-block font-small">
+                  <div className="text-[13px] lg:text-xs 2xl:text-[13px] 3xl:text-[15px] leading-[1.4] text-black dark:text-white whitespace-pre-line">
+                    <span className="leading-[1.6] pb-2 pr-1.25 inline-block font-small">
                       {withLineBreaks(data.brochureSubtext)}
                     </span>
                   </div>

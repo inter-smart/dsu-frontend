@@ -73,7 +73,7 @@ export default function ExaminationOpening({ data }) {
                     <Dialog.Portal>
                       <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/35" />
                       <Dialog.Popup className="w-full h-full overflow-y-auto fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                        <div class="container">
+                        <div className="container">
                           <div className="w-full h-full bg-linear-to-b from-[#FFF8EE] to-[#FFF3E0] rounded-[5px] 2xl:rounded-[10px] overflow-hidden block">
                             <div className="w-full h-auto py-[30px_15px] sm:py-[40px_20px] lg:py-[50px_30px] 2xl:py-[60px_40px] 3xl:py-[70px_50px] border-b border-black/10 relative z-0">
                               <Dialog.Title className="text-2xl sm:text-3xl lg:text-4xl 2xl:text-[44px] 3xl:text-[55px] leading-[1.1] font-bold text-center text-[#212121]">

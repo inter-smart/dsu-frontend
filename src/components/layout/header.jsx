@@ -30,6 +30,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { withLineBreaks } from "@/lib/line-breaks";
+import {
+  GoogleTranslateLoader,
+  LanguageTranslator,
+} from "./language-translator";
 
 // ADDED: flyout items shown to the right of "Pro-Vice Chancellor" (replace labels/urls)
 const proViceChancellorSubMenu = [
@@ -627,6 +631,8 @@ export default function Header({ data = local_data }) {
     };
   }, [isSearchOpen]);
   const isMobile = useIsMobile();
+  // Language translator: switched on/off in the CMS (Header > Enable Translator)
+  const showTranslator = Boolean(data?.translator?.enabled);
   const TopHeaderTextStyle =
     // max-[1169px]:after:* = invisible 48px-tall touch target on mobile
     "text-[11px] sm:text-[12px] 2xl:text-[14px] 3xl:text-[16px] leading-[1.1] font-medium text-white w-auto h-auto px-[5px] sm:px-[10px] min-[1170px]:px-[15px] 2xl:px-5 border-r border-white/20 gap-[5px] min-[1170px]:gap-2.5 flex items-center max-[1169px]:relative max-[1169px]:after:absolute max-[1169px]:after:inset-x-0 max-[1169px]:after:-inset-y-3.5 max-[1169px]:after:content-['']";
@@ -717,6 +723,13 @@ export default function Header({ data = local_data }) {
               iconSrc="/images/header-login.svg"
               iconClassName="w-4 sm:w-3.75 3xl:w-5 h-auto aspect-square overflow-hidden flex items-center justify-center mx-1"
             />
+            {showTranslator && (
+              <div className="w-auto h-auto max-sm:hidden">
+                <LanguageTranslator
+                  className={cn(TopHeaderTextStyle, "transition-opacity duration-300 hover:opacity-70")}
+                />
+              </div>
+            )}
             {/* <div className="w-auto h-auto px-1.25 sm:px-2.5 2xl:px-2.5 border-r border-white/20">
               <Select className="w-full h-auto">
                 <SelectTrigger
@@ -1010,6 +1023,11 @@ export default function Header({ data = local_data }) {
                                 )}
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                              {showTranslator && (
+                                <LanguageTranslator
+                                  className="flex items-center gap-1 px-1 text-black dark:text-white hover:text-(--basecolor)"
+                                />
+                              )}
                               <ThemeToggle iconClassName="max-[1169px]:invert" />
                             </div>
                           </div>
@@ -1221,6 +1239,9 @@ export default function Header({ data = local_data }) {
             </div>
           </div>
         </div>
+      )}
+      {showTranslator && (
+        <GoogleTranslateLoader />
       )}
     </header>
   );

@@ -188,7 +188,7 @@ import PlacementDocuments from "@/components/sections/placements/PlacementDocume
 import PlacementExcellence from "@/components/sections/placements/placement-excellence";
 import PlacementProcess from "@/components/sections/placements/placement-process";
 import PlacementReport from "@/components/sections/placements/Placement-report";
-import PlacementTeam from "@/components/sections/placements/placement-team";
+import RecruitTeam from "@/components/sections/placements/recruit-team";
 import ProfessionalCertification from "@/components/sections/placements/profeesional-section";
 import RecruiterTestimonials from "@/components/sections/placements/recruiter-testimonials";
 import Recruiters from "@/components/sections/placements/recruiters";
@@ -353,7 +353,7 @@ const flexibleRegistry = {
   "placement.rc-process-section": { Component: PlacementProcess, props: { variant: "corporate" } },
   "placement.rc-campus-section": { Component: CampusFacility },
   "placement.rc-docs-section": { Component: PlacementDocuments },
-  "placement.rc-team-section": { Component: PlacementTeam },
+  "placement.rc-team-section": { Component: RecruitTeam },
   "placement.rc-enquiry-section": { Component: RecruiteDsu },
 
   // placement-contact (src/app/placement/placement-contact/page.js)
