@@ -1,4 +1,4 @@
-import { fetchAPI, slugPath } from "./strapi";
+import { fetchAPI, slugPath, REVALIDATE_LONG } from "./strapi";
 
 // ── Schools (Academics Cluster) ───────────────────────────────────────────────
 export async function getSchools() {
@@ -72,7 +72,7 @@ export async function getDepartmentBySlug(slug) {
 
 // ── Programmes ────────────────────────────────────────────────────────────────
 export async function getProgrammes(filters = {}) {
-  return fetchAPI("/api/programmes", filters);
+  return fetchAPI("/api/programmes", filters, REVALIDATE_LONG);
 }
 
 export async function getProgrammeBySlug(slug) {

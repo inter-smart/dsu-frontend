@@ -1,4 +1,4 @@
-import { fetchAPI, slugPath, NO_STORE } from "./strapi";
+import { fetchAPI, slugPath, NO_STORE, REVALIDATE } from "./strapi";
 
 // News & Event entries by list: "Alumni", "Community Activities", or the virtual "Announcement"
 // (a "News and Events" entry whose eventDate is today or later; once it passes it is plain news)
@@ -14,7 +14,7 @@ export async function getNewsEventsPage() {
 
 // News cards: [{ id, slug, path, title, date, year, link }]
 export async function getNewsEvents() {
-  return fetchAPI("/api/news-events");
+  return fetchAPI("/api/news-events", {}, REVALIDATE);
 }
 
 // Paged news cards ("Load More"): { data: [card], pagination: { page, pageSize, pageCount, total } }
@@ -55,7 +55,7 @@ export async function getAnnouncementsPage() {
 
 // Announcement cards: [{ id, slug, title, description, announcement_image, link, ... }]
 export async function getAnnouncements() {
-  return getNewsEventsByType("Announcement");
+  return getNewsEventsByType("Announcement", {}, REVALIDATE);
 }
 
 // Paged announcement cards ("Load More"): { data: [card], pagination: { page, pageSize, pageCount, total } }

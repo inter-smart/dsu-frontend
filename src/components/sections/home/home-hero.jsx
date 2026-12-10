@@ -180,7 +180,8 @@ export default function HomeHero({ data }) {
                   {item?.media?.type === "video" ? (
                     <LazyVideo
                       src={item?.media?.url}
-                      eager={slideIndex === activeHeroIndex || slideIndex === (activeHeroIndex + 1) % data.hero.length}
+                      poster={item?.poster?.url || item?.media?.poster?.url || undefined}
+                      eager={slideIndex === activeHeroIndex}
                       autoPlay
                       muted={slideIndex !== 0} // first slide starts with sound, the rest stay muted
                       loop
