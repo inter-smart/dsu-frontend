@@ -1,8 +1,8 @@
-import { fetchAPI } from "./strapi";
+import { fetchAPI, REVALIDATE } from "./strapi";
 
 // ── Home Page ─────────────────────────────────────────────────────────────────
 export async function getHomePage() {
-  return fetchAPI("/api/home-page");
+  return fetchAPI("/api/home-page", {}, REVALIDATE);
 }
 
 // ── Navigation ────────────────────────────────────────────────────────────────

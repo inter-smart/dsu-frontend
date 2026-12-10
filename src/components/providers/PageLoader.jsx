@@ -67,7 +67,7 @@ export default function PageLoader() {
       clearInterval(interval);
 
       const elapsed = performance.now() - startTime;
-      const minDisplayTime = 750;
+      const minDisplayTime = 300;
       const wait = Math.max(0, minDisplayTime - elapsed);
 
       const t = setTimeout(() => {
@@ -84,7 +84,7 @@ export default function PageLoader() {
     }
 
     // Fail-safe ceiling ensures user is never blocked on ANY page
-    const failSafe = setTimeout(onInitialReady, 2200);
+    const failSafe = setTimeout(onInitialReady, 1500);
     timersRef.current.push(failSafe);
 
     return () => {
