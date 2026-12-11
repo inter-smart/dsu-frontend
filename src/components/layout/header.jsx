@@ -974,8 +974,10 @@ export default function Header({ data = local_data }) {
                           </div>
 
                           {/* Utility Bar */}
-                          <div className="w-full bg-[#FFF4E8] dark:bg-[#232427] border-b border-black/8 dark:border-white/0 px-3 py-2 flex items-center justify-between text-[11px] font-medium text-[#333] dark:text-white/90 overflow-x-auto">
-                            <div className="flex items-center gap-1.5 shrink-0 text-black dark:text-white">
+                          {/* CHANGED: py-2 -> py-1.5, text-[11px] -> text-[10px] */}
+                          <div className="w-full bg-[#FFF4E8] dark:bg-[#232427] border-b border-black/8 dark:border-white/0 px-3 py-1.5 flex items-center justify-between text-[10px] font-medium text-[#333] dark:text-white/90 overflow-x-auto">
+                            {/* CHANGED: gap-x-1.5 -> gap-x-1, gap-y-1 -> gap-y-0.5 */}
+                            <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 min-w-0 text-black dark:text-white">
                               {data?.topBar?.topBarLinkIcons?.map((item, index) => (
                                 <Fragment key={item?.id ?? index}>
                                   {index > 0 && (
@@ -989,7 +991,8 @@ export default function Header({ data = local_data }) {
                                       target: "_blank",
                                       rel: "noopener noreferrer",
                                     })}
-                                    className="flex items-center gap-1 hover:text-(--basecolor) whitespace-nowrap"
+                                    // CHANGED: gap-1 -> gap-0.5
+                                    className="flex items-center gap-0.5 hover:text-(--basecolor) whitespace-nowrap"
                                   >
                                     <span className="dark:text-white">
                                       {withLineBreaks(item?.label)}
@@ -1010,7 +1013,8 @@ export default function Header({ data = local_data }) {
                                 data?.topBar?.loginButton,
                               ) && (
                                   <>
-                                    <span className="text-black/20 dark:text-white/20">
+                                    {/* CHANGED: max-sm:hidden so the separator hides together with the login button */}
+                                    <span className="text-black/20 dark:text-white/20 max-sm:hidden">
                                       |
                                     </span>
                                     <LoginButton
@@ -1033,7 +1037,8 @@ export default function Header({ data = local_data }) {
                           </div>
 
                           {/* Action Links Pills */}
-                          <div className="w-full bg-[#FFFBF7] dark:bg-[#18181b] px-3 pt-2.5 pb-2 flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                          {/* CHANGED: pt-2.5 pb-2 -> pt-2 pb-1.5 */}
+                          <div className="w-full bg-[#FFFBF7] dark:bg-[#18181b] px-3 pt-2 pb-1.5 flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar">
                             {data?.actionLinks?.map((item, index) => (
                               <Link
                                 key={index}
@@ -1045,13 +1050,11 @@ export default function Header({ data = local_data }) {
                             ))}
                           </div>
 
-                          {/* Main Buttons (Apply Here, CDSIMER, DSU Online) */}
-                          <div className="w-full px-2.5 pb-3 pt-2 flex items-center justify-between gap-2">
-                            <ApplyButtons
-                              buttons={data?.applyButtons}
-                              variant="mobile"
-                            />
-                            <div className="flex items-center gap-1.25">
+                          {/* Main Buttons (CDSIMER, DSU Online) */}
+                          {/* CHANGED: row is full width (removed justify-end), padding reduced */}
+                          <div className="w-full px-3 pb-2 pt-0 flex items-center gap-2">
+                            {/* CHANGED: w-full and gap-1.5 so the two buttons share the row */}
+                            <div className="w-full flex items-center gap-1.5">
                               {data?.topBar?.topBarButtons?.map((item, index) => (
                                 <Link
                                   key={item?.id ?? index}
@@ -1060,7 +1063,8 @@ export default function Header({ data = local_data }) {
                                     target: "_blank",
                                     rel: "noopener noreferrer",
                                   })}
-                                  className="h-11.25 px-3 bg-linear-to-r from-(--basecolor) to-(--basecolor2) text-white text-xs font-bold rounded-[2px] flex items-center justify-center shrink-0 shadow-xs hover:opacity-90"
+                                  // CHANGED: flex-1 h-10 (was h-11.25 ... shrink-0)
+                                  className="flex-1 h-10 px-3 bg-linear-to-r from-(--basecolor) to-(--basecolor2) text-white text-xs font-bold rounded-[2px] flex items-center justify-center shadow-xs hover:opacity-90"
                                 >
                                   {withLineBreaks(item?.label)}
                                 </Link>
@@ -1069,11 +1073,12 @@ export default function Header({ data = local_data }) {
                           </div>
 
                           {/* Search */}
+                          {/* CHANGED: mx-2.5 mb-3 -> mx-3 mb-2 */}
                           <form
                             role="search"
                             action="/search"
                             onSubmit={submitMobileSearch}
-                            className="relative mx-2.5 mb-3"
+                            className="relative mx-3 mb-2"
                           >
                             <input
                               ref={mobileSearchInputRef}
@@ -1088,7 +1093,8 @@ export default function Header({ data = local_data }) {
                               autoComplete="off"
                               enterKeyHint="search"
                               maxLength={100}
-                              className="w-full h-11 pl-4 pr-11 text-sm text-black dark:text-white bg-white dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-[3px] outline-none placeholder:text-black/40 dark:placeholder:text-white/40 focus:border-(--basecolor2) transition-colors"
+                              // CHANGED: h-11 -> h-10
+                              className="w-full h-10 pl-4 pr-11 text-sm text-black dark:text-white bg-white dark:bg-white/5 border border-black/15 dark:border-white/15 rounded-[3px] outline-none placeholder:text-black/40 dark:placeholder:text-white/40 focus:border-(--basecolor2) transition-colors"
                             />
                             <button
                               type="submit"
@@ -1114,6 +1120,16 @@ export default function Header({ data = local_data }) {
                               level={0}
                             />
                           ))}
+                        </div>
+                        {/* CHANGED (mobile apply button): Apply Here is pinned to the bottom of the menu sheet.
+                            The sheet is a flex column, so this footer stays put while the list above scrolls.
+                            empty:hidden = no bar at all when the CMS has no apply buttons. */}
+                        <div className="w-full shrink-0 px-2.5 py-2.5 flex justify-center bg-[#fff7eb] dark:bg-[#18181b] border-t border-black/8 dark:border-white/10 empty:hidden">
+                          <ApplyButtons
+                            buttons={data?.applyButtons}
+                            variant="mobile"
+                            className="w-full ml-0 justify-center"
+                          />
                         </div>
                       </SheetContent>
                     </Sheet>
@@ -1337,6 +1353,9 @@ const externalProps = (b) =>
   b?.isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {};
 // NRI/Foreigners + Others + "Apply Here" badge. Each one only shows with a label and url.
 // The header hides desktop apply buttons below 1280px.
+// CHANGED (two buttons): the mobile variant now draws NRI/Foreigners and Others as two separate
+// gradient buttons with a gap, and "Apply Here" as a small tab centered over the gap.
+// The desktop variant is unchanged (one notched gradient bar).
 function ApplyButtons({ buttons, variant = "desktop", className }) {
   const { applyHere, nri, others } = buttons || {};
   const showApply = isValidButton(applyHere);
@@ -1349,6 +1368,10 @@ function ApplyButtons({ buttons, variant = "desktop", className }) {
     ? "text-[15px] sm:text-[11px]"
     : "text-[10px] sm:text-[11px]";
 
+  // CHANGED (two buttons): each mobile button has its own gradient, radius and equal width
+  const mobileButtonStyle =
+    "h-11.25 rounded-[3px] bg-linear-to-r from-(--basecolor) to-(--basecolor2) font-medium transition-colors duration-500 hover:from-(--basecolor2) hover:to-(--basecolor)";
+
   // --nw / --nh = width / height of the notch tab, --nf = size of the curved shoulders.
   // mobile variant = the menu sheet (one size). desktop variant = the header row, sized per breakpoint.
   const notchSize = isMobile
@@ -1360,10 +1383,12 @@ function ApplyButtons({ buttons, variant = "desktop", className }) {
       className={cn(
         "group w-auto ml-1.25 rounded-[3px] 2xl:rounded-[5px] flex items-center relative z-0",
         // the gradient lives on the notched layer below, so the notch can be see-through
-        "bg-none pt-[calc(var(--nh)*0.6)]",
+        "bg-none",
+        // CHANGED (two buttons): mobile = two buttons with a gap and room on top for the tab
+        isMobile ? "h-auto gap-2 pt-3" : "pt-[calc(var(--nh)*0.6)]",
         notchSize,
         isMobile
-          ? "h-11.25"
+          ? ""
           : "min-h-9 sm:min-h-10 min-[1170px]:min-h-0 min-[1170px]:h-10 3xl:h-12.5",
         className,
       )}
@@ -1384,20 +1409,25 @@ function ApplyButtons({ buttons, variant = "desktop", className }) {
           mask-composite: exclude;
         }
       `}</style>
-      <span
-        aria-hidden="true"
-        className="apply-notch pointer-events-none absolute inset-0 -z-10 block rounded-[inherit] bg-linear-to-r from-(--basecolor) to-(--basecolor2) transition-colors duration-500 group-hover:from-(--basecolor2) group-hover:to-(--basecolor)"
-      />
+      {/* CHANGED (two buttons): the single notched gradient bar is desktop only */}
+      {!isMobile && (
+        <span
+          aria-hidden="true"
+          className="apply-notch pointer-events-none absolute inset-0 -z-10 block rounded-[inherit] bg-linear-to-r from-(--basecolor) to-(--basecolor2) transition-colors duration-500 group-hover:from-(--basecolor2) group-hover:to-(--basecolor)"
+        />
+      )}
 
       {showNri && (
-        <div className="w-auto h-full">
+        <div className={cn("w-auto h-full", isMobile && "flex-1 h-auto")}>
           <Link
             href={nri.url}
             aria-label={nri.label}
             {...externalProps(nri)}
             className={cn(
               textSize,
-              "2xl:text-sm 3xl:text-lg leading-[1.1] font-normal text-white w-full h-full px-1.25 sm:px-2.5 xl:px-3.75 flex items-center justify-center relative z-0",
+              "2xl:text-sm 3xl:text-lg leading-[1.1] font-normal text-white w-full px-1.25 sm:px-2.5 xl:px-3.75 flex items-center justify-center relative z-0",
+              isMobile ? mobileButtonStyle : "h-full",
+              !isMobile &&
               showOthers &&
               "before:content-[''] before:w-px before:h-[25%] sm:before:h-1/2 before:my-auto before:bg-white sm:before:bg-black/10 before:absolute before:z-1 before:inset-[0_0_0_auto]",
             )}
@@ -1408,14 +1438,15 @@ function ApplyButtons({ buttons, variant = "desktop", className }) {
       )}
 
       {showOthers && (
-        <div className="w-auto h-full">
+        <div className={cn("w-auto h-full", isMobile && "flex-1 h-auto")}>
           <Link
             href={others.url}
             aria-label={others.label}
             {...externalProps(others)}
             className={cn(
               textSize,
-              "2xl:text-sm 3xl:text-lg leading-[1.1] font-normal text-white w-full h-full px-1.25 sm:px-2.5 xl:px-3.75 flex items-center justify-center",
+              "2xl:text-sm 3xl:text-lg leading-[1.1] font-normal text-white w-full px-1.25 sm:px-2.5 xl:px-3.75 flex items-center justify-center",
+              isMobile ? mobileButtonStyle : "h-full",
             )}
           >
             <span>{others.label}</span>
@@ -1429,12 +1460,11 @@ function ApplyButtons({ buttons, variant = "desktop", className }) {
         // aria-label={applyHere.label}
         // {...externalProps(applyHere)}
         className={cn(
-          // transparent tab sitting exactly over the cut-out, at every screen size
-          "absolute text-black xl:text-white left-1/2 top-0 z-10 flex h-(--nh) w-(--nw) -translate-x-1/2 items-center justify-center whitespace-nowrap bg-transparent font-bold leading-none  -top-[3px]",
           isMobile
-            ? // menu sheet: cream (light) / dark (dark) background behind the notch
-            "text-[11px] text-black xl:text-white dark:text-white"
-            : "text-[9px] sm:text-[11px] 2xl:text-xs 3xl:text-sm text-black xl:text-white",
+            ? // CHANGED (two buttons): small tab centered over the gap, same color as the footer behind it
+            "absolute left-1/2 top-0 z-10 -translate-x-1/2 flex h-4.5 items-center justify-center whitespace-nowrap rounded-full bg-[#fff7eb] dark:bg-[#18181b] px-3 text-[11px] font-bold leading-none text-black dark:text-white"
+            : // transparent tab sitting exactly over the cut-out, at every screen size
+            "absolute text-black xl:text-white left-1/2 top-0 z-10 flex h-(--nh) w-(--nw) -translate-x-1/2 items-center justify-center whitespace-nowrap bg-transparent font-bold leading-none  -top-[3px] text-[9px] sm:text-[11px] 2xl:text-xs 3xl:text-sm",
         )}
       >
         Apply Here
