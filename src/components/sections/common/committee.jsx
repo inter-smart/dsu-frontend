@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SidebarSection from "@/components/sections/governance/sidebarSection";
 import Image from "next/image";
+import TableCellContent from "@/components/sections/common/table-cell-content";
 
 const cellDivider = "relative after:absolute after:content-[''] after:top-0 after:right-0 after:bottom-0 after:m-auto after:w-[1px] after:h-[50%] after:bg-black/10 last:after:hidden";
 
@@ -83,13 +84,13 @@ export default function Committee({ data, title, governancePages = [] }) {
                                                         </div>
                                                     )}
                                                     <div className={`min-w-0 break-words whitespace-pre-line text-[12px] md:text-[16px] font-semibold text-[#212121] ${row.image ? "pl-[15px] xl:pl-[25px] 2xl:pl-[35px] 3xl:pl-[45px]" : ""}`}>
-                                                        {row.cells?.[0]}
+                                                        <TableCellContent row={row} idx={0}>{row.cells?.[0]}</TableCellContent>
                                                     </div>
                                                 </div>
                                             </td>
                                         ) : (
                                             <td key={idx} className={`last:rounded-r-[10px] p-[12px] xl:p-[15px] 2xl:p-[18px_20px] 3xl:p-[20px_25px] text-center text-[14px] md:text-[16px] font-semibold text-[#4A5565] ${cellDivider}`}>
-                                                <div className="m-auto text-center break-words whitespace-pre-line">{row.cells?.[idx]}</div>
+                                                <div className="m-auto text-center break-words whitespace-pre-line"><TableCellContent row={row} idx={idx}>{row.cells?.[idx]}</TableCellContent></div>
                                             </td>
                                         )
                                     )}
