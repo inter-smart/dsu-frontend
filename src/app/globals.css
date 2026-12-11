@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "lenis/dist/lenis.css";
+@import "./kannada-translate.css";
 
 html.lenis,
 html.lenis body {

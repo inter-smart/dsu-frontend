@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Roboto } from "next/font/google";
+import { Roboto, Noto_Sans_Kannada } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/layout/header";
@@ -17,6 +17,13 @@ import { defaultOpenGraph } from "@/lib/seo";
 const roboto = Roboto({
   variable: "--font-sans",
   subsets: ["latin"],
+});
+
+const notoSansKannada = Noto_Sans_Kannada({
+  variable: "--font-kannada",
+  subsets: ["kannada"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -47,7 +54,7 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${roboto.variable} h-full antialiased`}
+      className={`${roboto.variable} ${notoSansKannada.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

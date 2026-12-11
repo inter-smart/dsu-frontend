@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Kannada / Google Translate Layout Fixes
+   --------------------------------------------------------------------------
+   Strictly scoped to `html.translated-ltr` and `html[lang="kn"]` so the
+   original English design, spacing, and components remain 100% untouched.
+   ========================================================================== */
+
+/* 1. Neutralize Google Translate's <font style="vertical-align: inherit;"> wrappers
+      so flex/grid alignment, line-clamp, and bg-clip-text gradients stay intact. */
+:is(html.translated-ltr, html[lang="kn"]) font {
+  display: contents;
+  vertical-align: baseline !important;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) .bg-clip-text font {
+  display: contents;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
+
+/* 2. Kannada typography: consistent Noto Sans Kannada font, safe line-height
+      for tall vowel signs & conjuncts (ottaksharas), and zero letter-spacing. */
+:is(html.translated-ltr, html[lang="kn"]),
+:is(html.translated-ltr, html[lang="kn"]) body {
+  font-family:
+    var(--font-kannada),
+    "Noto Sans Kannada",
+    "Nirmala UI",
+    "Tunga",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  overflow-x: clip;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) main {
+  overflow-x: clip;
+}
+
+:is(html.translated-ltr, html[lang="kn"])
+  :is(h1, h2, h3, h4, h5, h6, p, a, span, button, li, label, td, th, div) {
+  letter-spacing: 0 !important;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) :is(h1, h2, h3, h4, h5, h6, p, li, td, th) {
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+:is(html.translated-ltr, html[lang="kn"])
+  :is(.leading-none, .leading-\[1\.1\], .leading-\[1\.2\], .leading-tight) {
+  line-height: 1.15 !important;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) .bg-clip-text {
+  line-height: 1.4 !important;
+  padding-block: 0.08em;
+}
+
+/* 3. Header: Top Utility Bar, Action Links, Apply Notch, & Desktop Navigation */
+:is(html.translated-ltr, html[lang="kn"]) header > div:first-child {
+  height: auto !important;
+  min-height: 2.25rem;
+  padding-block: 5px;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) header > div:first-child > .container {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) header > div:first-child a,
+:is(html.translated-ltr, html[lang="kn"]) header > div:first-child button {
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  padding-block: 3px;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) header > div:first-child span.whitespace-nowrap {
+  white-space: normal !important;
+  width: auto !important;
+}
+
+/* Middle header: allow right actions area to use available space without squeezing */
+@media (min-width: 1170px) {
+  :is(html.translated-ltr, html[lang="kn"]) header > div:nth-child(2) div[class*="min-[1170px]:w-[38%]"] {
+    width: auto;
+    max-width: 40%;
+  }
+
+  :is(html.translated-ltr, html[lang="kn"]) header > div:nth-child(2) div[class*="min-[1170px]:w-[55%]"] {
+    width: auto;
+    flex: 1 1 auto;
+  }
+}
+
+/* Middle header action pills: keep natural font size, allow auto-height & comfortable padding */
+:is(html.translated-ltr, html[lang="kn"]) header a[class*="min-[1170px]:h-10"] {
+  height: auto !important;
+  min-height: 2.75rem;
+  padding-block: 8px !important;
+  padding-inline: 14px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+}
+
+/* ApplyButtons notch container & "Apply Here" tab */
+:is(html.translated-ltr, html[lang="kn"]) header div:has(> .apply-notch) {
+  height: auto !important;
+  min-height: 3rem;
+  padding-top: 13px !important;
+  --nw: 145px;
+  --nh: 18px;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) header .apply-notch {
+  --nw: 145px;
+  --nh: 18px;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) header div:has(> .apply-notch) a {
+  height: auto !important;
+  min-height: 2.25rem;
+  padding-block: 6px;
+  padding-inline: 12px;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  text-align: center;
+}
+
+:is(html.translated-ltr, html[lang="kn"])
+  header
+  div:has(> .apply-notch)
+  > div:last-child {
+  width: auto !important;
+  max-width: calc(100% - 8px);
+  padding-inline: 8px;
+  top: -1px !important;
+  line-height: 1.25 !important;
+}
+
+/* Main desktop navigation bar: keep natural font size, allow clean wrapping if needed */
+:is(html.translated-ltr, html[lang="kn"])
+  header
+  > div:nth-child(3)
+  > div.flex.items-center.justify-between {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  column-gap: 4px;
+}
+
+:is(html.translated-ltr, html[lang="kn"])
+  header
+  > div:nth-child(3)
+  [class*="lg:p-[15px_10px]"] {
+  padding-inline: 10px !important;
+  padding-block: 12px !important;
+  line-height: 1.35 !important;
+}
+
+@media (min-width: 1408px) {
+  :is(html.translated-ltr, html[lang="kn"])
+    header
+    > div:nth-child(3)
+    [class*="lg:p-[15px_10px]"] {
+    padding-inline: 14px !important;
+    padding-block: 14px !important;
+  }
+}
+
+/* Mega menu sidebar & items: keep left alignment */
+:is(html.translated-ltr, html[lang="kn"]) header nav,
+:is(html.translated-ltr, html[lang="kn"]) header [data-mega-submenu] {
+  text-align: left !important;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) header nav a,
+:is(html.translated-ltr, html[lang="kn"]) header nav button,
+:is(html.translated-ltr, html[lang="kn"]) header [data-mega-submenu] a,
+:is(html.translated-ltr, html[lang="kn"]) header [data-mega-submenu] button {
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  text-align: left !important;
+}
+
+/* Mobile sheet utility bar & pills */
+:is(html.translated-ltr, html[lang="kn"]) [data-slot="sheet-content"] a,
+:is(html.translated-ltr, html[lang="kn"]) [data-slot="sheet-content"] button {
+  white-space: normal !important;
+  line-height: 1.3 !important;
+  height: auto !important;
+  min-height: 2.25rem;
+}
+
+/* 4. Buttons, CTA Links, Tabs, Select Triggers, & Section Menubars */
+:is(html.translated-ltr, html[lang="kn"])
+  :is(button, [role="button"], [data-slot="button"], .group\/button),
+:is(html.translated-ltr, html[lang="kn"])
+  :is(button, [role="button"], [data-slot="button"], .group\/button)
+  :is(span, div, p),
+:is(html.translated-ltr, html[lang="kn"])
+  a:is([class*="bg-linear"], [class*="bg-gradient"], [class*="inline-flex"]):not(.rounded-full),
+:is(html.translated-ltr, html[lang="kn"])
+  a:is([class*="bg-linear"], [class*="bg-gradient"], [class*="inline-flex"]):not(.rounded-full)
+  :is(span, div, p) {
+  line-height: 1.5 !important;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) [data-slot="button"],
+:is(html.translated-ltr, html[lang="kn"]) .group\/button,
+:is(html.translated-ltr, html[lang="kn"]) a[class*="inline-flex"][class*="whitespace-nowrap"],
+:is(html.translated-ltr, html[lang="kn"])
+  :is(a, button):is([class*="bg-linear-to-r"], [class*="bg-gradient-to-r"]):not(.rounded-full):not([class*="aspect-"]) {
+  white-space: normal !important;
+  height: auto !important;
+  min-height: 2.35rem;
+  padding-block: 8px !important;
+  line-height: 1.5 !important;
+  text-align: center;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) [data-slot="tabs-list"] {
+  height: auto !important;
+  min-height: 2.25rem;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) [data-slot="tabs-trigger"] {
+  white-space: normal !important;
+  height: auto !important;
+  min-height: 2.25rem;
+  padding-block: 8px;
+  padding-inline: 10px;
+  line-height: 1.35 !important;
+  text-align: center;
+}
+
+:is(html.translated-ltr, html[lang="kn"]) [data-slot="select-trigger"] {
+  height: auto !important;
+  min-height: 2.25rem;
+  padding-block: 7px;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+  text-align: left;
+}
+
+/* Sticky section menubar pills */
+:is(html.translated-ltr, html[lang="kn"]) nav a.whitespace-nowrap,
+:is(html.translated-ltr, html[lang="kn"]) nav a > span.whitespace-nowrap {
+  white-space: normal !important;
+  height: auto !important;
+  min-height: 35px;
+  line-height: 1.3 !important;
+  text-align: center;
+}
+
+/* 5. Relax whitespace-nowrap inside main & footer (keep marquees & preloader intact) */
+:is(html.translated-ltr, html[lang="kn"])
+  main
+  :is(a, button, span, div):not(.rfm-marquee *):not([class*="marquee"] *).whitespace-nowrap,
+:is(html.translated-ltr, html[lang="kn"]) footer :is(a, button, span, div).whitespace-nowrap {
+  white-space: normal !important;
+}
+
+/* 6. Stat cards & fixed-aspect text boxes (prevent vertical clipping in Kannada) */
+:is(html.translated-ltr, html[lang="kn"]) .group[class*="lg:aspect-square"] {
+  aspect-ratio: auto !important;
+  min-height: 140px;
+}
+
+/* 7. Hero & InnerHero: ensure long Kannada titles don't clip */
+:is(html.translated-ltr, html[lang="kn"]) section h1 {
+  line-height: 1.3 !important;
+}
+
+/* 8. Tables: prevent long Kannada compound words from overflowing horizontally */
+:is(html.translated-ltr, html[lang="kn"]) table :is(th, td) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.45;
+}
