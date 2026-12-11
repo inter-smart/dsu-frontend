@@ -11,6 +11,7 @@ import {
     AccordionTrigger,
 } from "@/components/ui/accordion";
 import TableScrollBox from "@/components/layout/common/TableScrollBox";
+import TableCellContent from "@/components/sections/common/table-cell-content";
 import { withLineBreaks } from "@/lib/line-breaks";
 
 const sanitizeHtml = (html) =>
@@ -127,28 +128,32 @@ function ItemTable({ headers = [], rows = [] }) {
                                                 )}
                                                 <div className={`min-w-0 break-words whitespace-pre-line text-[12px] md:text-[16px] font-semibold text-[#212121] ${row.image ? "pl-[15px] xl:pl-[25px] 2xl:pl-[35px] 3xl:pl-[45px]" : ""}`}>
                                                     {/* short serial numbers in wide tables show as a circular badge */}
-                                                    {isWide && !row.image && String(row.cells?.[0] ?? "").length <= 4 ? (
-                                                        <span className="inline-flex size-[30px] items-center justify-center rounded-full bg-[#FFF3E0] text-[13px] font-bold text-[#EA580C] xl:size-[34px] xl:text-[14px]">
-                                                            {row.cells?.[0]}
-                                                        </span>
-                                                    ) : (
-                                                        row.cells?.[0]
-                                                    )}
+                                                    <TableCellContent row={row} idx={0}>
+                                                        {isWide && !row.image && String(row.cells?.[0] ?? "").length <= 4 ? (
+                                                            <span className="inline-flex size-[30px] items-center justify-center rounded-full bg-[#FFF3E0] text-[13px] font-bold text-[#EA580C] xl:size-[34px] xl:text-[14px]">
+                                                                {row.cells?.[0]}
+                                                            </span>
+                                                        ) : (
+                                                            row.cells?.[0]
+                                                        )}
+                                                    </TableCellContent>
                                                 </div>
                                             </div>
                                         </td>
                                     ) : (
                                         /* in wide tables the other cells use tighter padding and 13px text on laptops (original sizes for other tables) */
                                         <td key={idx} className={`last:rounded-r-[10px] ${isWide ? "p-[10px_8px] xl:p-[12px_10px] 2xl:p-[16px_14px] 3xl:p-[20px_20px] text-[13px] 2xl:text-[14px] 3xl:text-[16px]" : "p-[12px] xl:p-[15px] 2xl:p-[18px_20px] 3xl:p-[20px_25px] text-[14px] 3xl:text-[16px]"} ${longCols[idx] ? "text-left font-medium leading-[1.6] text-[#374151]" : "text-center font-semibold text-[#4A5565]"} ${cellDivider}`}>
-                                            <div className={`${longCols[idx] ? "text-left" : "m-auto text-center"} break-words ${isWide && String(row.cells?.[idx] ?? "").length <= 12 ? "whitespace-nowrap" : "whitespace-pre-line"}`}>
+                                            <div className={`${longCols[idx] ? "text-left" : "m-auto text-center"} break-words ${isWide && !row.richCells?.[idx] && String(row.cells?.[idx] ?? "").length <= 12 ? "whitespace-nowrap" : "whitespace-pre-line"}`}>
                                                 {/* Q1 to Q4 values show as coloured pills */}
-                                                {quartileClass(row.cells?.[idx]) ? (
-                                                    <span className={`inline-flex min-w-[34px] items-center justify-center rounded-full px-[10px] py-[3px] text-[13px] font-bold ring-1 ring-inset ${quartileClass(row.cells?.[idx])}`}>
-                                                        {row.cells?.[idx]}
-                                                    </span>
-                                                ) : (
-                                                    row.cells?.[idx]
-                                                )}
+                                                <TableCellContent row={row} idx={idx}>
+                                                    {quartileClass(row.cells?.[idx]) ? (
+                                                        <span className={`inline-flex min-w-[34px] items-center justify-center rounded-full px-[10px] py-[3px] text-[13px] font-bold ring-1 ring-inset ${quartileClass(row.cells?.[idx])}`}>
+                                                            {row.cells?.[idx]}
+                                                        </span>
+                                                    ) : (
+                                                        row.cells?.[idx]
+                                                    )}
+                                                </TableCellContent>
                                             </div>
                                         </td>
                                     )
