@@ -12,6 +12,7 @@ import PreviewBanner from "@/components/layout/common/preview-banner";
 import ScrollReveal from "@/components/providers/scroll-reveal";
 import SidebarWidget from "@/components/layout/common/sidebar-widget";
 import PageLoader from "@/components/providers/PageLoader";
+import GoogleAnalytics from "@/components/providers/google-analytics";
 import { defaultOpenGraph } from "@/lib/seo";
 
 const roboto = Roboto({
@@ -64,17 +65,6 @@ export default async function RootLayout({ children }) {
             __html: `(function(){try{var t=localStorage.getItem("theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}})()`,
           }}
         />
-
-        {/* Google Analytics 4 */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-SRLEQFR0SN" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-SRLEQFR0SN');`,
-          }}
-        />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider defaultTheme="light">
@@ -92,19 +82,8 @@ export default async function RootLayout({ children }) {
 
         {/* Third-party scripts that change the DOM load after hydration, to avoid mismatches */}
 
-        {/* Google Analytics (Universal Analytics) */}
-        <Script
-          id="google-universal-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-62364370-1', 'auto');
-  ga('send', 'pageview');`,
-          }}
-        />
+        {/* Google Analytics: every page except "Page not found" */}
+        <GoogleAnalytics />
 
         {/* Plumb5 */}
         <Script src="https://src.plumb5.com/dsu_edu_in.js" strategy="afterInteractive" />
