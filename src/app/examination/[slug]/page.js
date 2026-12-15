@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import ExaminationTemplate from "@/components/sections/examination/examination-template";
 import { getExaminationBySlug, getExaminations } from "@/lib/api";
 import { buildMetadata } from "@/lib/seo";
@@ -32,7 +33,7 @@ export default async function Page({ params }) {
   const { slug } = await params;
   const pageData = await loadExaminationBySlug(slug);
 
-  if (!pageData) return null;
+  if (!pageData) notFound();
 
   return <ExaminationTemplate pageData={pageData} />;
 }

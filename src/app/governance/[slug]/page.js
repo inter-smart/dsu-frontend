@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import InnerHero from "@/components/layout/common/InnerHero";
 import FlexibleSections from "@/components/flexible/FlexibleSections";
 import GovernanceFinancecommittte from "@/components/sections/governance/governance-financecommittte";
@@ -31,7 +32,7 @@ export default async function GovernancePage({ params }) {
   ]);
 
 
-  if (!pageData) return null;
+  if (!pageData) notFound();
 
   return (
     <>
