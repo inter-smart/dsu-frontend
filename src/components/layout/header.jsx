@@ -637,6 +637,7 @@ export default function Header({ data = local_data }) {
     // max-[1169px]:after:* = invisible 48px-tall touch target on mobile
     "text-[11px] sm:text-[12px] 2xl:text-[14px] 3xl:text-[16px] leading-[1.1] font-medium text-white w-auto h-auto px-[5px] sm:px-[10px] min-[1170px]:px-[15px] 2xl:px-5 border-r border-white/20 gap-[5px] min-[1170px]:gap-2.5 flex items-center max-[1169px]:relative max-[1169px]:after:absolute max-[1169px]:after:inset-x-0 max-[1169px]:after:-inset-y-3.5 max-[1169px]:after:content-['']";
   return (
+    <>
     <header
       className={cn(
         "w-full h-auto block transition-all duration-800 fixed z-20 min-[1170px]:z-[9999] inset-[0_0_auto_0]",
@@ -655,7 +656,7 @@ export default function Header({ data = local_data }) {
         NOT_FOUND_HEADER_GRADIENT,
       )}
     >
-      <div className="w-full h-11.25 min-[1170px]:h-7.5 2xl:h-8.75 3xl:h-10 bg-linear-to-r from-[#450A03] via-[#7F1D1D] to-[#B91C1C] block transition-all">
+      <div className={cn("w-full h-11.25 min-[1170px]:h-9.5 2xl:h-10.25 3xl:h-12 bg-linear-to-r from-[#450A03] via-[#7F1D1D] to-[#B91C1C] block transition-all", isScrolled && "min-[1170px]:h-auto min-[1170px]:py-1.5")}>
         {/* CHANGED: justify-between on mobile (tagline left, links right), justify-end on desktop */}
         <div className="container h-full flex items-center justify-between min-[1170px]:justify-end">
           {/* CHANGED (mobile only): "India's AI-First University" tagline shown in the top bar */}
@@ -757,6 +758,13 @@ export default function Header({ data = local_data }) {
             <div className="w-auto h-auto flex">
               <ThemeToggle />
             </div>
+            {isScrolled && (
+              <ApplyButtons
+                buttons={data?.applyButtons}
+                variant="desktop"
+                className="max-[1169px]:hidden ml-2.5 !h-full  [--nw:66px] [--nh:12px] 2xl:[--nw:76px] 2xl:[--nh:13px] 3xl:[--nw:86px] 3xl:[--nh:15px] pt-[calc(var(--nh)*0.75)] [&_a]:text-[11px] [&_a]:2xl:text-xs [&_a]:3xl:text-sm [&_a]:px-3 [&>div:last-child]:!top-0 [&>div:last-child]:text-[9px] [&>div:last-child]:2xl:text-[10.5px] [&>div:last-child]:3xl:text-xs shadow-[0_0_0_1px_rgba(255,255,255,0.25)] rounded-[3px] min-w-[170px]"
+              />
+            )}
           </div>
         </div>
       </div>
@@ -1260,6 +1268,14 @@ export default function Header({ data = local_data }) {
         <GoogleTranslateLoader />
       )}
     </header>
+    <div className="min-[992px]:hidden fixed inset-x-0 bottom-0 z-30 px-2.5 py-1.5 flex justify-center bg-[#fff7eb]/95 dark:bg-[#18181b]/95 backdrop-blur-sm border-t border-black/8 dark:border-white/10 empty:hidden">
+      <ApplyButtons
+        buttons={data?.applyButtons}
+        variant="mobile"
+        className="w-full ml-0 justify-center pt-2.5 [&_a]:!h-8.5 [&_a]:!text-xs [&>div:last-child]:!h-4 [&>div:last-child]:!text-[10px] [&>div:last-child]:!px-2.5"
+      />
+    </div>
+    </>
   );
 }
 

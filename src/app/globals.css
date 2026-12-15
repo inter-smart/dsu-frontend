@@ -1360,3 +1360,10 @@ html.no-loader #dsu-loader { display: none; }
   word-break: break-word;
   font-size: 16px;
 }
+
+/* Reserve space for the fixed mobile bottom Apply bar so the footer is never covered */
+@media (max-width: 992px) {
+  footer {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+}
