@@ -1360,3 +1360,10 @@ html.no-loader #dsu-loader { display: none; }
   word-break: break-word;
   font-size: 16px;
 }
+
+/* Leave room at the bottom on mobile for the fixed Apply bar */
+@media (max-width: 1169px) {
+  body {
+    padding-bottom: 56px;
+  }
+}

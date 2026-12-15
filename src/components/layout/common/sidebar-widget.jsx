@@ -210,7 +210,7 @@ export default function SidebarWidget({
     <aside
       ref={asideRef} // ADDED
       aria-label="Floating Quick Actions"
-      className={`fixed right-2 bottom-[5%] lg:bottom-[10%] z-[999] flex flex-col items-center max-lg:justify-center gap-2 xl:gap-2.5 3xl:gap-3.5 ${className}`}
+      className={`fixed right-2 bottom-[68px] lg:bottom-[10%] z-[999] flex flex-col items-center max-lg:justify-center gap-2 xl:gap-2.5 3xl:gap-3.5 ${className}`}
     >
       {/* ADDED: wrapper around the quick actions.
           Desktop (lg:contents): no box of its own, so the layout is exactly as before.
