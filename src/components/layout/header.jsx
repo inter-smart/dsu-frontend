@@ -1268,12 +1268,11 @@ export default function Header({ data = local_data }) {
         <GoogleTranslateLoader />
       )}
     </header>
-    {/* Mobile fixed bottom Apply bar — compact match to hamburger menu footer */}
-    <div className="fixed inset-x-0 bottom-0 z-40 min-[1170px]:hidden w-full px-2 py-1.5 flex justify-center bg-[#fff7eb] dark:bg-[#18181b] border-t border-black/8 dark:border-white/10 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] empty:hidden">
+    <div className="min-[992px]:hidden fixed inset-x-0 bottom-0 z-30 px-2.5 py-1.5 flex justify-center bg-[#fff7eb]/95 dark:bg-[#18181b]/95 backdrop-blur-sm border-t border-black/8 dark:border-white/10 empty:hidden">
       <ApplyButtons
         buttons={data?.applyButtons}
         variant="mobile"
-        className="w-full ml-0 justify-center pt-2.5 [&_a]:!h-8 [&_a]:!text-xs [&>div:last-child]:h-4 [&>div:last-child]:px-2.5 [&>div:last-child]:text-[10px]"
+        className="w-full ml-0 justify-center pt-2.5 [&_a]:!h-8.5 [&_a]:!text-xs [&>div:last-child]:!h-4 [&>div:last-child]:!text-[10px] [&>div:last-child]:!px-2.5"
       />
     </div>
     </>
