@@ -656,7 +656,7 @@ export default function Header({ data = local_data }) {
         NOT_FOUND_HEADER_GRADIENT,
       )}
     >
-      <div className={cn("w-full h-11.25 min-[1170px]:h-8.5 2xl:h-9.75 3xl:h-11 bg-linear-to-r from-[#450A03] via-[#7F1D1D] to-[#B91C1C] block transition-all", isScrolled && "min-[1170px]:h-auto min-[1170px]:py-1.5")}>
+      <div className={cn("w-full h-11.25 min-[1170px]:h-9.5 2xl:h-10.25 3xl:h-12 bg-linear-to-r from-[#450A03] via-[#7F1D1D] to-[#B91C1C] block transition-all", isScrolled && "min-[1170px]:h-auto min-[1170px]:py-1.5")}>
         {/* CHANGED: justify-between on mobile (tagline left, links right), justify-end on desktop */}
         <div className="container h-full flex items-center justify-between min-[1170px]:justify-end">
           {/* CHANGED (mobile only): "India's AI-First University" tagline shown in the top bar */}
@@ -762,7 +762,7 @@ export default function Header({ data = local_data }) {
               <ApplyButtons
                 buttons={data?.applyButtons}
                 variant="desktop"
-                className="max-[1169px]:hidden ml-2.5   [--nw:66px] [--nh:12px] 2xl:[--nw:76px] 2xl:[--nh:13px] 3xl:[--nw:86px] 3xl:[--nh:15px] pt-[calc(var(--nh)*0.75)] [&_a]:text-[11px] [&_a]:2xl:text-xs [&_a]:3xl:text-sm [&_a]:px-3 [&>div:last-child]:!top-0 [&>div:last-child]:text-[9px] [&>div:last-child]:2xl:text-[10.5px] [&>div:last-child]:3xl:text-xs shadow-[0_0_0_1px_rgba(255,255,255,0.25)] rounded-[3px] min-w-[170px]"
+                className="max-[1169px]:hidden ml-2.5 !h-full  [--nw:66px] [--nh:12px] 2xl:[--nw:76px] 2xl:[--nh:13px] 3xl:[--nw:86px] 3xl:[--nh:15px] pt-[calc(var(--nh)*0.75)] [&_a]:text-[11px] [&_a]:2xl:text-xs [&_a]:3xl:text-sm [&_a]:px-3 [&>div:last-child]:!top-0 [&>div:last-child]:text-[9px] [&>div:last-child]:2xl:text-[10.5px] [&>div:last-child]:3xl:text-xs shadow-[0_0_0_1px_rgba(255,255,255,0.25)] rounded-[3px] min-w-[170px]"
               />
             )}
           </div>
