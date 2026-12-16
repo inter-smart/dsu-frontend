@@ -16,7 +16,16 @@ export default function IntlTextButtonSection({ data }) {
                             <BlocksRenderer content={data.description} />
                         </div>
                     )}
-                    {data.button && <div className="mt-[16px] xl:mt-[22px]"><IntlButton button={data.button} /></div>}
+                    {(data.button || data.emails?.length > 0) && (
+                        <div className="mt-[16px] flex flex-wrap items-center gap-x-[24px] gap-y-[12px] xl:mt-[22px]">
+                            {data.button && <IntlButton button={data.button} />}
+                            {data.emails?.map((email) => (
+                                <a key={email} href={`mailto:${email}`} className="text_1 break-all font-semibold text-(--basecolor) underline underline-offset-4 transition-colors hover:text-(--basecolor2)">
+                                    {email}
+                                </a>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </section>
