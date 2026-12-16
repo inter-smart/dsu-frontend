@@ -203,6 +203,7 @@ import AccordionTable from "@/components/sections/common/accordion-table";
 import CommonTabGallery from "@/components/sections/common/gallery";
 import IntlButtonSection from "@/components/sections/international/intl-button-section";
 import IntlTextButtonSection from "@/components/sections/international/intl-text-button-section";
+import IntlContactPersonSection from "@/components/sections/international/intl-contact-person-section";
 import IntlVideoSection from "@/components/sections/international/intl-video-section";
 import IntlDocumentsSection from "@/components/sections/international/intl-documents-section";
 import IntlImageSection from "@/components/sections/international/intl-image-section";
@@ -516,6 +517,7 @@ const flexibleRegistry = {
   // standalone gallery page (src/app/gallery/page.js)
   "gallery.gallery-section": { Component: IntlTabbedGallery },
   "international.accordion-section": { Component: IntlAccordionSection },
+  "international.contact-person-section": { Component: IntlContactPersonSection },
   "international.text-cta-section": { Component: IntlTextCTASection },
   "international.IntlTextCTASection": { Component: IntlTextCTASection }, // legacy key
 
