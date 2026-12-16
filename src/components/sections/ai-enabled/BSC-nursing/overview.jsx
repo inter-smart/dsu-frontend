@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { buttonVariants } from "@/components/ui/button";
 import { BlocksRenderer } from "@/components/ui/blocks-renderer";
 import { sanitizeRichHtml as sanitizeHtml } from "@/lib/sanitize-rich-html";
 
@@ -51,6 +52,15 @@ export default function BscOverview({ data }) {
                                         <BlocksRenderer content={data.intro} />
                                     </div>
                                 )
+                            )}
+
+                            {data?.brochure?.url && (
+                                <div className="mt-[18px] xl:mt-[24px]">
+                                    <a href={data.brochure.url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "default", size: "default" })}>
+                                        View Brochure
+                                        <Image src="/images/icon-btn.svg" alt="" width={15} height={15} className="size-3.75" data-icon="inline-end" />
+                                    </a>
+                                </div>
                             )}
                         </div>
                     </div>
