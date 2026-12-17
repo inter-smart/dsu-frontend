@@ -166,7 +166,9 @@ export default async function sitemap() {
   // ── flexible pages: at /<slug>, or under the school / department / programme they belong to ──
   await Promise.all(
     slugs(flexible).map(async (f) => {
-      const d = await get(`/api/flexible-pages/${encodeURIComponent(f.slug)}`);
+      // the owner's slug tells apart pages that share a slug
+      const owner = f.programme ? { programme: f.programme } : f.department ? { department: f.department } : f.school ? { school: f.school } : {};
+      const d = await get(`/api/flexible-pages/${encodeURIComponent(f.slug)}`, owner);
       if (!d) return;
       if (d.school?.slug) add(`/schools/${d.school.slug}/${d.slug}`, d.updatedAt);
       else if (d.department?.slug && d.department.school?.slug)

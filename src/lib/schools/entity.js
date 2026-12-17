@@ -68,16 +68,25 @@ const VISION_MISSION_ITEM = { label: "Vision & Mission", anchor: "vision-mission
 
 // Department menu: the tabs the API has content for, with Vision & Mission right after Overview and the
 // Library's sub-pages (Overview + each published sub-page) as the Library item's sub-menu.
-function departmentMenu(tabs, base, schoolSlug, departmentSlug, librarySubpages = [], extra = [], order) {
+function departmentMenu(tabs, base, schoolSlug, departmentSlug, librarySubpages = [], extra = [], order, hasVisionMission = true) {
   return byMenuOrder([...tabs.flatMap((t) => {
     const item = { key: t.key, label: t.label, href: menuHref(base, t.key) };
     if (t.key === "library" && librarySubpages.length) {
       item.submenu = librarySidebarItems(schoolSlug, departmentSlug, librarySubpages).map(({ label, slug }) => ({ label, href: slug }));
     }
-    return t.key === "overview"
+    return t.key === "overview" && hasVisionMission
       ? [item, { key: "vision-mission", label: VISION_MISSION_ITEM.label, href: `${menuHref(base, "overview")}#${VISION_MISSION_ITEM.anchor}` }]
       : [item];
   }), ...extra.map((t) => ({ key: t.key, label: t.label, href: extraHref(base, t) }))], order).map(stripKey);
+}
+
+// Whether the department Overview renders the #vision-mission section (it has Mission/Vision cards). The
+// Vision & Mission menu item links to that section, so it is hidden when the section is absent.
+// `res` is the already-loaded response for `tab`; other tabs need the Overview fetched.
+async function overviewHasVisionMission(departmentSlug, res, tab) {
+  if (!(res.availableTabs ?? []).includes("overview")) return false;
+  const overview = tab === "overview" ? res : await getDepartmentTab(departmentSlug, "overview");
+  return Boolean(overview?.tab?.missionVisionSection?.cards?.length);
 }
 
 // Hero for an entity page: the API hero (its own banner or the school's), full breadcrumb.
@@ -96,7 +105,7 @@ function buildHero(apiHero, trail, title) {
 
 // Shell data for a Flexible Page that belongs to a department (/schools/[school]/[department]/[slug]).
 export async function loadDepartmentFlexPage(schoolSlug, departmentSlug, pageSlug) {
-  const page = await getFlexiblePageBySlug(pageSlug);
+  const page = await getFlexiblePageBySlug(pageSlug, "department", departmentSlug);
   if (!page?.department?.slug || !page.department.school?.slug) notFound();
   // wrong school/department in the URL: send to the page's real address instead of a 404
   if (page.department.slug !== departmentSlug || page.department.school.slug !== schoolSlug) {
@@ -105,6 +114,7 @@ export async function loadDepartmentFlexPage(schoolSlug, departmentSlug, pageSlu
 
   const res = await getDepartmentTab(departmentSlug, "overview");
   if (!res?.slug || res.school?.slug !== schoolSlug) notFound();
+  const hasVM = await overviewHasVisionMission(departmentSlug, res, "overview");
 
   const base = departmentHref(schoolSlug, departmentSlug);
   const trail = [
@@ -124,7 +134,7 @@ export async function loadDepartmentFlexPage(schoolSlug, departmentSlug, pageSlu
     // side menu for Library sections: only when sub-pages exist; Overview (this page) first, then the sub-pages
     // (this page's own sub-pages, not the department Library tab's)
     libraryMenu: page.librarySubpages?.length ? librarySidebarItems(schoolSlug, departmentSlug, page.librarySubpages, pageSlug) : [],
-    menuItems: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder),
+    menuItems: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder, hasVM),
     menuHome: base,
   };
 }
@@ -138,6 +148,7 @@ export async function loadDepartmentPage(schoolSlug, departmentSlug, tab) {
 
   const available = new Set(res.availableTabs ?? []);
   if (!available.has(tab)) notFound();
+  const hasVM = await overviewHasVisionMission(departmentSlug, res, tab);
 
   const base = departmentHref(schoolSlug, departmentSlug);
   const trail = [
@@ -156,7 +167,7 @@ export async function loadDepartmentPage(schoolSlug, departmentSlug, tab) {
       // a breadcrumb set on the tab's own Hero wins over the generated trail
       ...(res.hero?.breadcrumb?.length ? { breadcrumb: res.hero.breadcrumb } : {}),
     },
-    menuItems: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder),
+    menuItems: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder, hasVM),
     menuHome: base,
   };
 }
@@ -170,6 +181,7 @@ export async function loadDepartmentLibraryPage(schoolSlug, departmentSlug, page
 
   const available = new Set(res.availableTabs ?? []);
   if (!available.has("library")) notFound();
+  const hasVM = await overviewHasVisionMission(departmentSlug, res, "library");
 
   const base = departmentHref(schoolSlug, departmentSlug);
   const trail = [
@@ -190,14 +202,14 @@ export async function loadDepartmentLibraryPage(schoolSlug, departmentSlug, page
       ...buildHero(res.hero, trail, res.hero?.title || res.page.title),
       ...(res.hero?.breadcrumb?.length ? { breadcrumb: res.hero.breadcrumb } : {}),
     },
-    menuItems: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder),
+    menuItems: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder, hasVM),
     menuHome: base,
   };
 }
 
 // Shell data for a Flexible Page that belongs to a programme (/schools/[school]/programs/[programme]/[slug]).
 export async function loadProgramFlexPage(schoolSlug, programmeSlug, pageSlug) {
-  const page = await getFlexiblePageBySlug(pageSlug);
+  const page = await getFlexiblePageBySlug(pageSlug, "programme", programmeSlug);
   if (!page?.programme?.slug || !page.programme.school?.slug) notFound();
   // wrong school/programme in the URL: send to the page's real address instead of a 404
   if (page.programme.slug !== programmeSlug || page.programme.school.slug !== schoolSlug) {
@@ -350,10 +362,11 @@ export async function loadEntityMenu(path) {
     const res = await firstTab(getDepartmentTab, departmentSlug, tab, DEPARTMENT_TABS);
     if (res && res.school?.slug === schoolSlug) {
       const base = departmentHref(schoolSlug, departmentSlug);
+      const hasVM = await overviewHasVisionMission(departmentSlug, res, tab);
       return {
         kind: "department",
         home: base,
-        items: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder),
+        items: departmentMenu(shownTabs(DEPARTMENT_TABS, res), base, schoolSlug, departmentSlug, res.librarySubpages, res.extraTabs, res.menuOrder, hasVM),
       };
     }
   }

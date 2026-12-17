@@ -4,6 +4,7 @@ import Image from "@/components/ui/safe-image";
 import { safeHref } from "@/lib/utils";
 import TableScrollBox from "@/components/layout/common/TableScrollBox";
 import { withLineBreaks } from "@/lib/line-breaks";
+import RichText from "@/components/ui/rich-text";
 
 // People without links but with a description (Scholars in Residence, student testimonials):
 // portrait cards ("Name, Role" title + text below), so faces and text are never cropped
@@ -25,7 +26,7 @@ function ScholarCards({ items }) {
                         <span className="flex min-w-0 flex-1 flex-col justify-center p-[14px] sm:justify-start sm:p-[12px] xl:p-[18px] 3xl:p-[24px]">
                             {role && <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626] xl:text-[12px] 3xl:text-[15px]">{role}</span>}
                             <h3 className="mb-0 mt-[4px] text-[15px] font-semibold leading-snug text-[#212121] dark:text-white xl:text-[17px] 3xl:text-[22px]">{name}</h3>
-                            {item.description && <p className="mb-0 mt-[8px] border-t border-black/10 pt-[8px] text-[13px] leading-[1.5] text-[#555] dark:border-white/10 dark:text-white/70 xl:text-[14px] 3xl:text-[18px]">{item.description}</p>}
+                            {item.description && <RichText value={item.description} className="mt-[8px] border-t border-black/10 pt-[8px] text-[13px] leading-[1.5] text-[#555] dark:border-white/10 dark:text-white/70 xl:text-[14px] 3xl:text-[18px]" />}
                         </span>
                     </li>
                 );
@@ -67,7 +68,7 @@ function ArticleCards({ items, centered }) {
                         <span className="flex flex-1 flex-col p-[14px] xl:p-[20px] 3xl:p-[26px] [&>*:nth-last-child(2)]:mb-[16px]">
                             {source && <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626] xl:text-[12px] 3xl:text-[15px]">{source}</span>}
                             <span className="mt-[6px] block text-[15px] font-semibold leading-snug text-[#212121] transition-colors group-hover:text-[#DC2626] dark:text-white xl:text-[17px] 3xl:text-[22px]">{item.title}</span>
-                            {item.description && <span className="mt-[6px] block text-[13px] leading-[1.5] text-[#555] dark:text-white/70 xl:text-[14px]">{item.description}</span>}
+                            {item.description && <RichText value={item.description} className="mt-[6px] text-[13px] leading-[1.5] text-[#555] dark:text-white/70 xl:text-[14px]" />}
                             {item.url && (
                                 <span className="mt-auto flex items-center justify-between gap-[12px] border-t border-black/10 pt-[12px] text-[13px] font-semibold text-[#DC2626] dark:border-white/10 xl:pt-[14px] xl:text-[14px]">
                                     {article ? "Read article" : "Explore"}
@@ -121,7 +122,7 @@ export default function IntlLinkCardsSection({ data, slug }) {
                                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[4px] origin-left scale-x-0 bg-gradient-to-r from-[#DC2626] to-[#F97316] transition-transform duration-500 group-hover:scale-x-100" />
                                 </span>
                                 <span className="flex flex-1 flex-col p-[12px] xl:p-[18px] 3xl:p-[24px]">
-                                    {item.description && <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626] xl:text-[12px] 3xl:text-[15px]">{item.description}</span>}
+                                    {item.description && <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626] xl:text-[12px] 3xl:text-[15px]">{item.description.replace(/[*_#>`]/g, "").trim()}</span>}
                                     <h3 className="mb-0 mt-[4px] text-[15px] font-semibold leading-snug text-[#212121] dark:text-white xl:text-[17px] 3xl:text-[22px]">{item.title}</h3>
                                 </span>
                             </li>
@@ -175,7 +176,7 @@ export default function IntlLinkCardsSection({ data, slug }) {
                                                     <span className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100">
                                                         <span className="overflow-hidden">
                                                             {/* CHANGED: added text-shadow */}
-                                                            <span className="mt-[6px] block text_1 leading-[1.5] text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">{item.description}</span>
+                                                            <RichText value={item.description} className="mt-[6px] text_1 leading-[1.5] text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]" />
                                                         </span>
                                                     </span>
                                                 )}

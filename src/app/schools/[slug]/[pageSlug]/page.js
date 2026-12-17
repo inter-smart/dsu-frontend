@@ -17,7 +17,7 @@ const loadFlexiblePageBySlug = cache(getFlexiblePageBySlug);
 // /schools/<school>/<x>: a department of the school (Overview tab), or a Flexible Page that belongs to the school
 // (<x> = the page slug, shown with the school's tab menu).
 async function load(slug, pageSlug) {
-    const page = await loadFlexiblePageBySlug(pageSlug);
+    const page = await loadFlexiblePageBySlug(pageSlug, "school", slug);
     if (!page?.school?.slug) notFound();
     // wrong school in the URL: send to the page's real address instead of a 404
     if (page.school.slug !== slug) redirect(`/schools/${page.school.slug}/${pageSlug}`);
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
         return metadata;
     }
     if (target.kind === "other-school") return {};
-    const page = await loadFlexiblePageBySlug(pageSlug);
+    const page = await loadFlexiblePageBySlug(pageSlug, "school", slug);
     if (!page || page.school?.slug !== slug) return {};
     return buildMetadata(page.seo, `/schools/${slug}/${pageSlug}`);
 }
