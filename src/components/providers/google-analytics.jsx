@@ -6,7 +6,7 @@ import Script from "next/script";
 
 // Loads Google Analytics on every page except "Page not found".
 // The root layout cannot tell on the server that a page will end in notFound(), so the tags wait in the
-// browser until the loading screen (data-page-loading in app/loading.js) is replaced, then are skipped if
+// browser until any loading screen (data-page-loading) is replaced, then are skipped if
 // the 404 page (data-not-found in app/not-found.jsx) took its place. A visitor who continues from the 404
 // page to a real one gets the tags there.
 export default function GoogleAnalytics() {

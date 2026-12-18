@@ -53,6 +53,36 @@ export default function FacultyProfessorInfo({ data }) {
                   {[data?.department, data?.school].filter(Boolean).join(", ")}
                 </span>
               </div>
+              {(data?.linkedinUrl || data?.googleScholarUrl) && (
+                <div className="flex flex-wrap items-center gap-3 2xl:gap-4 pt-1">
+                  {data?.linkedinUrl && (
+                    <a
+                      href={data.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${data?.professorName} on LinkedIn`}
+                      className="group flex items-center gap-2 text-[13px] 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium text-[#212121] dark:text-white hover:text-(--basecolor)"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5 2xl:w-6 2xl:h-6 fill-[#0A66C2]">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                      </svg>
+                      LinkedIn
+                    </a>
+                  )}
+                  {data?.googleScholarUrl && (
+                    <a
+                      href={data.googleScholarUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${data?.professorName} on Google Scholar`}
+                      className="group flex items-center gap-2 text-[13px] 2xl:text-[15px] 3xl:text-lg leading-[1.1] font-medium text-[#212121] dark:text-white hover:text-(--basecolor)"
+                    >
+                      <Image src="/images/scholar.svg" alt="" width={24} height={24} className="w-5 h-5 2xl:w-6 2xl:h-6" />
+                      Google Scholar
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
