@@ -282,7 +282,14 @@ export default function FacultyDirectoryListing({ data }) {
           </div>
           <div className="w-full md:w-[65%] md:pl-(--gap) md:border-l border-black/10">
             <div className="w-full h-auto pb-1 md:pb-0 gap-1.5 lg:gap-2.5 3xl:gap-3.75 overflow-x-auto flex md:flex-wrap md:overflow-visible no-scrollbar flex-nowrap items-center">
-              {categoryChips.map((category) => (
+              {categoryChips
+                .filter(
+                  (category) =>
+                    !category.value ||
+                    category.count > 0 ||
+                    activeCategory === category.value,
+                )
+                .map((category) => (
                 <button
                   key={category.label}
                   type="button"
