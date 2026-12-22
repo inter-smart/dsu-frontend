@@ -70,14 +70,12 @@ html.lenis body {
   --animate-shine: shine var(--duration) infinite linear;
 
   @keyframes shine {
-    0% {
-      background-position: 0% 0%;
+    0%,
+    to {
+      transform: translate(0, 0);
     }
     50% {
-      background-position: 100% 100%;
-    }
-    to {
-      background-position: 0% 0%;
+      transform: translate(-66.667%, -66.667%);
     }
   }
   --animate-aurora: aurora 8s ease-in-out infinite alternate;

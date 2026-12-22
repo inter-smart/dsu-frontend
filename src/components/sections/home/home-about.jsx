@@ -212,14 +212,14 @@ export default function HomeAbout({ data }) {
                                       key={snapIdx}
                                       type="button"
                                       onClick={() => scrollTo(snapIdx)}
-                                      className={`w-3.75 h-3.75 p-0.5 focus:outline-none transition-all duration-300 ${scaleClass}`}
+                                      className={`w-3.75 h-3.75 p-0.5 focus:outline-none transition-[transform,opacity] duration-300 ${scaleClass}`}
                                       aria-label={`Go to slide ${snapIdx + 1}`}
                                     >
                                       <svg
                                         width="15"
                                         height="15"
                                         viewBox="0 0 24 24"
-                                        className={`transition-all duration-300 ${
+                                        className={`transition-opacity duration-300 ${
                                           snapIdx === selectedIndex
                                             ? "text-[#0B3A60] dark:text-(--basecolor2) opacity-100"
                                             : "text-[#B0BCC8] dark:text-[#C6C6C6] hover:text-[#0B3A60] opacity-50 hover:opacity-80"

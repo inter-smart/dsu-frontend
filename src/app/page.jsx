@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { getHomePage, getNewsEvents, getAnnouncements } from "@/lib/api";
+import { getHomePage, getHomeNewsEvents, getAnnouncements } from "@/lib/api";
 import { hasContent } from "@/lib/has-content";
 import News from "@/components/sections/home/home-news";
 import Events from "@/components/sections/home/home-events";
@@ -26,7 +26,7 @@ export async function generateMetadata() {
 export default async function Home() {
   const [cms, newsList, announcementList] = await Promise.all([
     loadHome(),
-    getNewsEvents(),
+    getHomeNewsEvents(),
     getAnnouncements(),
   ]);
 

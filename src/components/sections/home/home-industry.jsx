@@ -8,8 +8,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import CtaButton from "@/components/ui/cta-button";
 import { useEffect, useRef } from "react";
-import { jarallax } from "jarallax";
 import "jarallax/dist/jarallax.css";
+import { lazyJarallax } from "@/lib/lazy-jarallax";
 import { withLineBreaks } from "@/lib/line-breaks";
 
 export default function HomeIndustry({ data }) {
@@ -20,8 +20,7 @@ export default function HomeIndustry({ data }) {
   useEffect(() => {
     const el = sectionJarallaxRef.current;
     if (!el || !backgroundUrl) return;
-    jarallax(el, { speed: 0.5, imgSrc: backgroundUrl });
-    return () => jarallax(el, "destroy");
+    return lazyJarallax(el, { speed: 0.5, imgSrc: backgroundUrl });
   }, [backgroundUrl]);
 
   const [collaborationEmblaRef] = useEmblaCarousel(

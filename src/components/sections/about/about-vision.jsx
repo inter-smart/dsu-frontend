@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { jarallax } from "jarallax";
 import "jarallax/dist/jarallax.css";
+import { lazyJarallax } from "@/lib/lazy-jarallax";
 import TiltCard from "@/components/ui/tilt-card";
 import { withLineBreaks } from "@/lib/line-breaks";
 
@@ -19,8 +19,7 @@ export default function AboutVision({ data }) {
     const el = sectionRef.current;
     if (!el || !media?.url) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    jarallax(el, { speed: reduced ? 1 : 0.5, imgSrc: media.url });
-    return () => jarallax(el, "destroy");
+    return lazyJarallax(el, { speed: reduced ? 1 : 0.5, imgSrc: media.url });
   }, [media?.url]);
 
   if (!data) return null;
