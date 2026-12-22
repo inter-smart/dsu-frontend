@@ -188,5 +188,8 @@ export async function proxy(request) {
 export const config = {
   matcher: [
     "/((?!api|_next|uploads|preview-mode|custom-layout|favicon.ico|robots.txt|.*\\..*).*)",
+    // Old document links (e.g. /images/University/AICTE_2026.pdf) contain a dot, so the pattern above skips
+    // them. Let them through so CMS redirects can catch them; with no rule the proxy just calls next().
+    "/(.*\\.(?:pdf|docx?|xlsx?|pptx?))",
   ],
 };
