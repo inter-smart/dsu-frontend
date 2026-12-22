@@ -78,6 +78,8 @@ export default async function RootLayout({ children }) {
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider defaultTheme="light">
+          {/* First in <body> so the loader is parsed before the page and covers it from the first paint */}
+          <PageLoader />
           <SmoothScrollProvider>
             <Header data={header ?? undefined} />
             <main className="flex-1">{children}</main>
@@ -87,7 +89,6 @@ export default async function RootLayout({ children }) {
             <FileLinkTarget />
             <PreviewBanner />
           </SmoothScrollProvider>
-          <PageLoader />
         </ThemeProvider>
 
         {/* Third-party scripts that change the DOM load after hydration, to avoid mismatches */}
