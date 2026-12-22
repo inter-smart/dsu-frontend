@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useLayoutEffect, useState, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
 
 const STATUS_MILESTONES = [
@@ -97,7 +97,8 @@ export default function PageLoader() {
   }, [clearAllTimers, dismissLoader]);
 
   // 2. Genuine Page & Tab Redirection (fires ONLY when pathname changes, NEVER on in-page <a> clicks)
-  useEffect(() => {
+  // Layout effect: the loader goes up before the browser paints the new page, so the page never flashes first.
+  useLayoutEffect(() => {
     if (prevPathnameRef.current !== pathname) {
       prevPathnameRef.current = pathname;
 

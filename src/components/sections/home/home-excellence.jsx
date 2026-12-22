@@ -474,7 +474,7 @@ export default function HomeExcellence({ data }) {
                         ref={(el) => {
                           cardRefs.current[index] = el;
                         }}
-                        className={`[--stack-gap:15px] sm:[--stack-gap:25px] 2xl:[--stack-gap:30px] 3xl:[--stack-gap:35px] w-full h-full aspect-875/450 rounded-[5px] sm:rounded-[7px] 2xl:rounded-[10px] overflow-hidden absolute z-1 inset-0 ${pinned ? "" : "transition-all duration-1000"}`}
+                        className={`[--stack-gap:15px] sm:[--stack-gap:25px] 2xl:[--stack-gap:30px] 3xl:[--stack-gap:35px] w-full h-full aspect-875/450 rounded-[5px] sm:rounded-[7px] 2xl:rounded-[10px] overflow-hidden absolute z-1 inset-0 ${pinned ? "" : "transition-[transform,opacity] duration-1000"}`}
                         style={
                           pinned
                             ? {

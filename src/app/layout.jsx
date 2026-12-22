@@ -65,21 +65,6 @@ export default async function RootLayout({ children }) {
             __html: `(function(){try{var t=localStorage.getItem("theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}})()`,
           }}
         />
-        {/* Meta Pixel: last thing in <head>, installed once, runs on every page */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1350011903830911');
-fbq('track', 'PageView');`,
-          }}
-        />
         <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -93,6 +78,8 @@ fbq('track', 'PageView');`,
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider defaultTheme="light">
+          {/* First in <body> so the loader is parsed before the page and covers it from the first paint */}
+          <PageLoader />
           <SmoothScrollProvider>
             <Header data={header ?? undefined} />
             <main className="flex-1">{children}</main>
@@ -102,7 +89,6 @@ fbq('track', 'PageView');`,
             <FileLinkTarget />
             <PreviewBanner />
           </SmoothScrollProvider>
-          <PageLoader />
         </ThemeProvider>
 
         {/* Third-party scripts that change the DOM load after hydration, to avoid mismatches */}
@@ -110,8 +96,26 @@ fbq('track', 'PageView');`,
         {/* Google Analytics: every page except "Page not found" */}
         <GoogleAnalytics />
 
+        {/* Meta Pixel: loaded when the browser is idle so it does not block the page */}
+        <Script
+          id="meta-pixel"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1350011903830911');
+fbq('track', 'PageView');`,
+          }}
+        />
+
         {/* Plumb5 */}
-        <Script src="https://src.plumb5.com/dsu_edu_in.js" strategy="afterInteractive" />
+        <Script src="https://src.plumb5.com/dsu_edu_in.js" strategy="lazyOnload" />
       </body>
     </html>
   );

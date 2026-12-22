@@ -17,6 +17,12 @@ export async function getNewsEvents() {
   return fetchAPI("/api/news-events", {}, REVALIDATE);
 }
 
+// Home page slider: only the newest cards. The full list is hundreds of entries and each one becomes a slide.
+export async function getHomeNewsEvents(limit = 12) {
+  const res = await fetchAPI("/api/news-events", { page: 1, pageSize: limit }, REVALIDATE);
+  return res?.data || [];
+}
+
 // Paged news cards ("Load More"): { data: [card], pagination: { page, pageSize, pageCount, total } }
 // Optional `category` / `school` slugs filter on the server.
 export async function getNewsEventsPaged(page, pageSize = 6, { category, school } = {}) {

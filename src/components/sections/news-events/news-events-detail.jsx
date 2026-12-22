@@ -19,7 +19,9 @@ export default function NewsEventsDetail({
   backLabel = "Back to News & Events",
 }) {
 
-  const hasRelated = data?.relatedNews?.length > 0;
+  // The API returns every related entry (200+ for some); each one becomes a slide, so only the newest are rendered.
+  const relatedNews = (data?.relatedNews || []).slice(0, 12);
+  const hasRelated = relatedNews.length > 0;
 
   return (
     <section className="w-full h-auto py-10 sm:py-[70px_80px] lg:py-[90px_110px] 2xl:py-[110px_130px] 3xl:py-[100px] block">
@@ -416,13 +418,13 @@ export default function NewsEventsDetail({
                       el: ".related-news-pagination",
                       clickable: true,
                       // one dot per item overflows the column with long lists: show "3 / 100" instead
-                      type: data.relatedNews.length > 7 ? "fraction" : "bullets",
+                      type: relatedNews.length > 7 ? "fraction" : "bullets",
                     }}
                     watchOverflow
                     grabCursor
                     className="!w-full"
                   >
-                    {data?.relatedNews?.map((item) => (
+                    {relatedNews.map((item) => (
                       <SwiperSlide key={item?.id} className="!h-auto">
                         <div className="w-full h-full">
                           <NewsCard item={item} />

@@ -1,10 +1,10 @@
-import { getAnnouncements, getNewsEvents } from "@/lib/api";
+import { getAnnouncements, getHomeNewsEvents } from "@/lib/api";
 import News from "@/components/sections/home/home-news";
 import Events from "@/components/sections/home/home-events";
 
 // The home page lists the News & Events and Announcement entries next to the section's own fields.
 export async function HomeNews({ data }) {
-    const newsList = await getNewsEvents();
+    const newsList = await getHomeNewsEvents();
     return <News data={{ title: data?.title, news_list: newsList || [] }} />;
 }
 
