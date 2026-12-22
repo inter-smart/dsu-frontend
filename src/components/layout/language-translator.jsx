@@ -104,6 +104,9 @@ function patchDomForTranslation() {
 
 /** Loads the Google widget once (hidden). Render a single instance, only when the translator is enabled. */
 export function GoogleTranslateLoader() {
+  // The widget is ~110 KB of script, so English visitors never download it. Picking a language sets the
+  // cookie and reloads (see changeLanguage), and from then on the cookie makes this load it.
+  const translated = useCurrentLanguage() !== PAGE_LANGUAGE;
   const included = `${PAGE_LANGUAGE},${TRANSLATED_CODES}`;
 
   useEffect(() => {
@@ -131,11 +134,13 @@ export function GoogleTranslateLoader() {
         body { top: 0 !important; }
         .goog-text-highlight { background: none !important; box-shadow: none !important; }
       `}</style>
-      <Script
-        id="google-translate"
-        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-        strategy="afterInteractive"
-      />
+      {translated && (
+        <Script
+          id="google-translate"
+          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          strategy="afterInteractive"
+        />
+      )}
     </>
   );
 }
