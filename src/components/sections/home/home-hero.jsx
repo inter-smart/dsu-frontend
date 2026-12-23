@@ -180,8 +180,8 @@ export default function HomeHero({ data }) {
                   {item?.media?.type === "video" ? (
                     <LazyVideo
                       src={item?.media?.url}
-                      // The CMS sends no poster, so the first slide falls back to a frame of its video: without one the hero is blank until the video loads.
-                      poster={item?.poster?.url || item?.media?.poster?.url || (slideIndex === 0 ? "/images/hero-poster.jpg" : undefined)}
+                      // Poster Image from the CMS. If none is uploaded, the first slide uses a static image so the hero isn't blank while the video loads.
+                      poster={item?.poster?.url || (slideIndex === 0 ? "/images/hero-poster.jpg" : undefined)}
                       eager={slideIndex === activeHeroIndex || slideIndex === (activeHeroIndex + 1) % data.hero.length}
                       autoPlay
                       muted={slideIndex !== 0} // first slide starts with sound, the rest stay muted
