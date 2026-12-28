@@ -24,11 +24,11 @@ export async function getHomeNewsEvents(limit = 12) {
 }
 
 // Paged news cards ("Load More"): { data: [card], pagination: { page, pageSize, pageCount, total } }
-// Optional `category` / `school` slugs filter on the server.
-export async function getNewsEventsPaged(page, pageSize = 6, { category, school } = {}) {
+// Optional `category` / `school` slugs and title `search` text filter on the server.
+export async function getNewsEventsPaged(page, pageSize = 6, { category, school, search } = {}) {
   return fetchAPI(
     "/api/news-events",
-    { page, pageSize, ...(category && { category }), ...(school && { school }) },
+    { page, pageSize, ...(category && { category }), ...(school && { school }), ...(search && { search }) },
     NO_STORE
   );
 }

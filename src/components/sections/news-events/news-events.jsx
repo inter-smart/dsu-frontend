@@ -38,6 +38,8 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(ALL);
   const [newsId, setNewsId] = useState(ALL);
+  const [search, setSearch] = useState(""); // debounced `query`, sent to the server
+  const requestId = useRef(0); // ignores responses of outdated filters
 
   const hasMore = pagination && pagination.page < pagination.pageCount;
 
@@ -53,6 +55,13 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
     [items, serverMode]
   );
 
+  // wait for a pause in typing before searching; clearing applies at once
+  useEffect(() => {
+    const value = query.trim();
+    const timer = setTimeout(() => setSearch(value), value ? 400 : 0);
+    return () => clearTimeout(timer);
+  }, [query]);
+
   // refetch from the first page whenever a server filter changes
   const firstRun = useRef(true);
   useEffect(() => {
@@ -61,22 +70,20 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
       firstRun.current = false;
       return;
     }
-    let cancelled = false;
+    const id = ++requestId.current;
     setLoading(true);
     getNewsEventsPaged(1, data?.pagination?.pageSize ?? 6, {
       category: category === ALL ? undefined : category,
       school: schoolSel === ALL ? undefined : schoolSel,
+      search,
     })
       .then((res) => {
-        if (cancelled || !res?.data) return;
+        if (id !== requestId.current || !res?.data) return;
         setItems(res.data);
         setPagination(res.pagination ?? null);
       })
-      .finally(() => !cancelled && setLoading(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [serverMode, category, schoolSel]); // eslint-disable-line react-hooks/exhaustive-deps
+      .finally(() => id === requestId.current && setLoading(false));
+  }, [serverMode, category, schoolSel, search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // News list shown in the second dropdown: only the items of the selected category
   const newsOptions = useMemo(
@@ -90,7 +97,8 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
   );
 
   const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    // in server mode the search is already applied to `items`
+    const q = serverMode ? "" : query.trim().toLowerCase();
     return items.filter((item) => {
       if (!serverMode && category !== ALL && getCategory(item) !== category) return false;
       if (newsId !== ALL && getItemId(item) !== newsId) return false;
@@ -112,9 +120,12 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
     serverMode ? categoryOptions.find((c) => c.slug === slug)?.name : slug;
   const schoolLabel = (slug) => schoolOptions.find((x) => x.slug === slug)?.name;
 
+  const searching = serverMode && (loading || query.trim() !== search);
+
   const loadMore = async () => {
     if (!hasMore || loading) return;
     setLoading(true);
+    const id = requestId.current;
     try {
       const fetchPage = departmentSlug
         ? (page, size) => getDepartmentNewsPaged(departmentSlug, page, size)
@@ -124,9 +135,10 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
               getNewsEventsPaged(page, size, {
                 category: category === ALL ? undefined : category,
                 school: schoolSel === ALL ? undefined : schoolSel,
+                search,
               });
       const res = await fetchPage(pagination.page + 1, pagination.pageSize);
-      if (res?.data && res?.pagination) {
+      if (id === requestId.current && res?.data && res?.pagination) {
         setItems((prev) => {
           const seen = new Set(prev.map((item) => item?.documentId));
           return [
@@ -137,7 +149,7 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
         setPagination(res.pagination);
       }
     } finally {
-      setLoading(false);
+      if (id === requestId.current) setLoading(false);
     }
   };
 
@@ -337,7 +349,9 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
             {!isAllActive && (
               <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-3 sm:pt-4 border-t border-[#E5E5E5] dark:border-white/15 overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <span className="shrink-0 text-xs sm:text-[13px] font-medium text-[#4A5565] dark:text-gray-300 mr-1">
-                  {filteredItems.length} of {serverMode ? (pagination?.total ?? items.length) : items.length}
+                  {searching
+                    ? "Searching..."
+                    : `${filteredItems.length} of ${serverMode ? (pagination?.total ?? items.length) : items.length}`}
                 </span>
 
                 {query && (
@@ -406,7 +420,7 @@ export default function NewsEvents({ data, schoolSlug, departmentSlug }) {
           ))}
         </div>
 
-        {filteredItems.length === 0 && (
+        {filteredItems.length === 0 && !searching && (
           <div className="w-full py-10 text-center text-[#4A5565] dark:text-gray-300">
             <p className="mb-3">No news found for the selected filters.</p>
             <button
