@@ -149,7 +149,7 @@ function FacultySlider({ faculty, categoryLabel }) {
             >
                 {faculty.map((member, idx) => (
                     <SwiperSlide key={member.id || idx} className="h-auto">
-                        <FacultyCard member={member} categoryLabel={categoryLabel} />
+                        <FacultyCard member={member} categoryLabel={member.category || categoryLabel} />
                     </SwiperSlide>
                 ))}
             </Swiper>
@@ -209,7 +209,7 @@ export default function AiFaculty({ data }) {
                                 <FacultyCard
                                     key={member.id ? `${category.id || catIdx}-${member.id}` : memberIdx}
                                     member={member}
-                                    categoryLabel={category.label}
+                                    categoryLabel={member.category || category.label}
                                 />
                             ))}
                         </div>
