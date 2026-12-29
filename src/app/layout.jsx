@@ -13,6 +13,7 @@ import ScrollReveal from "@/components/providers/scroll-reveal";
 import SidebarWidget from "@/components/layout/common/sidebar-widget";
 import PageLoader from "@/components/providers/PageLoader";
 import GoogleAnalytics from "@/components/providers/google-analytics";
+import Plumb5 from "@/components/providers/plumb5";
 import { defaultOpenGraph } from "@/lib/seo";
 
 const roboto = Roboto({
@@ -114,8 +115,8 @@ fbq('track', 'PageView');`,
           }}
         />
 
-        {/* Plumb5 */}
-        <Script src="https://src.plumb5.com/dsu_edu_in.js" strategy="lazyOnload" />
+        {/* Plumb5: tracking and popup forms, run again on every page */}
+        <Plumb5 />
       </body>
     </html>
   );
